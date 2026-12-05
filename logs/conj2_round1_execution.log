@@ -1,0 +1,186 @@
+=== CONJECTURE 2 ROUND 1 BUILD & PREFLIGHT ===
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 12.74s
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 10.45s
+     Running tests/preflight_conj2_round1.rs (target/release/deps/preflight_conj2_round1-6efbcf0c152d6e91)
+
+running 4 tests
+test test_bloch_dispersion_4_3_vs_1_isotropy ... Bloch acoustic dispersion verified on uncut c3_32: Real |d2_par/d2_perp| = 1.33333337 (exact 4/3), Chiral |d2_par/d2_perp| = 0.99999999 (exact 1.0)
+ok
+test test_cg_cayley_vs_dense_unitary_and_repeatability ... CG vs Dense Cayley (c3_8 Chiral Weyl, 50 steps) PASSED: step1_l2_diff=1.42e-15, step50_l2_diff=6.58e-14, max_norm_drift=6.66e-16, max_cg_res=1.51e-15, dense_u_err=3.66e-14, bit_diff=0.000e0
+ok
+test test_conjecture1_lockfiles_unchanged ... Verified all 13 pinned Conjecture 1 lockfiles, monograph, and Lean 4 files 100% SHA-256 UNCHANGED.
+ok
+test test_nakajima_zwanzig_and_superoperator_k0_exact ... Nakajima-Zwanzig & Superoperator K_0 PASSED: col_err=1.33e-15, nz_recon_err=2.38e-16, indep_k0_err=8.12e-16, uncut_3col_vs_dense=2.22e-15
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.29s
+
+=== CONJECTURE 2 ROUND 1 FULL SWEEP ===
+==========================================================================
+  CONJECTURE 2 (ROUND 1) — EMERGENT Q(i) HYDRODYNAMICS & LAX MEMORY DECAY
+  tau = 0.5, f_R = 3/4, composite Weyl weights = [25, 35, 49, 55, 77, 91]
+==========================================================================
+
+[STAGE 0] Spectral & Eigenvector Certification of H_RR_gc (f_R = 3/4 Weyl Cut)
+  Stage0 c3_8     C_real_weyl_3d     M_gc=1152 (100.00%) | <r>=0.5463±0.0094 | slope_W=0.2637±0.0477 | <I2>=4.0502±0.1974 | KS_GUE=0.1961 | QT=1.00000 | 0.44s
+  Stage0 c3_8     D_chiral_weyl_3d   M_gc=1152 (100.00%) | <r>=0.5978±0.0138 | slope_W=0.0842±0.0268 | <I2>=2.3611±0.0341 | KS_GUE=0.0335 | QT=0.00195 | 0.60s
+  Stage0 c3_12    C_real_weyl_3d     M_gc=3888 (100.00%) | <r>=0.5179±0.0049 | slope_W=0.1933±0.0257 | <I2>=3.9034±0.1429 | KS_GUE=0.1929 | QT=1.00000 | 10.25s
+  Stage0 c3_12    D_chiral_weyl_3d   M_gc=3888 (100.00%) | <r>=0.5996±0.0030 | slope_W=0.1029±0.0108 | <I2>=2.3578±0.0286 | KS_GUE=0.0332 | QT=0.00052 | 26.48s
+  Stage0 p3_24    B_real_weyl_2d     M_gc=1295 (99.92%) | <r>=0.5083±0.0169 | slope_W=1.0800±0.3240 | <I2>=11.3708±2.3870 | KS_GUE=0.2988 | QT=1.00000 | 0.62s
+  Stage0 p3_24    B_chiral_weyl_2d   M_gc=1295 (99.92%) | <r>=0.6122±0.0131 | slope_W=0.2522±0.0430 | <I2>=3.4863±0.1019 | KS_GUE=0.1014 | QT=0.00420 | 1.28s
+
+[TRACK A] Exact Coarse-Grained Superoperator Lax Defect & Memory Kernel (n = 0..=60)
+  TrackA c3_8     A_uncut_chiral     K= 64 | lax1(10/30)=0.0400/0.0200 | semi10(30)=0.0503 | ||K_j||(0/10/20/40)=0.1042/0.0085/0.0103/0.0111 | M_cum(58)=0.9378 | u_err=5.3e-14 | 18.55s
+      mode q_100 : S(10/20/40)=0.2893/0.0973/0.0654 | Gamma=0.04272 (R2=0.7549) | D_eff=0.0854
+      mode q_110 : S(10/20/40)=0.1475/0.0850/0.0700 | Gamma=0.04916 (R2=0.8429) | D_eff=0.0492
+      mode q_1m10: S(10/20/40)=0.1703/0.1201/0.1176 | Gamma=0.01559 (R2=0.4030) | D_eff=0.0156
+      mode q_111 : S(10/20/40)=0.1015/0.0592/0.0440 | Gamma=0.10971 (R2=0.7830) | D_eff=0.0731
+  TrackA c3_8     C_real_weyl_3d     K= 64 | lax1(10/30)=0.0238/0.0088 | semi10(30)=0.0184 | ||K_j||(0/10/20/40)=0.0620/0.0065/0.0055/0.0049 | M_cum(58)=0.4504 | u_err=3.7e-14 | 7.62s
+      mode q_100 : S(10/20/40)=0.3254/0.1674/0.0709 | Gamma=0.05484 (R2=0.9784) | D_eff=0.1097
+      mode q_110 : S(10/20/40)=0.1401/0.0526/0.0206 | Gamma=0.11157 (R2=0.9900) | D_eff=0.1116
+      mode q_1m10: S(10/20/40)=0.1637/0.0727/0.0289 | Gamma=0.08133 (R2=0.9713) | D_eff=0.0813
+      mode q_111 : S(10/20/40)=0.0668/0.0193/0.0072 | Gamma=0.15939 (R2=0.9903) | D_eff=0.1063
+  TrackA c3_8     D_chiral_weyl_3d   K= 64 | lax1(10/30)=0.0257/0.0092 | semi10(30)=0.0181 | ||K_j||(0/10/20/40)=0.0795/0.0059/0.0051/0.0049 | M_cum(58)=0.4584 | u_err=3.7e-14 | 7.10s
+      mode q_100 : S(10/20/40)=0.3220/0.1678/0.0687 | Gamma=0.05478 (R2=0.9833) | D_eff=0.1096
+      mode q_110 : S(10/20/40)=0.1563/0.0622/0.0221 | Gamma=0.09723 (R2=0.9867) | D_eff=0.0972
+      mode q_1m10: S(10/20/40)=0.1601/0.0704/0.0249 | Gamma=0.08489 (R2=0.9787) | D_eff=0.0849
+      mode q_111 : S(10/20/40)=0.0869/0.0268/0.0084 | Gamma=0.14115 (R2=0.9937) | D_eff=0.0941
+  TrackA p3_24    B_chiral_weyl_2d   K= 64 | lax1(10/30)=0.0366/0.0190 | semi10(30)=0.0380 | ||K_j||(0/10/20/40)=0.1276/0.0099/0.0066/0.0046 | M_cum(58)=0.5666 | u_err=3.8e-14 | 9.00s
+      mode q_10  : S(10/20/40)=0.7330/0.5746/0.3933 | Gamma=0.02162 (R2=0.9939) | D_eff=0.3322
+      mode q_01  : S(10/20/40)=0.7364/0.5774/0.3902 | Gamma=0.02185 (R2=0.9955) | D_eff=0.3357
+      mode q_11  : S(10/20/40)=0.4570/0.2733/0.1451 | Gamma=0.04121 (R2=0.9768) | D_eff=0.3165
+      mode q_1m1 : S(10/20/40)=0.7186/0.5710/0.3919 | Gamma=0.02085 (R2=0.9964) | D_eff=0.1602
+  TrackA c3_12    A_uncut_chiral     K=216 | lax1(10/30)=0.0421/0.0105 | semi10(30)=0.0256 | ||K_j||(0/10/20/40)=0.1031/0.0054/0.0071/0.0078 | M_cum(58)=0.5738 | u_err=2.8e-15 | 3.27s
+      mode q_100 : S(10/20/40)=0.4107/0.2355/0.0969 | Gamma=0.05281 (R2=0.9876) | D_eff=0.2112
+      mode q_110 : S(10/20/40)=0.2439/0.1233/0.0769 | Gamma=0.05258 (R2=0.9118) | D_eff=0.1052
+      mode q_1m10: S(10/20/40)=0.2739/0.1595/0.1181 | Gamma=0.03988 (R2=0.8433) | D_eff=0.0798
+      mode q_111 : S(10/20/40)=0.1674/0.0795/0.0305 | Gamma=0.07640 (R2=0.9547) | D_eff=0.1019
+  TrackA c3_12    C_real_weyl_3d     K=216 | lax1(10/30)=0.0219/0.0082 | semi10(30)=0.0181 | ||K_j||(0/10/20/40)=0.0695/0.0059/0.0036/0.0028 | M_cum(58)=0.3625 | u_err=7.5e-14 | 265.85s
+      mode q_100 : S(10/20/40)=0.5158/0.3209/0.1642 | Gamma=0.04032 (R2=0.9869) | D_eff=0.1613
+      mode q_110 : S(10/20/40)=0.2737/0.1338/0.0515 | Gamma=0.05957 (R2=0.9799) | D_eff=0.1191
+      mode q_1m10: S(10/20/40)=0.3359/0.1821/0.0816 | Gamma=0.05067 (R2=0.9785) | D_eff=0.1013
+      mode q_111 : S(10/20/40)=0.1628/0.0666/0.0207 | Gamma=0.09369 (R2=0.9862) | D_eff=0.1249
+  TrackA c3_12    D_chiral_weyl_3d   K=216 | lax1(10/30)=0.0229/0.0083 | semi10(30)=0.0178 | ||K_j||(0/10/20/40)=0.0794/0.0050/0.0034/0.0027 | M_cum(58)=0.3525 | u_err=7.6e-14 | 275.63s
+      mode q_100 : S(10/20/40)=0.5159/0.3191/0.1597 | Gamma=0.04117 (R2=0.9884) | D_eff=0.1647
+      mode q_110 : S(10/20/40)=0.2872/0.1433/0.0564 | Gamma=0.05797 (R2=0.9801) | D_eff=0.1159
+      mode q_1m10: S(10/20/40)=0.3270/0.1732/0.0738 | Gamma=0.05306 (R2=0.9804) | D_eff=0.1061
+      mode q_111 : S(10/20/40)=0.1835/0.0783/0.0253 | Gamma=0.08506 (R2=0.9839) | D_eff=0.1134
+
+[EQUIVALENCE] Rational Cayley (tau=0.5) vs 40-term Chebyshev exp(-i*dt*H) on c3_12 & c3_24 Chiral Weyl
+  EQ_c3_12_D_cayley    cayley_tau0.5       | alpha(20..60)=0.1949 | D_eff=0.0260 | D_par/D_perp=0.9909 | inst(5/20/50)=1.329/1.075/1.049 | seam(60)=0.2191 | drift=2.2e-15 | 0.18s
+  EQ_c3_12_D_cheb      chebyshev_dt1.0_K40 | alpha(20..60)=0.0742 | D_eff=0.0105 | D_par/D_perp=1.1384 | inst(5/20/50)=1.196/1.020/1.023 | seam(60)=0.2259 | drift=7.6e-14 | 0.09s
+
+[TRACK B] Matrix-Free Large-N Rational Cayley Wavepacket Hydrodynamics (N up to 98,304)
+  A_c3_24_uncut_real       dim=41472 (100.0%) | a(2..10)=1.371 a(20..60)=1.252 a(60..)=  -    | D=0.4453 (R2=0.9995) | Dpar/Dperp=1.2406 | inst(5/20/50)=1.694/1.265/1.282 | S2(0/20/60)=2.08/5.44/7.17 (dr=0) | seam(60)=0.0846 | cg=50 res=1.7e-15 | 4.32s
+  A_c3_24_uncut_chiral     dim=41472 (100.0%) | a(2..10)=1.727 a(20..60)=0.203 a(60..)=  -    | D=0.1107 (R2=0.6963) | Dpar/Dperp=1.1307 | inst(5/20/50)=1.771/1.021/1.079 | S2(0/20/60)=2.08/7.31/7.37 (dr=16) | seam(60)=0.1184 | cg=49 res=1.3e-15 | 4.28s
+  A_c3_32_uncut_real       dim=98304 (100.0%) | a(2..10)=1.384 a(20..60)=1.290 a(60..)=  -    | D=0.5821 (R2=0.9975) | Dpar/Dperp=1.2844 | inst(5/20/50)=1.696/1.359/1.286 | S2(0/20/60)=2.08/5.57/7.67 (dr=0) | seam(60)=0.0357 | cg=50 res=2.0e-15 | 11.21s
+  A_c3_32_uncut_chiral     dim=98304 (100.0%) | a(2..10)=1.738 a(20..60)=0.193 a(60..)=  -    | D=0.2148 (R2=0.7638) | Dpar/Dperp=1.2916 | inst(5/20/50)=1.772/1.179/1.083 | S2(0/20/60)=2.08/8.00/8.22 (dr=13) | seam(60)=0.0825 | cg=49 res=1.4e-15 | 11.88s
+  B_p3_32_weyl_real        dim= 2304 (100.0%) | a(2..10)=1.115 a(20..60)=0.879 a(60..)=0.4652 | D=0.1902 (R2=0.9955) | Dpar/Dperp=2.6403 | inst(5/20/50)=2.721/4.405/3.572 | S2(0/20/60)=1.37/3.24/4.05 (dr=7) | seam(60)=0.0058 | cg=44 res=1.9e-15 | 0.29s
+  B_p3_32_weyl_chiral      dim= 2304 (100.0%) | a(2..10)=0.965 a(20..60)=0.697 a(60..)=0.2584 | D=0.3759 (R2=0.9904) | Dpar/Dperp=0.6226 | inst(5/20/50)=2.968/3.093/1.450 | S2(0/20/60)=1.37/4.43/5.22 (dr=3) | seam(60)=0.0314 | cg=42 res=1.8e-15 | 0.23s
+  B_p3_48_weyl_real        dim= 5178 ( 99.9%) | a(2..10)=0.958 a(20..60)=0.614 a(60..)=1.0648 | D=0.0908 (R2=0.9790) | Dpar/Dperp=2.7701 | inst(5/20/50)=3.185/4.227/3.335 | S2(0/20/60)=1.39/2.89/3.57 (dr=11) | seam(60)=0.0003 | cg=46 res=1.6e-15 | 1.27s
+  B_p3_48_weyl_chiral      dim= 5178 ( 99.9%) | a(2..10)=0.967 a(20..60)=0.966 a(60..)=0.8673 | D=0.3647 (R2=0.9974) | Dpar/Dperp=1.2220 | inst(5/20/50)=3.787/2.838/1.871 | S2(0/20/60)=1.39/3.79/4.81 (dr=3) | seam(60)=0.0038 | cg=44 res=1.2e-15 | 1.36s
+  C_c3_16_weyl_real        dim= 9216 (100.0%) | a(2..10)=0.962 a(20..60)=0.684 a(60..)=  -    | D=0.0884 (R2=0.9918) | Dpar/Dperp=0.7787 | inst(5/20/50)=1.173/1.229/0.989 | S2(0/20/60)=2.05/4.68/5.84 (dr=0) | seam(60)=0.0838 | cg=43 res=1.3e-15 | 1.08s
+  C_c3_24_weyl_real        dim=31104 (100.0%) | a(2..10)=0.973 a(20..60)=0.851 a(60..)=  -    | D=0.1467 (R2=0.9967) | Dpar/Dperp=1.0146 | inst(5/20/50)=1.165/1.106/1.056 | S2(0/20/60)=2.07/5.01/6.44 (dr=0) | seam(60)=0.0238 | cg=42 res=1.5e-15 | 2.67s
+  C_c3_32_weyl_real        dim=73728 (100.0%) | a(2..10)=0.967 a(20..60)=0.910 a(60..)=  -    | D=0.1543 (R2=0.9989) | Dpar/Dperp=1.2089 | inst(5/20/50)=1.278/1.400/1.304 | S2(0/20/60)=2.08/4.92/6.46 (dr=0) | seam(60)=0.0051 | cg=42 res=1.9e-15 | 6.48s
+  D1_c3_24_planar_chiral   dim=20692 ( 99.8%) | a(2..10)=1.666 a(20..60)=0.188 a(60..)=  -    | D=0.0849 (R2=0.9093) | Dpar/Dperp=0.0302 | inst(5/20/50)=1.682/0.491/0.397 | S2(0/20/60)=0.69/6.66/6.80 (dr=7) | seam(60)=0.1900 | cg=49 res=1.1e-15 | 1.90s
+  D2_c3_16_weyl_chiral     dim= 9216 (100.0%) | a(2..10)=1.098 a(20..60)=0.438 a(60..)=  -    | D=0.0838 (R2=0.9440) | Dpar/Dperp=0.8235 | inst(5/20/50)=1.304/1.150/1.041 | S2(0/20/60)=2.05/5.60/6.14 (dr=1) | seam(60)=0.1348 | cg=41 res=1.5e-15 | 0.82s
+  D2_c3_24_weyl_chiral     dim=31104 (100.0%) | a(2..10)=1.055 a(20..60)=0.742 a(60..)=  -    | D=0.2086 (R2=0.9865) | Dpar/Dperp=0.9477 | inst(5/20/50)=1.304/1.200/1.080 | S2(0/20/60)=2.07/5.95/7.08 (dr=0) | seam(60)=0.0543 | cg=40 res=1.9e-15 | 2.37s
+  [EQ c3_24 Cheb] alpha(20..60)=0.6553 | D_eff=0.2536 (R2=0.9742) | Dpar/Dperp=0.9060 | inst(5/20/50)=1.247/1.172/1.060 | seam(60)=0.0885 | drift=8.4e-14 | 1.33s
+  D2_c3_32_weyl_chiral     dim=73728 (100.0%) | a(2..10)=1.026 a(20..60)=0.913 a(60..)=  -    | D=0.2768 (R2=0.9976) | Dpar/Dperp=1.0528 | inst(5/20/50)=1.248/1.390/1.222 | S2(0/20/60)=2.08/5.87/7.37 (dr=0) | seam(60)=0.0186 | cg=41 res=1.1e-15 | 6.87s
+  D2_heis_16_weyl_chiral   dim= 3072 (100.0%) | a(2..10)=0.298 a(20..60)=0.058 a(60..)=  -    | D=0.0156 (R2=0.7913) | Dpar/Dperp=0.1950 | inst(5/20/50)=1.356/1.073/1.001 | S2(0/20/60)=1.95/6.08/6.13 (dr=21) | seam(60)=0.1671 | cg=39 res=1.1e-15 | 0.19s
+  D2_heis_24_weyl_chiral   dim=10364 (100.0%) | a(2..10)=0.303 a(20..60)=0.072 a(60..)=  -    | D=0.0415 (R2=0.8725) | Dpar/Dperp=0.2446 | inst(5/20/50)=1.394/1.220/1.140 | S2(0/20/60)=1.79/7.11/7.31 (dr=5) | seam(60)=0.1080 | cg=40 res=1.7e-15 | 0.94s
+  D2_heis_32_weyl_chiral   dim=24564 (100.0%) | a(2..10)=0.321 a(20..60)=0.133 a(60..)=  -    | D=0.1263 (R2=0.9034) | Dpar/Dperp=0.2772 | inst(5/20/50)=1.413/1.372/1.209 | S2(0/20/60)=1.95/7.73/8.10 (dr=2) | seam(60)=0.0784 | cg=41 res=1.2e-15 | 2.22s
+
+==========================================================================
+  CONJECTURE 2 (ROUND 1) COMPLETED in 688.90 s
+==========================================================================
+=== FINAL VERIFICATION: ALL 33 CONJ 1 + 4 CONJ 2 PREFLIGHT TESTS ===
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 49.06s
+     Running tests/preflight.rs (target/release/deps/preflight-c5b4340bb0961495)
+
+running 6 tests
+test test_1_vertex_count_and_strict_6_regularity ... ok
+test test_2_exact_hermiticity_and_zero_trace ... ok
+test test_3_chiral_7_cycle_holonomy ... ok
+test test_4_cut_sizes_and_borel_left_invariance ... ok
+test test_5_schur_dense_vs_sparse_and_real_vs_complex_equivalence_q13 ... ok
+test test_6_spectral_diagnostics_sanity ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+
+     Running tests/preflight_conj2_round1.rs (target/release/deps/preflight_conj2_round1-6efbcf0c152d6e91)
+
+running 4 tests
+test test_bloch_dispersion_4_3_vs_1_isotropy ... ok
+test test_cg_cayley_vs_dense_unitary_and_repeatability ... ok
+test test_conjecture1_lockfiles_unchanged ... ok
+test test_nakajima_zwanzig_and_superoperator_k0_exact ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.55s
+
+     Running tests/preflight_round2.rs (target/release/deps/preflight_round2-9049301b1e3e1a16)
+
+running 5 tests
+test test_r2_1_composite_ring_algebra_and_cuts ... ok
+test test_r2_2_composite_ring_holonomies ... ok
+test test_r2_3_curvature_immunity_cauchy_picket_fence ... ok
+test test_r2_4_quadrature_and_w_benchmarks_sanity ... ok
+test test_r2_5_repeatability_and_round1_sha256_integrity ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+
+     Running tests/preflight_round3.rs (target/release/deps/preflight_round3-96c5bcce7e019050)
+
+running 5 tests
+test test_r3_1_exact_finite_d_analytical_formulas_and_beta_quadrature ... ok
+test test_r3_2_flat_unitary_dft_bloch_control ... ok
+test test_r3_3_subspace_null_kernel_invariance ... ok
+test test_r3_4_evd_accuracy_eigenvalue_match_and_bit_repeatability ... ok
+test test_r3_5_round1_and_round2_sha256_integrity ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.43s
+
+     Running tests/preflight_round4.rs (target/release/deps/preflight_round4-3841785c76420768)
+
+running 5 tests
+test test_r4_1_sparse_vs_dense_gcut_and_moore_penrose_projector ... ok
+test test_r4_2_polar_isometry_equivalence_q13 ... ok
+test test_r4_3_synthetic_heterogeneous_port_recovery_control ... ok
+test test_r4_4_cross_round_agreement_and_bit_repeatability_q13 ... ok
+test test_r4_5_all_34_prior_round123_sha256_integrity ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.27s
+
+     Running tests/preflight_round5.rs (target/release/deps/preflight_round5-89a0128d087e540c)
+
+running 4 tests
+test test_r5_1_p3_wallpaper_group_algebra_and_local_3cycle_holonomies ... ok
+test test_r5_2_heisenberg_nilpotent_algebra_and_5plaquette_holonomy ... ok
+test test_r5_3_track2_m28_control_e_submatrix_and_bit_repeatability ... ok
+test test_r5_4_all_44_prior_round1234_sha256_integrity ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s
+
+     Running tests/preflight_round6.rs (target/release/deps/preflight_round6-e2ec09cb4bbf3d5c)
+
+running 4 tests
+test test_r6_1_c3_3d_crystal_algebra_connectivity_and_holonomies ... ok
+test test_r6_2_exact_global_odd_trace_particle_hole_obstruction ... ok
+test test_r6_3_factorial_cuts_topology_and_bit_repeatability ... ok
+test test_r6_4_all_55_prior_round12345_sha256_integrity ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.01s
+
+     Running tests/preflight_round7.rs (target/release/deps/preflight_round7-e77d4cded17c7cc7)
+
+running 4 tests
+test test_all_75_prior_round1_to_6_and_lean_files_unchanged ... ok
+test test_bit_identical_repeatability_neg_third ... ok
+test test_exact_agreement_at_half_with_rounds_2_and_4 ... ok
+test test_scar_bound_and_split_band_sanity ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.11s
+
