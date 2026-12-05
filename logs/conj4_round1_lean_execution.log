@@ -1,0 +1,399 @@
+=== CONJECTURE 4 PRE-FLIGHT TESTS (preflight_conj4_round1) ===
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 14.26s
+     Running tests/preflight_conj4_round1.rs (target/release/deps/preflight_conj4_round1-9a2a320a9f5b1603)
+
+running 3 tests
+test test_c4_1_triangle_flux_alternating_betti_and_slice_invariance ... Pre-flight C4-1 PASSED: tri_err=0.00e0 (-64/121), Betti=[1, 3, 3, 1], block_vs_direct_rel=4.97e-15 (abs=6.82e-11, ||Phi||=9.414e4), slice_drift_rel=2.89e-15 (abs=2.61e-12), C=(+3.5669e2, -8.0030e2, +2.2970e2)
+ok
+test test_c4_2_nonabelian_gauge_invariance_divergence_and_repeatability ... Pre-flight C4-2 PASSED: gauge |dPhi|=2.66e-14, max|dEig(F)|=7.03e-13 (<1e-13), 4-fold div_err=2.52e-12 (max_rhs=2.949e1), c3_8 bit-repeat=0.000e0
+ok
+test test_c4_3_all_57_prior_conj1_conj2_conj3_lean_fig_sha256_and_master_nonempty ... Pre-flight C4-3 PASSED: All 57 pinned Conjecture 1-3, Lean 4 (Parts I-III), and Figures 1-11 files are bit-for-bit unchanged; living monograph_master.tex (230235 B) and monograph_master.pdf (1094343 B) verified.
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.88s
+
+
+=== CONJECTURE 4 ROUND 1 SWEEP (conj4_round1) ===
+    Finished `release` profile [optimized] target(s) in 0.09s
+     Running `target/release/conj4_round1`
+==========================================================================================
+CONJECTURE 4 (ROUND 1): ZERO-SCAFFOLDING CECH-WILSON CURVATURE & COMBINATORIAL HODGE SWEEP
+==========================================================================================
+[T1] D_c3_8_weyl_f34_L4_e05       | M=1152 L=4 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=9.4141e4 | f=(0.9729, 0.0270, 0.0002) | B_rel=0.3863 | C=(+3.5669e2, -8.0030e2, +2.2970e2) cos111=0.1363 vh=0.371 drift=2.61e-12 | 5.39s
+[T1] D_c3_12_weyl_f34_L4_e05      | M=3888 L=4 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=4.7259e6 | f=(0.9563, 0.0427, 0.0010) | B_rel=0.4304 | C=(+3.1319e4, +1.0779e5, +1.8823e4) cos111=0.8011 vh=0.237 drift=4.37e-10 | 17.58s
+[T1] D_c3_8_weyl_f58_L4_e05       | M= 957 L=4 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=2.6722e5 | f=(0.9732, 0.0262, 0.0006) | B_rel=0.3689 | C=(-4.2216e3, +1.9947e3, +1.3958e3) cos111=0.0985 vh=0.423 drift=1.55e-11 | 0.74s
+[T1] D_c3_12_weyl_f58_L4_e05      | M=3240 L=4 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=1.0309e7 | f=(0.9686, 0.0270, 0.0045) | B_rel=0.3492 | C=(-5.5476e4, -5.0072e5, -1.3137e5) cos111=0.7625 vh=0.369 drift=1.75e-9 | 10.43s
+[T1] D_c3_12_weyl_f34_L3_e05      | M=3888 L=3 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=3.8907e6 | f=(0.9647, 0.0350, 0.0003) | B_rel=0.5160 | C=(+2.2280e4, +3.3841e4, -7.6607e3) cos111=0.6785 vh=0.267 drift=3.64e-11 | 28.31s
+[T1] D_c3_8_weyl_f34_L4_em13      | M=1152 L=4 E0=-0.333 | b=[1, 3, 3, 1] | ||Phi||=7.9483e4 | f=(0.9764, 0.0232, 0.0004) | B_rel=0.3576 | C=(-2.7902e2, -1.1800e3, +2.2774e2) cos111=0.5762 vh=0.266 drift=4.55e-12 | 0.86s
+[T1] D_c3_8_weyl_f34_L4_ep13      | M=1152 L=4 E0=+0.333 | b=[1, 3, 3, 1] | ||Phi||=9.1337e5 | f=(0.9904, 0.0086, 0.0011) | B_rel=0.2221 | C=(-1.1635e4, -1.2599e4, +1.4411e4) cos111=0.2532 vh=1.188 drift=4.91e-11 | 0.75s
+[T1] D_c3_12_weyl_f34_L3_em13     | M=3888 L=3 E0=-0.333 | b=[1, 3, 3, 1] | ||Phi||=3.9060e6 | f=(0.9897, 0.0103, 0.0000) | B_rel=0.2819 | C=(-8.5186e3, -3.4403e3, +1.1269e3) cos111=0.6757 vh=0.173 drift=1.64e-11 | 28.71s
+[T1] D_c3_12_weyl_f34_L3_ep13     | M=3888 L=3 E0=+0.333 | b=[1, 3, 3, 1] | ||Phi||=6.2689e7 | f=(0.9912, 0.0085, 0.0003) | B_rel=0.2579 | C=(+2.0737e5, -2.9774e5, -5.8511e5) cos111=0.5665 vh=2.281 drift=4.07e-10 | 29.01s
+[T1] A_c3_8_uncut_L4_e05          | M=1536 L=4 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=2.5031e3 | f=(0.9940, 0.0060, 0.0001) | B_rel=0.2441 | C=(-7.8532e0, -7.8532e0, -7.8532e0) cos111=1.0000 vh=1.000 drift=3.11e-14 | 1.26s
+[T1] A_c3_12_uncut_L4_e05         | M=5184 L=4 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=7.3134e4 | f=(0.9874, 0.0126, 0.0000) | B_rel=0.3540 | C=(-5.9271e1, -5.9271e1, -5.9271e1) cos111=1.0000 vh=1.000 drift=3.20e-13 | 40.46s
+[T1] C_c3_8_weyl_f34_L4_e05       | M=1152 L=4 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=0.0000e0 | f=(0.0000, 0.0000, 0.0000) | B_rel=0.0000 | C=(+0.0000e0, +0.0000e0, +0.0000e0) cos111=--- vh=--- drift=0.00e0 | 0.88s
+[T1] C_c3_12_weyl_f34_L4_e05      | M=3888 L=4 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=0.0000e0 | f=(0.0000, 0.0000, 0.0000) | B_rel=0.0000 | C=(+0.0000e0, +0.0000e0, +0.0000e0) cos111=--- vh=--- drift=0.00e0 | 6.21s
+[T1] D_heis12_weyl_f34_L4_e05     | M=1295 L=4 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=5.6968e5 | f=(0.9967, 0.0031, 0.0002) | B_rel=0.1292 | C=(-3.1333e2, -9.4905e1, -6.7443e3) cos111=0.6116 vh=29.133 drift=9.09e-12 | 1.18s
+[T1] D_heis16_weyl_f34_L4_e05     | M=3072 L=4 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=1.4994e6 | f=(0.9968, 0.0032, 0.0001) | B_rel=0.1349 | C=(+7.8079e2, -8.2615e3, -3.7237e3) cos111=0.7112 vh=0.635 drift=2.36e-11 | 9.60s
+[T1] A_heis12_uncut_L4_e05        | M=1728 L=4 E0=+0.500 | b=[1, 3, 3, 1] | ||Phi||=1.2047e4 | f=(0.9813, 0.0015, 0.0172) | B_rel=0.1075 | C=(+7.8175e1, +2.0336e1, -1.1917e3) cos111=0.5284 vh=20.864 drift=1.59e-12 | 2.16s
+[T1] B_p3_16_weyl_f34_L4_e05      | M= 575 L=4 E0=+0.500 | b=[1, 2, 1, 0] | ||Phi||=1.4130e4 | f=(0.9712, 0.0068, 0.0220) | B_rel=0.1650 | C=(+0.0000e0, +0.0000e0, -8.3825e3) cos111=--- vh=--- drift=0.00e0 | 0.11s
+[T1] B_p3_16_weyl_f58_L4_e05      | M= 478 L=4 E0=+0.500 | b=[1, 2, 1, 0] | ||Phi||=5.9922e3 | f=(0.9712, 0.0236, 0.0053) | B_rel=0.3069 | C=(+0.0000e0, +0.0000e0, -1.7401e3) cos111=--- vh=--- drift=0.00e0 | 0.04s
+[T1] B_p3_24_weyl_f34_L4_e05      | M=1295 L=4 E0=+0.500 | b=[1, 2, 1, 0] | ||Phi||=3.6467e4 | f=(0.9472, 0.0364, 0.0163) | B_rel=0.3818 | C=(+0.0000e0, +0.0000e0, -1.8652e4) cos111=--- vh=--- drift=0.00e0 | 0.87s
+[T1] B_p3_24_weyl_f58_L4_e05      | M=1072 L=4 E0=+0.500 | b=[1, 2, 1, 0] | ||Phi||=1.6790e6 | f=(0.9644, 0.0089, 0.0267) | B_rel=0.1888 | C=(+0.0000e0, +0.0000e0, +1.0981e6) cos111=--- vh=--- drift=0.00e0 | 0.69s
+[T1] A_p3_24_uncut_L4_e05         | M=1728 L=4 E0=+0.500 | b=[1, 2, 1, 0] | ||Phi||=3.8014e1 | f=(0.9691, 0.0000, 0.0309) | B_rel=0.0130 | C=(+0.0000e0, +0.0000e0, +2.6727e1) cos111=--- vh=--- drift=0.00e0 | 1.28s
+[T1] C_p3_24_weyl_f34_L4_e05      | M=1295 L=4 E0=+0.500 | b=[1, 2, 1, 0] | ||Phi||=0.0000e0 | f=(0.0000, 0.0000, 0.0000) | B_rel=0.0000 | C=(+0.0000e0, +0.0000e0, +0.0000e0) cos111=--- vh=--- drift=0.00e0 | 0.47s
+
+--- TRACK 2: COORDINATE-FREE PSL(2, F_q) 4-FOLD COVERS & NON-ABELIAN U(M_a) GAUGE AUDIT ---
+[T2] D_psl13_inc_cover      | q=13 N=1092 | Cech N=(8,24,32,16) b=[1, 0, 0, 1] ||Phi||=1.9609e1 f=(0.9408, 0.0592, 0.0000) B_rel=0.3440 | K8 f=(0.9695, 0.0305, 0.0000) div_id_err=2.52e-12 | 1.44s
+[T2] C_psl13_inc_cover      | q=13 N=1092 | Cech N=(8,24,32,16) b=[1, 0, 0, 1] ||Phi||=0.0000e0 f=(0.0000, 0.0000, 0.0000) B_rel=0.0000 | K8 f=(0.0000, 0.0000, 0.0000) div_id_err=0.00e0 | 0.00s
+[T2] B_psl13_borel_cover    | q=13 N=1092 | Cech N=(8,24,24,8) b=[1, 1, 0, 0] ||Phi||=1.7796e2 f=(0.9962, 0.0038, 0.0000) B_rel=0.1311 | K8 f=(0.9785, 0.0215, 0.0000) div_id_err=7.87e-12 | 1.45s
+[GAUGE] PSL(2,F_13)_inc_4fold tri=[0, 1, 2] M_a=546 | Phi_orig=+2.2549107686e0 Phi_rot=+2.2549107686e0 |dPhi|=1.95e-14 | ||W'-Om^H W Om||_F=1.70e-12 | max|dEig(F)|=7.03e-13 | ||F||_F=2.2174e2 eigs=[-6.276e1, 6.135e1]
+[GAUGE] PSL(2,F_13)_inc_4fold tri=[0, 2, 4] M_a=546 | Phi_orig=-3.0648037811e0 Phi_rot=-3.0648037811e0 |dPhi|=2.66e-14 | ||W'-Om^H W Om||_F=1.92e-12 | max|dEig(F)|=3.48e-13 | ||F||_F=1.0817e2 eigs=[-3.115e1, 3.144e1]
+[GAUGE] PSL(2,F_13)_inc_4fold tri=[1, 3, 5] M_a=546 | Phi_orig=-2.0807338426e0 Phi_rot=-2.0807338426e0 |dPhi|=7.55e-15 | ||W'-Om^H W Om||_F=1.87e-12 | max|dEig(F)|=1.46e-13 | ||F||_F=1.0624e2 eigs=[-3.243e1, 3.128e1]
+[T2] D_psl17_inc_cover      | q=17 N=2448 | Cech N=(8,24,32,16) b=[1, 0, 0, 1] ||Phi||=3.5695e4 f=(0.9999, 0.0001, 0.0000) B_rel=0.0136 | K8 f=(1.0000, 0.0000, 0.0000) div_id_err=5.05e-9 | 18.59s
+[T2] C_psl17_inc_cover      | q=17 N=2448 | Cech N=(8,24,32,16) b=[1, 0, 0, 1] ||Phi||=0.0000e0 f=(0.0000, 0.0000, 0.0000) B_rel=0.0000 | K8 f=(0.0000, 0.0000, 0.0000) div_id_err=0.00e0 | 0.00s
+[T2] B_psl17_borel_cover    | q=17 N=2448 | Cech N=(8,24,24,8) b=[1, 1, 0, 0] ||Phi||=1.1742e5 f=(0.9999, 0.0001, 0.0000) B_rel=0.0223 | K8 f=(0.9997, 0.0003, 0.0000) div_id_err=3.66e-8 | 17.34s
+
+CONJECTURE 4 (ROUND 1) COMPLETE: 22 Track 1 + 6 Track 2 systems + 3 Gauge triangles in 237.67s.
+
+=== LEAN 4 95-THEOREM AUDIT (IncommensurateCut Main Conjecture2 Conjecture3 Conjecture4) ===
+Command exited with code 0.
+
+Command output:
+ℹ [2671/2705] Replayed Main
+info: Main.lean:15:0: 'IncommensurateCut.charpoly_map_star_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:16:0: 'IncommensurateCut.exists_monic_int_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:17:0: 'IncommensurateCut.aeval_ne_zero_of_monic_of_den_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:18:0: 'IncommensurateCut.aeval_half_ne_zero_of_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:19:0: 'IncommensurateCut.det_sub_rat_smul_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:20:0: 'IncommensurateCut.det_sub_half_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:21:0: 'IncommensurateCut.isUnit_sub_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:24:0: 'IncommensurateCut.schur_eigenvector_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:25:0: 'IncommensurateCut.block_resolvent_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:26:0: 'IncommensurateCut.schur_spectral_scar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:27:0: 'IncommensurateCut.schur_spectral_scar_bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:30:0: 'IncommensurateCut.ker_conjTranspose_eq_ker_cutGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:31:0: 'IncommensurateCut.finrank_range_cutSigma_le_finrank_range_cutGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Main.lean:32:0: 'IncommensurateCut.ker_cutSigma_eq_ker_cutGram_of_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:33:0: 'IncommensurateCut.ker_cutSigma_eq_ker_cutGram_of_neg_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:34:0: 'IncommensurateCut.finrank_range_cutSigma_eq_of_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:35:0: 'IncommensurateCut.finrank_range_cutSigma_eq_of_neg_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:36:0: 'IncommensurateCut.counterexample_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:37:0: 'IncommensurateCut.counterexample_cutGram_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:38:0: 'IncommensurateCut.counterexample_cutGram_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:39:0: 'IncommensurateCut.counterexample_sigma_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:40:0: 'IncommensurateCut.counterexample_strict_rank_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:43:0: 'IncommensurateCut.permMatrix_comm_schurSelfEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:44:0: 'IncommensurateCut.permMatrix_comm_schurHeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:45:0: 'IncommensurateCut.eigenspace_isGInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:46:0: 'IncommensurateCut.orbitSubspace_le_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:47:0: 'IncommensurateCut.finrank_orbitSubspace_le_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Main.lean:48:0: 'IncommensurateCut.finrank_irred_le_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3220/3243] Replayed IncommensurateCut.Conjecture2
+info: IncommensurateCut/Conjecture2.lean:15:0: 'IncommensurateCut.Conjecture2.norm_sq_add_I_tau_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:16:0: 'IncommensurateCut.Conjecture2.isUnit_one_add_I_tau_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:17:0: 'IncommensurateCut.Conjecture2.resolvent_add_contractive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:18:0: 'IncommensurateCut.Conjecture2.cayleyUnitary_conjTranspose_mul_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:19:0: 'IncommensurateCut.Conjecture2.cayleyUnitary_mul_conjTranspose_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:20:0: 'IncommensurateCut.Conjecture2.gaussianInt_cayleyUnitary_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:23:0: 'IncommensurateCut.Conjecture2.orthog_prop_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:24:0: 'IncommensurateCut.Conjecture2.laxDefect_eq_sum_nzKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:25:0: 'IncommensurateCut.Conjecture2.laxDefect_eq_zero_of_nzKernel_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:26:0: 'IncommensurateCut.Conjecture2.nzKernel_zero_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:29:0: 'IncommensurateCut.Conjecture2.cut_commutator_eq_zero_of_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:30:0: 'IncommensurateCut.Conjecture2.cayley_step_diff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:31:0: 'IncommensurateCut.Conjecture2.cayley_discrete_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:32:0: 'IncommensurateCut.Conjecture2.pauli_two_site_im_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:33:0: 'IncommensurateCut.Conjecture2.pauli_min_cut_flux_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:34:0: 'IncommensurateCut.Conjecture2.isPauliBounded_cayleyMidpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:35:0: 'IncommensurateCut.Conjecture2.pauli_min_cut_flux_bound_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:38:0: 'IncommensurateCut.Conjecture2.blochJetChiral_zero_mulVec_vSym' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:39:0: 'IncommensurateCut.Conjecture2.blochJetReal_zero_mulVec_vSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:40:0: 'IncommensurateCut.Conjecture2.det_blochJetChiral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:41:0: 'IncommensurateCut.Conjecture2.det_blochJetReal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:42:0: 'IncommensurateCut.Conjecture2.chiral_secular_jet_vanishes_through_order_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:43:0: 'IncommensurateCut.Conjecture2.quadChiral_orthogonal_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:44:0: 'IncommensurateCut.Conjecture2.real_secular_jet_vanishes_through_order_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:45:0: 'IncommensurateCut.Conjecture2.directional_curvature_ratio_real_four_thirds_vs_chiral_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:46:0: 'IncommensurateCut.Conjecture2.blochJetChiral_zero_gapped_partners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture2.lean:47:0: 'IncommensurateCut.Conjecture2.chiral_spinor_buffering_norm_sq_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3238/3243] Replayed IncommensurateCut.Conjecture3
+info: IncommensurateCut/Conjecture3.lean:15:0: 'IncommensurateCut.Conjecture3.pow_eq_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:16:0: 'IncommensurateCut.Conjecture3.conjTranspose_pow_eq_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:17:0: 'IncommensurateCut.Conjecture3.spectral_dynamical_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:18:0: 'IncommensurateCut.Conjecture3.eigenbasis_parseval_sum_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:21:0: 'IncommensurateCut.Conjecture3.norm_geom_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:22:0: 'IncommensurateCut.Conjecture3.tendsto_cesaro_geom_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:23:0: 'IncommensurateCut.Conjecture3.tendsto_cesaro_diagonal_eth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:24:0: 'IncommensurateCut.Conjecture3.eigMat_offdiag_eq_zero_of_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:25:0: 'IncommensurateCut.Conjecture3.mazur_commuting_charge_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:28:0: 'IncommensurateCut.Conjecture3.coarse_cell_fourier_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:31:0: 'IncommensurateCut.Conjecture3.poisson_denom_eq_sin_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:32:0: 'IncommensurateCut.Conjecture3.poisson_denom_ge_one_sub_abs_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:33:0: 'IncommensurateCut.Conjecture3.poissonKernel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture3.lean:34:0: 'IncommensurateCut.Conjecture3.hasSum_poissonKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3242/3243] Built IncommensurateCut.Conjecture4.ChiralTriangleFlux (82s)
+ℹ [3243/3243] Built IncommensurateCut.Conjecture4 (15s)
+info: IncommensurateCut/Conjecture4.lean:16:0: 'IncommensurateCut.Conjecture4.trace_wilsonLoop_eq_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:17:0: 'IncommensurateCut.Conjecture4.wilsonLoop_gauge_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:18:0: 'IncommensurateCut.Conjecture4.trace_wilsonLoop_gauge_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:19:0: 'IncommensurateCut.Conjecture4.im_trace_wilsonLoop_gauge_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:20:0: 'IncommensurateCut.Conjecture4.cechFlux_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:21:0: 'IncommensurateCut.Conjecture4.cechFlux_swap_bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:22:0: 'IncommensurateCut.Conjecture4.cechFlux_swap_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:23:0: 'IncommensurateCut.Conjecture4.cechFlux_swap_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:24:0: 'IncommensurateCut.Conjecture4.cechFlux_self_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:25:0: 'IncommensurateCut.Conjecture4.cechFlux_self_bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:26:0: 'IncommensurateCut.Conjecture4.cechFlux_self_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:27:0: 'IncommensurateCut.Conjecture4.cechFlux_real_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:30:0: 'IncommensurateCut.Conjecture4.sum_cechFlux_uniform_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:31:0: 'IncommensurateCut.Conjecture4.cechBianchi_curl_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:32:0: 'IncommensurateCut.Conjecture4.cechCoboundary3_bianchi_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:35:0: 'IncommensurateCut.Conjecture4.exact_orthog_coexact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:36:0: 'IncommensurateCut.Conjecture4.hodgeLap2_ker_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:37:0: 'IncommensurateCut.Conjecture4.hodge_pythagorean_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:38:0: 'IncommensurateCut.Conjecture4.cycle_pairing_homology_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:41:0: 'IncommensurateCut.Conjecture4.H_tri_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:42:0: 'IncommensurateCut.Conjecture4.G_tri_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:43:0: 'IncommensurateCut.Conjecture4.G_tri_left_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:44:0: 'IncommensurateCut.Conjecture4.G_tri_right_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:45:0: 'IncommensurateCut.Conjecture4.isUnit_H_tri_sub_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:46:0: 'IncommensurateCut.Conjecture4.chiral_triangle_cechFlux_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IncommensurateCut/Conjecture4.lean:47:0: 'IncommensurateCut.Conjecture4.chiral_triangle_cechFlux_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3243 jobs).
+
+=== FULL 46-TEST RUST REGRESSION (cargo test --release --offline -- --test-threads=1) ===
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 1m 26s
+     Running unittests src/lib.rs (target/release/deps/incommensurate_cut_experiment-6d0a4ccaf2af672a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/conj2_round1.rs (target/release/deps/conj2_round1-0d62dfe0670f7f3f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/conj2_round2.rs (target/release/deps/conj2_round2-6fa650a589de9d57)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/conj3_round1.rs (target/release/deps/conj3_round1-dc247d3bb0ac2de4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/conj4_round1.rs (target/release/deps/conj4_round1-027589fedeb052ea)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/deps/incommensurate_cut_experiment-1d25aa6f1690bcdf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/round2.rs (target/release/deps/round2-a5971ee0e87a8200)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/round3.rs (target/release/deps/round3-cbdd23c130712fde)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/round4.rs (target/release/deps/round4-eebbf5b71cd353d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/round5.rs (target/release/deps/round5-ce470ddca67bc8ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/round6.rs (target/release/deps/round6-f4541c5fc617be3f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/round7.rs (target/release/deps/round7-515a1ac60938b02f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/preflight.rs (target/release/deps/preflight-a239df980b8117ec)
+
+running 6 tests
+test test_1_vertex_count_and_strict_6_regularity ... ok
+test test_2_exact_hermiticity_and_zero_trace ... ok
+test test_3_chiral_7_cycle_holonomy ... ok
+test test_4_cut_sizes_and_borel_left_invariance ... ok
+test test_5_schur_dense_vs_sparse_and_real_vs_complex_equivalence_q13 ... ok
+test test_6_spectral_diagnostics_sanity ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s
+
+     Running tests/preflight_conj2_round1.rs (target/release/deps/preflight_conj2_round1-0feae73aa25f8e4e)
+
+running 4 tests
+test test_bloch_dispersion_4_3_vs_1_isotropy ... ok
+test test_cg_cayley_vs_dense_unitary_and_repeatability ... ok
+test test_conjecture1_lockfiles_unchanged ... ok
+test test_nakajima_zwanzig_and_superoperator_k0_exact ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.70s
+
+     Running tests/preflight_conj2_round2.rs (target/release/deps/preflight_conj2_round2-3af6d021d0e8b220)
+
+running 3 tests
+test test_r2_1_exact_cayley_continuity_pauli_bound_and_uncut_equivalence ... ok
+test test_r2_2_loschmidt_refocusing_and_heis_bit_repeatability ... ok
+test test_r2_3_all_26_prior_conj1_and_conj2_r1_files_unchanged ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.53s
+
+     Running tests/preflight_conj3_round1.rs (target/release/deps/preflight_conj3_round1-2c6aac1ba869a9ea)
+
+running 3 tests
+test test_c3_1_eigenbasis_track_a_bridge_and_parseval_c3_8 ... ok
+test test_c3_2_poisson_kernel_wiener_khinchin_and_c3_6_repeatability ... ok
+test test_c3_3_all_37_prior_conj1_conj2_lean_fig_sha256_and_master_nonempty ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.05s
+
+     Running tests/preflight_conj4_round1.rs (target/release/deps/preflight_conj4_round1-9a2a320a9f5b1603)
+
+running 3 tests
+test test_c4_1_triangle_flux_alternating_betti_and_slice_invariance ... ok
+test test_c4_2_nonabelian_gauge_invariance_divergence_and_repeatability ... ok
+test test_c4_3_all_57_prior_conj1_conj2_conj3_lean_fig_sha256_and_master_nonempty ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.38s
+
+     Running tests/preflight_round2.rs (target/release/deps/preflight_round2-c27d7f513ae10f18)
+
+running 5 tests
+test test_r2_1_composite_ring_algebra_and_cuts ... ok
+test test_r2_2_composite_ring_holonomies ... ok
+test test_r2_3_curvature_immunity_cauchy_picket_fence ... ok
+test test_r2_4_quadrature_and_w_benchmarks_sanity ... ok
+test test_r2_5_repeatability_and_round1_sha256_integrity ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
+
+     Running tests/preflight_round3.rs (target/release/deps/preflight_round3-6fb5d55b78e10479)
+
+running 5 tests
+test test_r3_1_exact_finite_d_analytical_formulas_and_beta_quadrature ... ok
+test test_r3_2_flat_unitary_dft_bloch_control ... ok
+test test_r3_3_subspace_null_kernel_invariance ... ok
+test test_r3_4_evd_accuracy_eigenvalue_match_and_bit_repeatability ... ok
+test test_r3_5_round1_and_round2_sha256_integrity ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.61s
+
+     Running tests/preflight_round4.rs (target/release/deps/preflight_round4-472b1a75007e2af8)
+
+running 5 tests
+test test_r4_1_sparse_vs_dense_gcut_and_moore_penrose_projector ... ok
+test test_r4_2_polar_isometry_equivalence_q13 ... ok
+test test_r4_3_synthetic_heterogeneous_port_recovery_control ... ok
+test test_r4_4_cross_round_agreement_and_bit_repeatability_q13 ... ok
+test test_r4_5_all_34_prior_round123_sha256_integrity ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.24s
+
+     Running tests/preflight_round5.rs (target/release/deps/preflight_round5-626e3f0e391716ae)
+
+running 4 tests
+test test_r5_1_p3_wallpaper_group_algebra_and_local_3cycle_holonomies ... ok
+test test_r5_2_heisenberg_nilpotent_algebra_and_5plaquette_holonomy ... ok
+test test_r5_3_track2_m28_control_e_submatrix_and_bit_repeatability ... ok
+test test_r5_4_all_44_prior_round1234_sha256_integrity ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.28s
+
+     Running tests/preflight_round6.rs (target/release/deps/preflight_round6-ef9393ed01364d71)
+
+running 4 tests
+test test_r6_1_c3_3d_crystal_algebra_connectivity_and_holonomies ... ok
+test test_r6_2_exact_global_odd_trace_particle_hole_obstruction ... ok
+test test_r6_3_factorial_cuts_topology_and_bit_repeatability ... ok
+test test_r6_4_all_55_prior_round12345_sha256_integrity ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.02s
+
+     Running tests/preflight_round7.rs (target/release/deps/preflight_round7-cae797abb952ffac)
+
+running 4 tests
+test test_all_75_prior_round1_to_6_and_lean_files_unchanged ... ok
+test test_bit_identical_repeatability_neg_third ... ok
+test test_exact_agreement_at_half_with_rounds_2_and_4 ... ok
+test test_scar_bound_and_split_band_sanity ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.64s
+
+   Doc-tests incommensurate_cut_experiment
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
