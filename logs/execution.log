@@ -1,0 +1,327 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling crossbeam-utils v0.8.23
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.1
+   Compiling bytemuck v1.25.2
+   Compiling crossbeam-epoch v0.9.21
+   Compiling nano-gemm-codegen v0.2.1
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling version_check v0.9.5
+   Compiling libm v0.2.16
+   Compiling bitflags v2.13.2
+   Compiling paste v1.0.15
+   Compiling pulp v0.22.3
+   Compiling num-traits v0.2.19
+   Compiling raw-cpuid v11.6.0
+   Compiling pulp-wasm-simd-flag v0.1.1
+   Compiling cfg-if v1.0.5
+   Compiling either v1.19.0
+   Compiling reborrow v0.5.5
+   Compiling dyn-stack-macros v0.1.3
+   Compiling syn v1.0.109
+   Compiling once_cell v1.21.4
+   Compiling libc v0.2.191
+   Compiling seq-macro v0.3.6
+   Compiling nano-gemm-core v0.2.1
+   Compiling nano-gemm-c64 v0.2.1
+   Compiling nano-gemm-c32 v0.2.1
+   Compiling dyn-stack v0.13.2
+   Compiling nano-gemm-f32 v0.2.1
+   Compiling nano-gemm-f64 v0.2.1
+   Compiling defer v0.2.1
+   Compiling serde_core v1.0.229
+   Compiling crossbeam-queue v0.3.14
+   Compiling crossbeam-channel v0.5.17
+   Compiling zmij v1.0.23
+   Compiling syn v2.0.119
+   Compiling num-complex v0.4.6
+   Compiling syn v3.0.10
+   Compiling crossbeam v0.8.5
+   Compiling equator-macro v0.6.0
+   Compiling generativity v1.2.1
+   Compiling serde_json v1.0.154
+   Compiling atomic-wait v1.1.0
+   Compiling rayon v1.12.0
+   Compiling num_cpus v1.17.0
+   Compiling serde v1.0.229
+   Compiling equator v0.6.0
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling serde_derive v1.0.229
+   Compiling interpol v0.2.1
+   Compiling private-gemm-x86 v0.1.22
+   Compiling qd v0.8.0
+   Compiling equator-macro v0.4.2
+   Compiling equator-macro v0.2.1
+   Compiling faer-traits v0.24.0
+   Compiling gemm-common v0.19.0
+   Compiling equator v0.2.2
+   Compiling equator v0.4.2
+   Compiling spindle v0.2.6
+   Compiling gemm-f64 v0.19.0
+   Compiling gemm-c32 v0.19.0
+   Compiling gemm-f32 v0.19.0
+   Compiling gemm-c64 v0.19.0
+   Compiling gemm v0.19.0
+   Compiling nano-gemm v0.2.2
+   Compiling faer v0.24.4
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+error[E0435]: attempt to use a non-constant value in a constant
+   --> src/stats.rs:240:31
+    |
+240 |     let mut coeffs = [0.0f64; ncols];
+    |                               ^^^^^ non-constant value
+    |
+help: consider using `const` instead of `let`
+    |
+217 -     let ncols = DEG + 1;
+217 +     const ncols: /* Type */ = DEG + 1;
+    |
+
+warning: unused import: `faer::prelude::*`
+ --> src/schur.rs:3:5
+  |
+3 | use faer::prelude::*;
+  |     ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `faer::prelude::*`
+ --> src/stats.rs:1:5
+  |
+1 | use faer::prelude::*;
+  |     ^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `solve_in_place` found for struct `Lblt<T>` in the current scope
+   --> src/schur.rs:138:12
+    |
+138 |     factor.solve_in_place(&mut x_bdry);
+    |            ^^^^^^^^^^^^^^
+    |
+   ::: /home/tryggth2009/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/faer-0.24.4/src/linalg/solvers.rs:97:5
+    |
+ 97 |     fn solve_in_place(&self, rhs: impl AsMatMut<T = T, Rows = usize>) {
+    |        -------------- the method is available for `Lblt<Complex<f64>>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Solve` which provides `solve_in_place` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use faer::linalg::solvers::Solve;
+    |
+help: there is a method `rsolve_in_place` with a similar name
+    |
+138 |     factor.rsolve_in_place(&mut x_bdry);
+    |            +
+
+error[E0599]: no method named `solve_in_place` found for struct `Lblt<T>` in the current scope
+   --> src/schur.rs:304:12
+    |
+304 |     factor.solve_in_place(&mut x_bdry);
+    |            ^^^^^^^^^^^^^^
+    |
+   ::: /home/tryggth2009/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/faer-0.24.4/src/linalg/solvers.rs:97:5
+    |
+ 97 |     fn solve_in_place(&self, rhs: impl AsMatMut<T = T, Rows = usize>) {
+    |        -------------- the method is available for `Lblt<f64>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `Solve` which provides `solve_in_place` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use faer::linalg::solvers::Solve;
+    |
+help: there is a method `rsolve_in_place` with a similar name
+    |
+304 |     factor.rsolve_in_place(&mut x_bdry);
+    |            +
+
+error[E0599]: no method named `solve_lstsq` found for struct `faer::linalg::solvers::Qr<T>` in the current scope
+   --> src/stats.rs:239:34
+    |
+239 |     let coeffs_mat = design.qr().solve_lstsq(&y_stair);
+    |                                  ^^^^^^^^^^^
+    |
+   ::: /home/tryggth2009/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/faer-0.24.4/src/linalg/solvers.rs:664:5
+    |
+664 |     fn solve_lstsq<Rhs: AsMatRef<T = T, Rows = usize>>(
+    |        ----------- the method is available for `faer::linalg::solvers::Qr<f64>` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `SolveLstsq` which provides `solve_lstsq` is implemented but not in scope; perhaps you want to import it
+    |
+  1 + use faer::linalg::solvers::SolveLstsq;
+    |
+help: there is a method `solve_lstsq_in_place` with a similar name
+    |
+239 |     let coeffs_mat = design.qr().solve_lstsq_in_place(&y_stair);
+    |                                             +++++++++
+
+Some errors have detailed explanations: E0435, E0599.
+For more information about an error, try `rustc --explain E0435`.
+warning: `incommensurate-cut-experiment` (lib) generated 2 warnings
+error: could not compile `incommensurate-cut-experiment` (lib) due to 4 previous errors; 2 warnings emitted
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 12.11s
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 9.17s
+     Running tests/preflight.rs (target/release/deps/preflight-e6fcf64047153c89)
+
+running 6 tests
+test test_1_vertex_count_and_strict_6_regularity ... [PASS] Test 1 (q=13): |V| = 1092, strict 6-regularity, zero self-loops.
+[PASS] Test 1 (q=17): |V| = 2448, strict 6-regularity, zero self-loops.
+[PASS] Test 1 (q=19): |V| = 3420, strict 6-regularity, zero self-loops.
+[PASS] Test 1 (q=23): |V| = 6072, strict 6-regularity, zero self-loops.
+ok
+test test_2_exact_hermiticity_and_zero_trace ... [PASS] Test 2 (q=13): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+[PASS] Test 2 (q=17): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+[PASS] Test 2 (q=19): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+[PASS] Test 2 (q=23): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+ok
+test test_3_chiral_7_cycle_holonomy ... [PASS] Test 3 (q=13): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+[PASS] Test 3 (q=17): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+[PASS] Test 3 (q=19): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+[PASS] Test 3 (q=23): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+ok
+test test_4_cut_sizes_and_borel_left_invariance ... [PASS] Test 4 (q=13): |R_inc| = |R_alg| = 546 = N/2; all 14 Borel cosets have exact size 78; Borel left-invariance verified.
+[PASS] Test 4 (q=17): |R_inc| = |R_alg| = 1224 = N/2; all 18 Borel cosets have exact size 136; Borel left-invariance verified.
+[PASS] Test 4 (q=19): |R_inc| = |R_alg| = 1710 = N/2; all 20 Borel cosets have exact size 171; Borel left-invariance verified.
+[PASS] Test 4 (q=23): |R_inc| = |R_alg| = 3036 = N/2; all 24 Borel cosets have exact size 253; Borel left-invariance verified.
+ok
+test test_5_schur_dense_vs_sparse_and_real_vs_complex_equivalence_q13 ... 
+thread 'test_5_schur_dense_vs_sparse_and_real_vs_complex_equivalence_q13' (143) panicked at tests/preflight.rs:300:5:
+Dense vs sparse Schur mismatch: 2.4920154828578234e-10
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test test_6_spectral_diagnostics_sanity ... [PASS] Test 6: Spectral diagnostics sanity checks passed (picket fence + alternating spacings).
+ok
+
+failures:
+
+failures:
+    test_5_schur_dense_vs_sparse_and_real_vs_complex_equivalence_q13
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+
+error: test failed, to rerun pass `--test preflight`
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 8.93s
+     Running tests/preflight.rs (target/release/deps/preflight-e6fcf64047153c89)
+
+running 6 tests
+test test_1_vertex_count_and_strict_6_regularity ... [PASS] Test 1 (q=13): |V| = 1092, strict 6-regularity, zero self-loops.
+[PASS] Test 1 (q=17): |V| = 2448, strict 6-regularity, zero self-loops.
+[PASS] Test 1 (q=19): |V| = 3420, strict 6-regularity, zero self-loops.
+[PASS] Test 1 (q=23): |V| = 6072, strict 6-regularity, zero self-loops.
+ok
+test test_2_exact_hermiticity_and_zero_trace ... [PASS] Test 2 (q=13): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+[PASS] Test 2 (q=17): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+[PASS] Test 2 (q=19): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+[PASS] Test 2 (q=23): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+ok
+test test_3_chiral_7_cycle_holonomy ... [PASS] Test 3 (q=13): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+[PASS] Test 3 (q=17): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+[PASS] Test 3 (q=19): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+[PASS] Test 3 (q=23): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+ok
+test test_4_cut_sizes_and_borel_left_invariance ... [PASS] Test 4 (q=13): |R_inc| = |R_alg| = 546 = N/2; all 14 Borel cosets have exact size 78; Borel left-invariance verified.
+[PASS] Test 4 (q=17): |R_inc| = |R_alg| = 1224 = N/2; all 18 Borel cosets have exact size 136; Borel left-invariance verified.
+[PASS] Test 4 (q=19): |R_inc| = |R_alg| = 1710 = N/2; all 20 Borel cosets have exact size 171; Borel left-invariance verified.
+[PASS] Test 4 (q=23): |R_inc| = |R_alg| = 3036 = N/2; all 24 Borel cosets have exact size 253; Borel left-invariance verified.
+ok
+test test_5_schur_dense_vs_sparse_and_real_vs_complex_equivalence_q13 ...   [Diag q=13] H_eff spectrum range [-278.801, 2761.979]; max_abs_diff = 2.492e-10 (at lam=2761.979), max_rel_diff = 9.023e-14, lblt_res = 2.009e-13, sigma_asym = 3.560e-13
+[PASS] Test 5 (q=13): dense-vs-sparse max_rel_diff = 9.023e-14; real-vs-complex H_eff rel_diff = 2.042e-14, Sigma_dR rel_diff = 2.636e-14; repeat max_diff = 0.000e0 (bit-identical); LBLT rel residual = 2.009e-13.
+ok
+test test_6_spectral_diagnostics_sanity ... [PASS] Test 6: Spectral diagnostics sanity checks passed (picket fence + alternating spacings).
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s
+
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 12.31s
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 9.00s
+     Running tests/preflight.rs (target/release/deps/preflight-e6fcf64047153c89)
+
+running 6 tests
+test test_1_vertex_count_and_strict_6_regularity ... [PASS] Test 1 (q=13): |V| = 1092, strict 6-regularity, zero self-loops.
+[PASS] Test 1 (q=17): |V| = 2448, strict 6-regularity, zero self-loops.
+[PASS] Test 1 (q=19): |V| = 3420, strict 6-regularity, zero self-loops.
+[PASS] Test 1 (q=23): |V| = 6072, strict 6-regularity, zero self-loops.
+ok
+test test_2_exact_hermiticity_and_zero_trace ... [PASS] Test 2 (q=13): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+[PASS] Test 2 (q=17): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+[PASS] Test 2 (q=19): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+[PASS] Test 2 (q=23): max|H[u,v] - conj(H[v,u])| == 0, Tr(H) == 0 (Chiral & Real).
+ok
+test test_3_chiral_7_cycle_holonomy ... [PASS] Test 3 (q=13): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+[PASS] Test 3 (q=17): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+[PASS] Test 3 (q=19): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+[PASS] Test 3 (q=23): gamma_2 returns to [I] with holonomy +i (reverse -i); gamma_1 returns to [I] with holonomy +1.
+ok
+test test_4_cut_sizes_and_borel_left_invariance ... [PASS] Test 4 (q=13): |R_inc| = |R_alg| = 546 = N/2; all 14 Borel cosets have exact size 78; Borel left-invariance verified.
+[PASS] Test 4 (q=17): |R_inc| = |R_alg| = 1224 = N/2; all 18 Borel cosets have exact size 136; Borel left-invariance verified.
+[PASS] Test 4 (q=19): |R_inc| = |R_alg| = 1710 = N/2; all 20 Borel cosets have exact size 171; Borel left-invariance verified.
+[PASS] Test 4 (q=23): |R_inc| = |R_alg| = 3036 = N/2; all 24 Borel cosets have exact size 253; Borel left-invariance verified.
+ok
+test test_5_schur_dense_vs_sparse_and_real_vs_complex_equivalence_q13 ...   [Diag q=13] H_eff spectrum range [-278.801, 2761.979]; max_abs_diff = 6.048e-11 (at lam=2761.979), max_rel_diff = 4.471e-14, lblt_res = 5.474e-15, sigma_asym = 2.417e-13
+[PASS] Test 5 (q=13): dense-vs-sparse max_rel_diff = 4.471e-14; real-vs-complex H_eff rel_diff = 2.272e-14, Sigma_dR rel_diff = 2.089e-14; repeat max_diff = 0.000e0 (bit-identical); LBLT rel residual = 5.474e-15.
+ok
+test test_6_spectral_diagnostics_sanity ... [PASS] Test 6: Spectral diagnostics sanity checks passed (picket fence + alternating spacings).
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.09s
+
+==========================================================================================
+Incommensurate-Cut Conjecture (Conjecture 1) — Pre-Registered 4-Way Falsification Experiment
+Group family: PSL(2, F_q), q in [13, 17, 19, 23]; Shift E_0 = 0.5; Zero PRNGs.
+Benchmarks (Atas et al.): r_Poi=0.386294, r_GOE=0.5307, r_GUE=0.5996; slopes: GOE=0.20264, GUE=0.10132
+==========================================================================================
+
+--- Prime q = 13 ---
+Constructed PSL(2, F_13): N = 1092, M = 546
+  q=13 | A_closed_bulk           | H        | N=1092 M=1092 |dR|=   0 | null=   0 degen=0.9166 | K= 765 | <r>=0.00019 (SE_iid=0.00019, SE_jack=0.00019) | z_Poi=-2014.70 z_GOE=-2768.21 z_GUE=-3127.74 | slope=N/A | t=0.41s
+  q=13 | B_algebraic_cut         | H_eff    | N=1092 M= 546 |dR|= 468 | null=   0 degen=0.7706 | K= 383 | <r>=0.02642 (SE_iid=0.00589, SE_jack=0.00587) | z_Poi= -61.34 z_GOE= -85.96 z_GUE= -97.70 | slope=N/A | t=0.12s | res=6.89e-14
+  q=13 | B_algebraic_cut         | Sigma_dR | N=1092 M= 546 |dR|= 468 | null=  78 degen=0.8073 | K= 273 | <r>=0.02654 (SE_iid=0.00696, SE_jack=0.00807) | z_Poi= -44.60 z_GOE= -62.50 z_GUE= -71.04 | slope=N/A | t=0.11s | res=6.89e-14 | unfilt_<r>=0.01954
+  q=13 | C_real_incommensurate   | H_eff    | N=1092 M= 546 |dR|= 523 | null=   0 degen=0.0000 | K= 383 | <r>=0.52244 (SE_iid=0.01341, SE_jack=0.01557) | z_Poi=   8.74 z_GOE=  -0.53 z_GUE=  -4.96 | slope=7.57461 (R2=0.9496, mono=false) | t=0.13s | res=6.46e-15
+  q=13 | C_real_incommensurate   | Sigma_dR | N=1092 M= 546 |dR|= 523 | null=  16 degen=0.0287 | K= 354 | <r>=0.52818 (SE_iid=0.01309, SE_jack=0.01380) | z_Poi=  10.28 z_GOE=  -0.18 z_GUE=  -5.18 | slope=46.87082 (R2=0.8747, mono=false) | t=0.15s | res=6.46e-15 | unfilt_<r>=0.50464
+  q=13 | D_chiral_incommensurate | H_eff    | N=1092 M= 546 |dR|= 523 | null=   0 degen=0.0000 | K= 383 | <r>=0.57227 (SE_iid=0.01211, SE_jack=0.01476) | z_Poi=  12.60 z_GOE=   2.82 z_GUE=  -1.85 | slope=11.48387 (R2=0.9259, mono=false) | t=0.16s | res=5.47e-15
+  q=13 | D_chiral_incommensurate | Sigma_dR | N=1092 M= 546 |dR|= 523 | null=  17 degen=0.0307 | K= 355 | <r>=0.59295 (SE_iid=0.01198, SE_jack=0.01119) | z_Poi=  18.47 z_GOE=   5.56 z_GUE=  -0.59 | slope=44.68852 (R2=0.8727, mono=false) | t=0.16s | res=5.47e-15 | unfilt_<r>=0.56239
+
+--- Prime q = 17 ---
+Constructed PSL(2, F_17): N = 2448, M = 1224
+  q=17 | A_closed_bulk           | H        | N=2448 M=2448 |dR|=   0 | null=   0 degen=0.9375 | K=1713 | <r>=0.00043 (SE_iid=0.00043, SE_jack=0.00043) | z_Poi=-889.98 z_GOE=-1223.05 z_GUE=-1381.97 | slope=N/A | t=2.29s
+  q=17 | B_algebraic_cut         | H_eff    | N=2448 M=1224 |dR|=1224 | null=   0 degen=0.8242 | K= 857 | <r>=0.01947 (SE_iid=0.00365, SE_jack=0.00288) | z_Poi=-127.35 z_GOE=-177.48 z_GUE=-201.41 | slope=N/A | t=0.68s | res=3.30e-14
+  q=17 | B_algebraic_cut         | Sigma_dR | N=2448 M=1224 |dR|=1224 | null=   0 degen=0.8242 | K= 857 | <r>=0.02029 (SE_iid=0.00353, SE_jack=0.00370) | z_Poi= -98.92 z_GOE=-137.95 z_GUE=-156.57 | slope=N/A | t=0.69s | res=3.30e-14 | unfilt_<r>=0.02029
+  q=17 | C_real_incommensurate   | H_eff    | N=2448 M=1224 |dR|=1176 | null=   1 degen=0.0008 | K= 857 | <r>=0.51010 (SE_iid=0.00887, SE_jack=0.01447) | z_Poi=   8.55 z_GOE=  -1.42 z_GUE=  -6.18 | slope=11.53031 (R2=0.9152, mono=true) | t=0.27s | res=8.06e-14
+  q=17 | C_real_incommensurate   | Sigma_dR | N=2448 M=1224 |dR|=1176 | null=  83 degen=0.0698 | K= 766 | <r>=0.52849 (SE_iid=0.00923, SE_jack=0.00941) | z_Poi=  15.11 z_GOE=  -0.23 z_GUE=  -7.55 | slope=50.72761 (R2=0.8592, mono=false) | t=0.26s | res=8.06e-14 | unfilt_<r>=0.47643
+  q=17 | D_chiral_incommensurate | H_eff    | N=2448 M=1224 |dR|=1176 | null=   0 degen=0.0000 | K= 857 | <r>=0.58306 (SE_iid=0.00846, SE_jack=0.01037) | z_Poi=  18.97 z_GOE=   5.05 z_GUE=  -1.59 | slope=11.11535 (R2=0.8937, mono=false) | t=0.83s | res=2.54e-15
+  q=17 | D_chiral_incommensurate | Sigma_dR | N=2448 M=1224 |dR|=1176 | null=  84 degen=0.0706 | K= 765 | <r>=0.62858 (SE_iid=0.00795, SE_jack=0.00965) | z_Poi=  25.11 z_GOE=  10.14 z_GUE=   3.00 | slope=51.33029 (R2=0.8623, mono=false) | t=0.80s | res=2.54e-15 | unfilt_<r>=0.56369
+
+--- Prime q = 19 ---
+Constructed PSL(2, F_19): N = 3420, M = 1710
+  q=19 | A_closed_bulk           | H        | N=3420 M=3420 |dR|=   0 | null=   0 degen=0.9447 | K=2393 | <r>=0.00037 (SE_iid=0.00037, SE_jack=0.00037) | z_Poi=-1034.35 z_GOE=-1421.39 z_GUE=-1606.06 | slope=N/A | t=8.18s
+  q=19 | B_algebraic_cut         | H_eff    | N=3420 M=1710 |dR|=1710 | null=   0 degen=0.8426 | K=1197 | <r>=0.02011 (SE_iid=0.00306, SE_jack=0.00250) | z_Poi=-146.70 z_GOE=-204.55 z_GUE=-232.15 | slope=N/A | t=2.53s | res=1.13e-15
+  q=19 | B_algebraic_cut         | Sigma_dR | N=3420 M=1710 |dR|=1710 | null= 342 degen=0.8736 | K= 957 | <r>=0.02103 (SE_iid=0.00378, SE_jack=0.00277) | z_Poi=-131.65 z_GOE=-183.69 z_GUE=-208.53 | slope=N/A | t=2.36s | res=1.13e-15 | unfilt_<r>=0.01465
+  q=19 | C_real_incommensurate   | H_eff    | N=3420 M=1710 |dR|=1638 | null=   0 degen=0.0000 | K=1197 | <r>=0.53762 (SE_iid=0.00749, SE_jack=0.00833) | z_Poi=  18.16 z_GOE=   0.83 z_GUE=  -7.44 | slope=10.71917 (R2=0.8784, mono=false) | t=1.16s | res=3.76e-15
+  q=19 | C_real_incommensurate   | Sigma_dR | N=3420 M=1710 |dR|=1638 | null=  71 degen=0.0428 | K=1096 | <r>=0.52044 (SE_iid=0.00773, SE_jack=0.01138) | z_Poi=  11.79 z_GOE=  -0.90 z_GUE=  -6.96 | slope=50.48176 (R2=0.8592, mono=false) | t=1.08s | res=3.76e-15 | unfilt_<r>=0.48581
+  q=19 | D_chiral_incommensurate | H_eff    | N=3420 M=1710 |dR|=1638 | null=   0 degen=0.0000 | K=1197 | <r>=0.58527 (SE_iid=0.00681, SE_jack=0.01302) | z_Poi=  15.29 z_GOE=   4.19 z_GUE=  -1.10 | slope=7.81097 (R2=0.8923, mono=true) | t=2.19s | res=2.26e-14
+  q=19 | D_chiral_incommensurate | Sigma_dR | N=3420 M=1710 |dR|=1638 | null=  71 degen=0.0428 | K=1096 | <r>=0.61913 (SE_iid=0.00676, SE_jack=0.01017) | z_Poi=  22.90 z_GOE=   8.70 z_GUE=   1.92 | slope=64.90592 (R2=0.8732, mono=false) | t=2.14s | res=2.26e-14 | unfilt_<r>=0.57964
+
+--- Prime q = 23 ---
+Constructed PSL(2, F_23): N = 6072, M = 3036
+  [Control A q=23] Included: q=19 Control A took 8.18s; cubic O(N^3) projection for q=23 (N=6072) is 45.8s < 180s budget.
+  q=23 | A_closed_bulk           | H        | N=6072 M=6072 |dR|=   0 | null=   0 degen=0.9547 | K=4251 | <r>=0.00013 (SE_iid=0.00013, SE_jack=0.00013) | z_Poi=-3037.68 z_GOE=-4173.61 z_GUE=-4715.60 | slope=N/A | t=42.46s
+  q=23 | B_algebraic_cut         | H_eff    | N=6072 M=3036 |dR|=3036 | null=   0 degen=0.8699 | K=2125 | <r>=0.01745 (SE_iid=0.00213, SE_jack=0.00205) | z_Poi=-180.08 z_GOE=-250.58 z_GUE=-284.22 | slope=N/A | t=11.51s | res=2.49e-15
+  q=23 | B_algebraic_cut         | Sigma_dR | N=6072 M=3036 |dR|=3036 | null=   0 degen=0.8699 | K=2125 | <r>=0.01774 (SE_iid=0.00230, SE_jack=0.00148) | z_Poi=-249.31 z_GOE=-347.00 z_GUE=-393.61 | slope=N/A | t=11.18s | res=2.49e-15 | unfilt_<r>=0.01774
+  q=23 | C_real_incommensurate   | H_eff    | N=6072 M=3036 |dR|=2937 | null=   0 degen=0.0000 | K=2125 | <r>=0.52199 (SE_iid=0.00564, SE_jack=0.00850) | z_Poi=  15.97 z_GOE=  -1.02 z_GUE=  -9.13 | slope=10.34648 (R2=0.9059, mono=true) | t=5.21s | res=3.00e-15
+  q=23 | C_real_incommensurate   | Sigma_dR | N=6072 M=3036 |dR|=2937 | null= 162 degen=0.0548 | K=1942 | <r>=0.52945 (SE_iid=0.00571, SE_jack=0.00771) | z_Poi=  18.57 z_GOE=  -0.16 z_GUE=  -9.10 | slope=59.07760 (R2=0.8482, mono=false) | t=4.98s | res=3.00e-15 | unfilt_<r>=0.48798
+  q=23 | D_chiral_incommensurate | H_eff    | N=6072 M=3036 |dR|=2937 | null=   0 degen=0.0000 | K=2125 | <r>=0.60383 (SE_iid=0.00497, SE_jack=0.00681) | z_Poi=  31.94 z_GOE=  10.74 z_GUE=   0.62 | slope=12.10510 (R2=0.8780, mono=false) | t=10.96s | res=9.20e-15
+  q=23 | D_chiral_incommensurate | Sigma_dR | N=6072 M=3036 |dR|=2937 | null= 162 degen=0.0548 | K=1942 | <r>=0.60050 (SE_iid=0.00521, SE_jack=0.00402) | z_Poi=  53.30 z_GOE=  17.37 z_GUE=   0.22 | slope=61.51170 (R2=0.8519, mono=false) | t=10.47s | res=9.20e-15 | unfilt_<r>=0.55204
+
+==========================================================================================
+Experiment complete in 106.62s.
+Saved: results/ablation_metrics.json
+Saved: results/ablation_summary.csv
+Saved: results/number_variance_curves.csv
+==========================================================================================

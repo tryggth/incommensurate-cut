@@ -1,0 +1,326 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Serif}
+\babelfont{sf}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{1B365D}
+\definecolor{subaccent}{HTML}{2B547E}
+\definecolor{rowtint}{HTML}{F4F7FA}
+\definecolor{rulegray}{HTML}{CBD5E1}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=subaccent,
+    citecolor=subaccent,
+    pdftitle={GUE Universality and Bulk-Boundary Complementarity from Incommensurate Cuts of Deterministic Chiral Cayley Graphs}
+}
+
+\newtheorem{theorem}{Proposition}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.2cm}\textbf{\textcolor{accent}{GUE Universality, Logarithmic Hyperuniformity, and Bulk--Boundary Complementarity from Incommensurate Cuts of Deterministic Chiral Cayley Graphs}}}
+\author{Pre-Registered Computational \& Formalized Mathematical Physics Note (v3) \\ \small Companion Artifact: \texttt{incommensurate-cut-experiment} (64 Rust Files + 28 Zero-\texttt{sorry} Lean 4 Theorems, Zero PRNGs)}
+\date{December 4, 2026}
+
+\begin{document}
+
+\maketitle
+\vspace{-0.6cm}
+\textcolor{rulegray}{\hrule height 0.8pt}
+\vspace{0.3cm}
+
+\begin{abstract}
+\noindent Standard constructions of Random Matrix Theory (RMT) universality on graphs rely either on ensemble disorder (random regular graphs) or on injecting $\mathbb{Q}$-linearly independent irrational edge lengths from $\mathbb{R}$ (quantum graphs), whereas closed deterministic Cayley graphs with unit edge lengths collapse into massive representation degeneracies. Across six pre-registered computational rounds in Rust paired with $28$ kernel-checked Lean 4 theorems, we show that \textbf{Gaussian Unitary Ensemble ($\mathrm{GUE}$, $\beta = 2$)} spacing, Dyson--Mehta logarithmic hyperuniformity ($1/\pi^2$), and interior Porter--Thomas wavefunction amplitudes emerge with \textbf{zero random numbers, zero irrational phases, and zero fitted parameters} when a deterministic Gaussian-integer ($\mathbb{Z}[i]$) Cayley graph is sliced by an additive integer ordering incommensurate with group multiplication and reduced at the rational energy shift $E_0 = \tfrac{1}{2}$.
+
+Testing across simple prime-field expanders $\mathrm{PSL}(2, \mathbb{F}_q)$ ($q \in \{13, 17, 19, 23\}$), $100\%$ prime-free congruence rings $\mathrm{SL}(2, \mathbb{Z}/m\mathbb{Z})/\{\pm I\}$ ($m \in \{16, 20, 24, 28\}$, reaching $\mathrm{slope}_W = 0.1071 \pm 0.0279$ at $m = 28$, $0.21\sigma$ from $1/\pi^2 = 0.10132$), bare Dirichlet subgraphs ($H_{RR}^{\mathrm{gc}}$ and $2$-core $H_{RR}^{\mathrm{2core}}$), nilpotent $\mathrm{Heis}_3(\mathbb{Z}/m\mathbb{Z})$, and a $2 \times 2$ dimension-by-shear factorial across amenable crystals $\{2\mathrm{D}\ p3_m,\, 3\mathrm{D}\ c3_m\} \times \{\text{Planar F\o lner},\, \text{Quadratic Sheared}\}$ isolates three necessary and jointly sufficient pillars: (i) discrete $\mathbb{Z}[i]$ cycle chirality, (ii) symmetry-shattering cut incommensurability, and (iii) \textbf{transient metallic growth dimension $d_{\mathrm{growth}} \ge 3$} ($g_{\mathrm{Th}} \to \infty$ above the $2\mathrm{D}$ P\'olya/Anderson barrier: $3\mathrm{D}\ c3_{12}$ passes $\mathrm{GUE}$ even on a flat planar F\o lner cut, whereas $2\mathrm{D}\ p3_{44}$ Anderson-localizes even under volume-law cut shear). Finally, Lean-verified operator identities establish an algebraic \textbf{bulk--boundary complementarity} between the unscarred boundary channel $\Sigma_{\partial R}$ and the gap-scarred interior $H_{\mathrm{eff}}$, alongside a severe resonance instability under non-local Cut-Gram whitening ($\widehat{\Sigma}_{\mathrm{gram}}$).
+\end{abstract}
+
+\vspace{0.2cm}
+\textcolor{rulegray}{\hrule height 0.8pt}
+
+\section{Motivation: Deterministic Graph Chaos Without $\mathbb{R}$ or Ensembles}
+
+When does a discrete deterministic network exhibit universal quantum-chaotic spectral rigidity and delocalized Gaussian wavefunctions? Three classical lines of work bracket this question, yet each either fails RMT universality or imports an auxiliary source of randomness or continuum structure:
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.22em]
+    \item \textbf{Metric Quantum Graphs Require Irrational Reals:} Kottos and Smilansky \cite{kottos1997} demonstrated that wave operators on finite graphs follow $\mathrm{GOE}$ or $\mathrm{GUE}$ statistics if and only if the edge lengths $L_e \in \mathbb{R}$ are irrational and $\mathbb{Q}$-linearly independent. On combinatorial graphs with equal unit edge lengths ($L_e = 1$), periodic-orbit lengths become integer-commensurate and RMT universality breaks down.
+    \item \textbf{Random Regular Graphs Require Ensemble Sampling:} Unit-length $d$-regular graphs achieve $\mathrm{GOE}$ spacing in the bulk \cite{bhy2019}, but the universality proof relies from the outset on equipping the set of all graphs with an external probability measure. Conversely, replacing coherent amplitudes on a single graph with nonnegative Markov transition matrices cannot support oscillatory wave transport: the group of \emph{invertible nonnegative stochastic matrices} (whose inverse is also nonnegative stochastic) is merely the permutation group $S_N$, while any genuinely branching nonnegative stochastic matrix $P \notin S_N$ suffers Perron--Frobenius spectral contraction ($|\lambda_i| < 1$ outside periodic blocks). Minimal lossless interference without continuous angles requires Hermitian weights in the Gaussian integers $\mathbb{Z}[i]$ ($\{0, \pm 1, \pm i\}$).
+    \item \textbf{Arithmetic Chaos \& Closed Cayley Expanders Collapse Under Symmetry:} Geodesic flows on arithmetic surfaces \cite{bggs1992} and finite $\mathrm{SL}_2$ Cayley expanders \cite{bg2008} mix exponentially fast, yet commuting Hecke operators or left group translations force massive eigenvalue degeneracies ($84\%$--$95\%$ in our closed-bulk baselines). Meanwhile, Montgomery's discovery \cite{montgomery1973} that Riemann zeta zeros obey $\mathrm{GUE}$ pair correlation suggests a purely deterministic symmetry-breaking mechanism: in Erd\H{o}s--Kac number theory, deterministic multiplicative structure behaves statistically when sliced by an \emph{incommensurate additive window} $[1, X] \subset \mathbb{Z}$.
+\end{enumerate}
+
+This motivates the \textbf{Incommensurate-Cut Conjecture (Conjecture 1)}, locked down empirically across Rounds 1--6 and formally anchored in Lean 4: \emph{On a connected, bounded-degree deterministic Cayley graph weighted in $\{0, 1, \pm i\}$, universal $\mathrm{GUE}$ ($\beta = 2$) spectral stiffness and local complex-Gaussian eigenstates emerge without random parameters or irrational phases whenever (i) local $\mathbb{Z}[i]$ Wilson loops break antiunitary time-reversal symmetry, (ii) an incommensurate integer half-cut shatters left-translation and congruence symmetries ($\mathrm{Stab}_{\mathrm{Aut}(H)}(R) = \{1\}$), and (iii) the graph has transient metallic growth dimension $d_{\mathrm{growth}} \ge 3$ ($g_{\mathrm{Th}} \to \infty$, including polynomial-growth $3\mathrm{D}$ crystals as well as exponential expanders).}
+
+\section{Exact Algebraic Constructions Across Three Group Tracks}
+
+Throughout, $z^*$ denotes scalar complex conjugation, $A^{\mathsf{T}}$ denotes the unconjugated transpose, and $A^\dagger = (A^*)^{\mathsf{T}}$ denotes the Hermitian adjoint. Every graph is strict $6$-regular with zero self-loops and Hermitian entries $H_{uv} = H_{vu}^* \in \{0, 1, +i, -i\}$.
+
+\subsection{Track 1: Simple Prime-Field Expanders $G_q = \mathrm{PSL}(2, \mathbb{F}_q)$}
+For odd primes $q \in \{13, 17, 19, 23\}$, enumerate $x = (a,b,c,d) \in \{0,\dots,q-1\}^4$ with $ad - bc \equiv 1 \pmod q$, keeping $x$ as the canonical representative of $[x] \in \mathrm{PSL}(2, \mathbb{F}_q)$ iff $x < (-x \bmod q)$ lexicographically. This gives $N = q(q^2 - 1)/2 \in \{1092, 2448, 3420, 6072\}$ and half-cut size $M = N/2 \in \{546, 1224, 1710, 3036\}$. Right-multiplication $[x] \mapsto [x g_r \bmod q]$ uses $2^{-1} \equiv (q+1)/2 \pmod q$:
+\[
+g_1 = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad
+g_2 = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \qquad
+g_3 = \begin{pmatrix} 2 & 0 \\ 0 & 2^{-1} \end{pmatrix}.
+\]
+In the \textbf{Chiral} scheme, directed steps $u \to [u s]$ carry $w(g_1^{\pm 1}) = +1$, $w(g_2^{\pm 1}) = \pm i$, and $w(g_3^{\pm 1}) = \pm i$; in the \textbf{Real} control, all six generators carry $+1$.
+
+\begin{lemma}[Obstruction of Local $U(1) \rtimes \mathrm{PGL}_2$ Time-Reversal and Global Unitary Particle--Hole]
+While every Hermitian matrix $H = V\Lambda V^\dagger$ is globally $U(N)$-conjugate to $H^*$ via $U = V V^{\mathsf{T}}$, no transformation in the structural gauge-automorphism group $U(1)^V \rtimes \mathrm{PGL}(2, \mathbb{F}_q)$ maps $H \mapsto H^*$ for $q \ge 13$: the closed $7$-cycle $\gamma_2 = g_3^{-1} g_2 g_3 g_2^{-4} = I$ carries gauge-invariant Wilson holonomy $\Phi(\gamma_2) = (-i)(+i)(+i)(-i)^4 = +i \neq \Phi(\gamma_2^{-1}) = -i$, and any $M \in \mathrm{PGL}(2, \mathbb{F}_q)$ inverting hyperbolic $g_3 \mapsto g_3^{-1}$ is anti-diagonal, swapping parabolic $g_1^{\pm 1} \leftrightarrow g_2^{\pm 1}$ and mapping $(1, +i, +i) \mapsto (\pm i, 1, -i) \neq (1, -i, -i)$. Moreover, exact `i64` $\mathbb{Z}[i]$ walk enumeration (Round 6) proves $(H^7)_{0,0} = 42, 28, 42, 14 > 0$ on $\mathrm{PSL}(2, \mathbb{F}_q)$ for $q = 13, 17, 19, 23$ ($\operatorname{Tr}(H^7) = N(H^7)_{0,0} \neq 0$, generated at $q = 23$ by the $14$ cyclic/reversed shifts of odd $7$-cycle $\gamma_1 = g_3 g_1 g_3^{-1} g_1^{-4} = I$) and $\operatorname{Tr}(H^3) = 6N > 0$ on Track 2, $p3_m$, and $c3_m$, ruling out $U H U^\dagger = -H$ for \emph{all} $U \in U(N)$.
+\end{lemma}
+
+\subsection{Track 2: Prime-Free Congruence Rings $\mathrm{SL}(2, \mathbb{Z}/m\mathbb{Z})/\{\pm I\}$}
+To eliminate prime-field arithmetic completely, Track 2 replaces $\mathbb{F}_q$ with composite rings $\mathbb{Z}/m\mathbb{Z}$ for $m \in \{16, 20, 24, 28\}$---including the pure $2$-adic local ring $\mathbb{Z}/16\mathbb{Z}$ ($16 = 2^4$, containing nilpotents $4^2 \equiv 0$ and zero odd primes). Taking $ad - bc \equiv 1 \pmod m$ modulo $x \sim -x \bmod m$ constructs the quotient group $\mathrm{SL}(2, \mathbb{Z}/m\mathbb{Z})/\{\pm I\}$ of exact order:
+\[
+N = \frac{m^3}{2}\prod_{p \mid m}\left(1 - \frac{1}{p^2}\right) \in \{1536,\, 2880,\, 4608,\, 8064\}, \qquad M = \frac{N}{2} \in \{768,\, 1440,\, 2304,\, 4032\}.
+\]
+(Note that $\mathrm{PSL}(2, \mathbb{Z}/m\mathbb{Z}) = \mathrm{SL}_2 / Z$ would quotient by all scalar roots of $\lambda^2 \equiv 1 \pmod m$---$4$ roots for $m \in \{16,20,28\}$ and $8$ roots for $m = 24$---so $\mathrm{SL}(2, \mathbb{Z}/m\mathbb{Z})/\{\pm I\}$ retains a central subgroup of order $2$ or $4$ alongside normal congruence quotients that the cut must also break.) Division-free $\mathrm{SL}(2, \mathbb{Z})$ generators retain $g_1, g_2$ and set $g_3$ to Arnold's cat matrix:
+\[
+g_3 = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}, \qquad
+g_3^{-1} \equiv \begin{pmatrix} 1 & m-1 \\ m-1 & 2 \end{pmatrix} \pmod m,
+\]
+with chiral weights $(1, +i, +i)$, giving $g_1 g_2 g_3^{-1} = I$ ($\Phi = +1$, odd length $3$) and $(g_1 g_2^{-1})^3 = -I \equiv [I]$ ($\Phi = +i$, reverse $-i$).
+
+\subsection{Track 3 (Controls F \& Round 6): Amenable Polynomial-Growth Groups ($d = 2, 3, 4$)}
+To separate spectral expansion ($d = \infty$), spatial transience ($d \ge 3$ vs.\ recurrent $d = 2$), and boundary cut shear ($B/M = \Omega(1)$ vs.\ F\o lner $O(1/m)$), Rounds 5--6 evaluate three $6$-regular amenable non-Abelian families with identical $(1, +i, +i)$ weights:
+\begin{itemize}[leftmargin=1.6em, itemsep=0.2em]
+    \item \textbf{2D Wallpaper Crystal $p3_m = (\mathbb{Z}/m\mathbb{Z})^2 \rtimes C_3$ ($d = 2$, $m \in \{20, 28, 36, 44\}$):} $N = 3m^2 \in \{1200, 2352, 3888, 5808\}$, $C_3$ action $R(u,v) = (-v, u-v) \bmod m$, generators $g_1 = (1,0,0)$, $g_2 = (0,0,1)$, $g_3 = (1,0,1)$ ($\operatorname{Tr}(H^3) = 6N > 0$; $g_2^3 = g_3^3 = I$ have $\Phi = -i$).
+    \item \textbf{3D Cubic Screw Crystal $c3_m = (\mathbb{Z}/m\mathbb{Z})^3 \rtimes C_3$ ($d = 3$, $m \in \{8, 10, 12\}$):} $N = 3m^3 \in \{1536, 3000, 5184\}$, cyclic axis action $P(x,y,z) = (z,x,y)$, generators $g_1 = (1,0,0;0)$, $g_2 = (0,0,0;1)$, $g_3 = (1,0,0;1)$ ($g_1 g_2 g_3^{-1} = I$ gives $\operatorname{Tr}(H^3) = 6N > 0$; $g_2^3 = I$ gives $\Phi = -i$).
+    \item \textbf{3D Nilpotent Heisenberg Group $\mathrm{Heis}_3(\mathbb{Z}/m\mathbb{Z})$ ($d = 4$, $m \in \{12, 16\}$):} $2$-step nilpotent, zero asymptotic spectral gap, $N = m^3 \in \{1728, 4096\}$, $(x_1,y_1,z_1)(x_2,y_2,z_2) = (x_1+x_2, y_1+y_2, z_1+z_2+x_1 y_2) \bmod m$, generators $g_1 = (1,0,0)$, $g_2 = (0,1,0)$, $g_3 = (2,2,1)$ ($5$-plaquette $g_2 g_1 g_2 g_1 g_3^{-1} = I$ has $\Phi = +i$; on even $m$, $U = \mathrm{diag}((-1)^x)$ gives $U H^* U^\dagger = -H$ so $\operatorname{Tr}(H^{2k+1}) = 0$, broken on $H_{\mathrm{eff}}$ by $E_0 = \tfrac{1}{2}$).
+\end{itemize}
+
+\subsection{Cut Geometries, Bare Dirichlet Subgraphs \& Rational Schur Folding}
+Vertices $V$ are partitioned into $R$ ($|R| = M$) and $E = V \setminus R$ ($|E| = M$) via three deterministic rules:
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.18em]
+    \item \textbf{Planar \& Quadratic-Sheared Archimedean Cuts:} Sort integer coordinates ascending in $\mathbb{Z}$ (without modular reduction) by $S_{\mathrm{arch}}(x) = 2a + 3b + 5c + 7d$ (Track 1), composite $S_{\mathrm{comp}}(x) = 4a + 6b + 8c + 9d$ (Track 1 control \& Track 2; $4x + 6y + 8z$ on $\mathrm{Heis}_3$), or in Round 6's $2 \times 2$ crystal factorial: \textbf{Planar F\o lner} ($4x + 6y + 8r$ on $p3_m$; $4x + 6y + 8z + 9r$ on $c3_m$, $B/M = O(1/m)$) versus \textbf{Quadratic Sheared Non-F\o lner} ($+12((xy + x^2 + y^2) \bmod m)$ on $p3_m$; $+12((xy + yz + zx) \bmod m)$ on $c3_m$, $B/M = \Omega(1)$), tie-broken by canonical base-$m$ address.
+    \item \textbf{Commensurate Borel Cut ($R_{\mathrm{alg}}$, Control B):} Partition $\mathrm{PSL}(2, \mathbb{F}_q)$ into right cosets $Bx$ of upper-triangular Borel $B$ ($|B| = q(q-1)/2$) via $\rho(x) = c d^{-1} \bmod q$ ($\rho = q$ if $d = 0$), taking $\rho(x) < (q+1)/2$. By Mackey decomposition at $q = 23$, $B$ has eleven $1\mathrm{D}$ and two $11\mathrm{D}$ irreps, bounding distinct levels in $\ell^2(R_{\mathrm{alg}})$ to $\le 396$ of $3036$---an exact degeneracy floor of $20/23 \approx 0.8696$ (matching our empirical $0.8699$).
+\end{enumerate}
+
+Writing $H = \left(\begin{smallmatrix} H_{RR} & H_{RE} \\ H_{ER} & H_{EE} \end{smallmatrix}\right)$, Round 5's \textbf{Control E} evaluates the bare Dirichlet block $H_{RR}$ ($H_{RE} = 0$, zero bath folding) on both the giant connected component $R_{\mathrm{gc}} \subseteq R$ ($H_{RR}^{\mathrm{gc}}$) and the iteratively tree-peeled $2$-core $R_{\mathrm{2core}} \subseteq R$ ($H_{RR}^{\mathrm{2core}}$, minimum degree $\ge 2$). Rounds 1--5 compare these against Schur-complement exterior folding at fixed rational shift $E_0 = \tfrac{1}{2}$ on the interior ($H_{\mathrm{eff}}$, $M \times M$) and on the cut boundary $\partial R$ ($\Sigma_{\partial R}$, $B \times B$, $B = |\partial R|$):
+\begin{equation}
+H_{\mathrm{eff}} = H_{RR} - H_{RE}\left(H_{EE} - \tfrac{1}{2}I_E\right)^{-1} H_{ER}, \qquad
+\Sigma_{\partial R} = H_{\partial R, E}\left(H_{EE} - \tfrac{1}{2}I_E\right)^{-1} H_{E, \partial R}.
+\label{eq:schur}
+\end{equation}
+
+\begin{lemma}[Unconditional Nonsingularity at $E_0 = \tfrac{1}{2}$]
+Since $H_{EE} \in \mathbb{Z}[i]^{M \times M}$ is Hermitian, $P(\lambda) = \det(\lambda I_E - H_{EE})$ satisfies $[P(\lambda^*)]^* = \det(\lambda I_E - H_{EE}^{\mathsf{T}}) = P(\lambda)$ and is therefore monic in $\mathbb{Z}[\lambda]$. By the Rational Root Theorem, $\tfrac{1}{2} \notin \operatorname{spec}(H_{EE}) \cup \operatorname{spec}(H)$ holds unconditionally for every graph and cut.
+\end{lemma}
+
+\section{Operator Identities \& Unfolding-Free Diagnostics}
+
+\begin{theorem}[Interior Fixed-Point Gap Scar vs.\ Generic Boundary Cut-Rank]
+Let $P_R : \mathbb{C}^V \to \mathbb{C}^R$ be coordinate restriction ($P_R P_R^\dagger = I_R$) and $G_{\mathrm{cut}} = H_{\partial R, E} H_{E, \partial R}$ ($B \times B$).
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.15em]
+    \item \textbf{Unconditional Scar on $H_{\mathrm{eff}}$:} Block inversion gives $(H_{\mathrm{eff}}(E_0) - E_0 I_R)^{-1} = P_R(H - E_0 I_V)^{-1}P_R^\dagger$; since $\|P_R\|_2 = 1$, every eigenvalue of $H_{\mathrm{eff}}(E_0)$ obeys $\min_j |\lambda_j(H_{\mathrm{eff}}) - E_0| \ge \operatorname{dist}(E_0, \operatorname{spec}(H))$, punching a forbidden bulk gap around $E_0$ whenever $E_0$ lies in a spectral gap of $H$.
+    \item \textbf{Generic Rank of $\Sigma_{\partial R}$:} $\operatorname{rank}(\Sigma_{\partial R}(E_0)) \le \operatorname{rank}(G_{\mathrm{cut}})$ holds unconditionally. Because $-(H_{EE} - E_0 I_E)^{-1} \succ 0$ for $E_0 < -\lambda_{\max}(H_{EE})$ and active minors of $\Sigma_{\partial R}(E_0)$ are rational functions of $E_0$, equality $\operatorname{rank}(\Sigma_{\partial R}(E_0)) = \operatorname{rank}(G_{\mathrm{cut}})$ holds for all $E_0 \notin \operatorname{spec}(H_{EE})$ outside at most a finite set of algebraic cancellation energies (though tuned finite counterexamples exist when $(H_{EE} - E_0 I_E)^{-1}$ is indefinite; empirically at $E_0 = \tfrac{1}{2}$, exact equality $D_{\mathrm{act}} = \operatorname{rank}(G_{\mathrm{cut}})$ held in $51/51$ Round 4 operators).
+\end{enumerate}
+\end{theorem}
+
+\textbf{Unfolding-Free Spectral Rigidity ($W_\theta(k)$):} Mapping active bulk levels ($|\lambda_j| \ge 10^{-10}$ on $\Sigma_{\partial R}$, middle $70\%$ bulk) to Cayley scattering eigenphases $\theta_j = 2\arctan(\lambda_j) \in (-\pi, \pi)$ of $S_{\partial R} = (I - i\Sigma_{\partial R})(I + i\Sigma_{\partial R})^{-1}$ eliminates $1/\lambda^2$ Cauchy tails analytically \cite{brouwer1995}. Forming adjacent $k$-spacings $s_n^{(k)} = \theta_{n+k} - \theta_n$ and normalized second differences
+\begin{equation}
+\eta_n^{(k)} = \frac{3(s_{n+2k}^{(k)} - 2s_{n+k}^{(k)} + s_n^{(k)})}{s_{n+2k}^{(k)} + s_{n+k}^{(k)} + s_n^{(k)}}, \qquad W_\theta(k) = \frac{k^2}{10}\left\langle \bigl(\eta_n^{(k)}\bigr)^2 \right\rangle_n,
+\label{eq:w_theta}
+\end{equation}
+annihilates quadratic level positions $\theta(n) = a_0 + a_1 n + a_2 n^2$ identically and suppresses linear density gradients $\rho'(\theta)$ to leading order (residual bias $\sim 10^{-8}$ at $k \le 10$). By stationary increment covariance $(15 - 6 + 1)/10 = 1$, the OLS slope $\mathrm{slope}_W$ of $W_\theta(k)$ versus $\ln k$ ($k \in 2..10$) recovers the exact Dyson--Mehta slope: $2/\pi^2 = 0.20264$ ($\mathrm{GOE}$), $1/\pi^2 = 0.10132$ ($\mathrm{GUE}$), vs.\ $W_{\mathrm{Poi}}(k) = \frac{9k^2}{5(3k+1)}$ ($5.8065$ at $k=10$).
+
+\textbf{Subspace-Normalized Eigenvectors \& Eigenphase-Invariant $\mathcal{T}$-Overlap:} On an active subspace $\mathcal{A} = \operatorname{im}(\Sigma_{\partial R})$ of dimension $D_{\mathrm{act}}$ ($U_{\mathrm{act}} \in \mathbb{C}^{B \times D_{\mathrm{act}}}$, projector $P_{\mathcal{A}} = U_{\mathrm{act}} U_{\mathrm{act}}^\dagger$), vertex weights $p_u = (P_{\mathcal{A}})_{uu}$ ($\sum_u p_u = D_{\mathrm{act}}$) are strictly invariant under all unitary rotations inside $\mathcal{A}$. Rescaling moments $\widetilde{I}_2(k) = \frac{D_{\mathrm{act}}(D_{\mathrm{act}}+1)}{\sum_u p_u^2}\sum_u |\psi_{k,u}|^4$ and intensities $x_{k,u} = \frac{D_{\mathrm{act}}}{p_u}|\psi_{k,u}|^2$ yields exact Haar benchmarks $\mathbb{E}_{\mathrm{GUE}}[\widetilde{I}_2] = 2$ and $\mathbb{E}_{\mathrm{GOE}}[\widetilde{I}_2] = \frac{3(D_{\mathrm{act}}+1)}{D_{\mathrm{act}}+2}$. To measure time-reversal breaking in the fixed vertex basis without sensitivity to eigensolver column phases $\psi_k \mapsto e^{i\alpha_k}\psi_k$, we define the eigenphase-invariant mode overlap and its Haar-$\mathrm{GUE}$ expectation:
+\begin{equation}
+Q_{\mathcal{T}}(k) = \left|\sum_{u=1}^B \psi_{k,u}^2\right|^2 = \bigl|(U_{\mathrm{act}}^{\mathsf{T}} U_{\mathrm{act}})_{kk}\bigr|^2, \qquad
+\mathbb{E}_{\mathrm{GUE}}\bigl[Q_{\mathcal{T}}(k)\bigr] = \frac{2\,\|U_{\mathrm{act}}^{\mathsf{T}} U_{\mathrm{act}}\|_F^2}{D_{\mathrm{act}}(D_{\mathrm{act}}+1)} = \frac{2\,\operatorname{Tr}(P_{\mathcal{A}} P_{\mathcal{A}}^*)}{D_{\mathrm{act}}(D_{\mathrm{act}}+1)}.
+\label{eq:qt}
+\end{equation}
+For real $\mathrm{GOE}$ vectors, $(U_{\mathrm{act}}^{\mathsf{T}} U_{\mathrm{act}})_{kk} = 1$ gives $\langle Q_{\mathcal{T}} \rangle = 1.00000$ identically, whereas Haar-$\mathrm{GUE}$ gives $\mathbb{E}_{\mathrm{GUE}}[Q_{\mathcal{T}}] \le \frac{2}{D_{\mathrm{act}}+1} \to 0$.
+
+\subsection{Zero-\texttt{sorry} Lean 4 Formalization of Finite-$N$ Operator Pillars}
+All four finite-dimensional algebraic propositions above are formally verified in Lean \texttt{v4.33.1} + Mathlib4 \texttt{v4.33.1} under \texttt{./lean/} ($28$ theorems, $0$ warnings, \texttt{\#print axioms} restricted strictly to \texttt{[propext, Classical.choice, Quot.sound]}):
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.14em]
+    \item \texttt{ArithmeticResolvent.lean}: Proves $\det(A_{\mathbb{C}} - \tfrac{1}{2}I) \neq 0$ and \texttt{isUnit\_sub\_half} for every $A = A^\dagger \in \mathbb{Z}[i]^{n \times n}$ via \texttt{exists\_monic\_int\_charpoly} and Mathlib's Rational Root Theorem (\texttt{den\_dvd\_of\_is\_root}).
+    \item \texttt{SchurScarBound.lean}: Proves \texttt{schur\_eigenvector\_lift}, \texttt{block\_resolvent\_restriction}, and Proposition 3.1(1)'s scar bound $\delta \le |\lambda - E_0|$ (\texttt{schur\_spectral\_scar\_bound\_real}).
+    \item \texttt{CutRankHolography.lean}: Proves $\operatorname{rank}(\Sigma) \le \operatorname{rank}(G_{\mathrm{cut}})$, exact rank equality when $\pm K \succ 0$, and the explicit $1 \times 4$ $[1,1,1,i]$ counterexample at $E_0 = \tfrac{1}{2}$ (\texttt{counterexample\_strict\_rank\_drop}: $\operatorname{rank}(\Sigma) = 0 < 1$).
+    \item \texttt{CommensurateSymmetry.lean}: Proves $G$-equivariance of $\Sigma(E_0)$ and $H_{\mathrm{eff}}(E_0)$ and the irreducible subrepresentation multiplicity floor (\texttt{finrank\_irred\_le\_eigenspace}).
+\end{enumerate}
+
+\section{Complete Empirical Results Across Rounds 1--6}
+
+All six rounds ran in pure Rust (\texttt{faer 0.24.4}, zero RNG dependencies in \texttt{Cargo.lock}), verifying bit-identical repeatability (\texttt{0.000e0}), linear-solver residuals $\le 9.35 \times 10^{-14}$, and EVD reconstruction residuals $\le 2.79 \times 10^{-14}$ across $>270$ full Hermitian diagonalizations.
+
+\subsection{Full Finite-Size Spectral Ladders (Tracks 1 \& 2)}
+
+Table~\ref{tab:ladders} reports the complete scaling ladders across $q \in \{13, 17, 19, 23\}$ and $m \in \{16, 20, 24, 28\}$ for raw $\Sigma_{\partial R}$, port-degree normalized $\widehat{\Sigma}_{\mathrm{diag}} = D_{\mathrm{cut}}^{-1/2}\Sigma_{\partial R}D_{\mathrm{cut}}^{-1/2}$, and $H_{\mathrm{eff}}$.
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\rowcolors{2}{rowtint}{white}
+\begin{tabular}{lllrccc}
+\toprule
+\textbf{Group} & \textbf{Cond.} & \textbf{Obs.} & $D_{\mathrm{act}}$ & $\langle r \rangle \pm \mathrm{SE}_{\mathrm{jack}}$ & $W_\theta(10) \pm \mathrm{SE}$ & $\mathrm{slope}_W \pm \mathrm{SE}$ \\
+\midrule
+\emph{Benchmark} & \emph{Poisson ($\beta=0$)} & --- & --- & $0.3863$ & $5.8065$ & \emph{linear $\sim 0.6k$} \\
+\emph{Benchmark} & \emph{GOE ($\beta=1$)} & --- & --- & $0.5307$ & $0.8466$ & $0.2026$ ($2/\pi^2$) \\
+\emph{Benchmark} & \emph{GUE ($\beta=2$)} & --- & --- & $0.5996$ & $0.5483$ & $0.1013$ ($1/\pi^2$) \\
+\midrule
+$\mathrm{PSL}_2(\mathbb{F}_{13})$ & C: Real $R_{\mathrm{inc}}$ & $\Sigma_{\partial R}$ & $507$ & $0.5282 \pm 0.0138$ & $1.375 \pm 1.254$ & $0.6052 \pm 0.6940$ \\
+$\mathrm{PSL}_2(\mathbb{F}_{13})$ & D: Chiral $R_{\mathrm{inc}}$ & $\Sigma_{\partial R}$ & $506$ & $0.5930 \pm 0.0112$ & $1.424 \pm 1.275$ & $0.6332 \pm 0.6954$ \\
+$\mathrm{PSL}_2(\mathbb{F}_{17})$ & C: Real $R_{\mathrm{inc}}$ & $\Sigma_{\partial R}$ & $1093$ & $0.5285 \pm 0.0094$ & $0.917 \pm 0.217$ & $0.3263 \pm 0.1201$ \\
+$\mathrm{PSL}_2(\mathbb{F}_{17})$ & D: Chiral $R_{\mathrm{inc}}$ & $\Sigma_{\partial R}$ & $1092$ & $0.6286 \pm 0.0097$ & $0.540 \pm 0.193$ & $0.1714 \pm 0.1060$ \\
+$\mathrm{PSL}_2(\mathbb{F}_{19})$ & C: Real $R_{\mathrm{inc}}$ & $\Sigma_{\partial R}$ & $1567$ & $0.5204 \pm 0.0114$ & $0.751 \pm 0.155$ & $0.2642 \pm 0.0666$ \\
+$\mathrm{PSL}_2(\mathbb{F}_{19})$ & D: Chiral $R_{\mathrm{inc}}$ & $\Sigma_{\partial R}$ & $1567$ & $0.6191 \pm 0.0102$ & $0.463 \pm 0.154$ & $0.1460 \pm 0.0776$ \\
+$\mathrm{PSL}_2(\mathbb{F}_{23})$ & A: Closed Bulk & $H$ & $6072$ & $0.0001 \pm 0.0001$ & \multicolumn{2}{c}{deg.\ frac.\ $= 0.9547$} \\
+$\mathrm{PSL}_2(\mathbb{F}_{23})$ & B: Borel $R_{\mathrm{alg}}$ & $\Sigma_{\partial R}$ & $3036$ & $0.0177 \pm 0.0015$ & \multicolumn{2}{c}{deg.\ frac.\ $= 0.8699$ (floor $20/23$)} \\
+$\mathrm{PSL}_2(\mathbb{F}_{23})$ & C: Real $R_{\mathrm{inc}}$ & $\Sigma_{\partial R}$ & $2775$ & $0.5295 \pm 0.0077$ & $0.775 \pm 0.079$ & $0.2465 \pm 0.0468$ \\
+$\mathrm{PSL}_2(\mathbb{F}_{23})$ & D: Chiral $R_{\mathrm{inc}}$ & $\Sigma_{\partial R}$ & $2775$ & $\mathbf{0.6005 \pm 0.0040}$ & $\mathbf{0.426 \pm 0.068}$ & $\mathbf{0.1278 \pm 0.0326}$ \\
+$\mathrm{PSL}_2(\mathbb{F}_{23})$ & D: Chiral $R_{\mathrm{inc}}$ & $\widehat{\Sigma}_{\mathrm{diag}}$ & $2775$ & $\mathbf{0.5999 \pm 0.0082}$ & $\mathbf{0.474 \pm 0.060}$ & $\mathbf{0.1427 \pm 0.0262}$ \\
+$\mathrm{PSL}_2(\mathbb{F}_{23})$ & D: Chiral $R_{\mathrm{inc}}$ & $H_{\mathrm{eff}}$ & $3036$ & $\mathbf{0.6038 \pm 0.0068}$ & $4.720 \pm 3.295^\dagger$ & $2.6034 \pm 1.8878^\dagger$ \\
+$\mathrm{PSL}_2(\mathbb{F}_{23})$ & D: Key $(4,6,8,9)$ & $\widehat{\Sigma}_{\mathrm{diag}}$ & $2711$ & $\mathbf{0.6068 \pm 0.0045}$ & $\mathbf{0.432 \pm 0.092}$ & $\mathbf{0.1173 \pm 0.0533}$ \\
+\midrule
+$\mathrm{SL}_2(\mathbb{Z}/16)/\{\pm I\}$ & A: Closed Bulk & $H$ & $1536$ & $0.0000 \pm 0.0000$ & \multicolumn{2}{c}{deg.\ frac.\ $= 0.8879$} \\
+$\mathrm{SL}_2(\mathbb{Z}/16)/\{\pm I\}$ & C: Real $R_{\mathrm{comp}}$ & $\Sigma_{\partial R}$ & $652$ & $0.5258 \pm 0.0174$ & $1.135 \pm 0.494$ & $0.4707 \pm 0.2571$ \\
+$\mathrm{SL}_2(\mathbb{Z}/16)/\{\pm I\}$ & D: Chiral $R_{\mathrm{comp}}$ & $\Sigma_{\partial R}$ & $652$ & $\mathbf{0.5953 \pm 0.0139}$ & $0.855 \pm 0.472$ & $0.3467 \pm 0.2378$ \\
+$\mathrm{SL}_2(\mathbb{Z}/20)/\{\pm I\}$ & C: Real $R_{\mathrm{comp}}$ & $\Sigma_{\partial R}$ & $1233$ & $0.5142 \pm 0.0107$ & $0.952 \pm 0.263$ & $0.2947 \pm 0.1493$ \\
+$\mathrm{SL}_2(\mathbb{Z}/20)/\{\pm I\}$ & D: Chiral $R_{\mathrm{comp}}$ & $\Sigma_{\partial R}$ & $1234$ & $\mathbf{0.5951 \pm 0.0120}$ & $0.612 \pm 0.243$ & $0.2139 \pm 0.1286$ \\
+$\mathrm{SL}_2(\mathbb{Z}/24)/\{\pm I\}$ & C: Real $R_{\mathrm{comp}}$ & $\Sigma_{\partial R}$ & $1992$ & $0.5296 \pm 0.0059$ & $0.753 \pm 0.112$ & $0.2440 \pm 0.0787$ \\
+$\mathrm{SL}_2(\mathbb{Z}/24)/\{\pm I\}$ & D: Chiral $R_{\mathrm{comp}}$ & $\Sigma_{\partial R}$ & $1992$ & $\mathbf{0.6042 \pm 0.0072}$ & $\mathbf{0.531 \pm 0.172}$ & $0.1927 \pm 0.0962$ \\
+$\mathrm{SL}_2(\mathbb{Z}/28)/\{\pm I\}$ & C: Real $R_{\mathrm{comp}}$ & $\Sigma_{\partial R}$ & $3466$ & $0.5322 \pm 0.0071$ & $0.755 \pm 0.097$ & $0.2442 \pm 0.0534$ \\
+$\mathrm{SL}_2(\mathbb{Z}/28)/\{\pm I\}$ & D: Chiral $R_{\mathrm{comp}}$ & $\Sigma_{\partial R}$ & $3466$ & $\mathbf{0.5948 \pm 0.0080}$ & $\mathbf{0.428 \pm 0.044}$ & $\mathbf{0.1220 \pm 0.0213}$ \\
+$\mathrm{SL}_2(\mathbb{Z}/28)/\{\pm I\}$ & D: Chiral $R_{\mathrm{comp}}$ & $\widehat{\Sigma}_{\mathrm{diag}}$ & $3466$ & $\mathbf{0.6104 \pm 0.0049}$ & $\mathbf{0.393 \pm 0.051}$ & $\mathbf{0.1071 \pm 0.0279}$ \\
+\bottomrule
+\end{tabular}
+\caption{\small Complete spectral scaling across Track 1 ($q = 13..23$; $H_{\mathrm{eff}}$ $\langle r \rangle$ scales $0.5723 \to 0.5831 \to 0.5853 \to 0.6038$) and Track 2 ($m = 16..28$). $^\dagger$Single-block $E_0 = 0.5$ gap scar on $H_{\mathrm{eff}}$ (Proposition 3.1).}
+\label{tab:ladders}
+\end{table}
+
+Table~\ref{tab:ladders} resolves asymptotic convergence on both tracks: as $D_{\mathrm{act}}$ grows from $506 \to 2775$ (Track 1) and $652 \to 3466$ (Track 2), Test D's long-range stiffness slope decays monotonically onto Dyson's $1/\pi^2 = 0.1013$---hitting $0.1278 \pm 0.0326$ ($1.93\times$ below Control C) at $q = 23$ and $\mathbf{0.1071 \pm 0.0279}$ ($R^2 = 0.990$, $2.32\times$ below Control C, $0.21\sigma$ from $1/\pi^2$) at $m = 28$, with higher-order Tekur ratios \cite{tekur2018} $\langle r^{(4)}, r^{(8)} \rangle = (0.8324, 0.9020)$ matching $\mathrm{GUE}$ $(0.8344, 0.9044)$.
+
+\subsection{Rounds 5--6 Controls: Bare Dirichlet ($H_{RR}$) \& The $2 \times 2$ Dimension $\times$ Shear Law}
+
+Table~\ref{tab:round5} tests (i) bare Dirichlet truncation ($H_{RR}^{\mathrm{gc}}$ and $2$-core $H_{RR}^{\mathrm{2core}}$) against Schur folding, and (ii) the orthogonal $2 \times 2$ separation of spatial growth dimension ($2\mathrm{D}\ p3_m$ vs.\ $3\mathrm{D}\ c3_m$ and $d=4\ \mathrm{Heis}_3$) from boundary cut shear (Planar F\o lner vs.\ Quadratic Sheared Non-F\o lner).
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\rowcolors{2}{rowtint}{white}
+\begin{tabular}{lllrcccr}
+\toprule
+\textbf{System \& Cut ($B/M$)} & \textbf{Cond.} & \textbf{Operator} & $D_{\mathrm{act}}$ & $\langle r \rangle \pm \mathrm{SE}$ & $\mathrm{slope}_W \pm \mathrm{SE}$ & $\langle \widetilde{I}_2 \rangle \pm \mathrm{SE}$ & $\langle \widetilde{I}_3 \rangle$ \\
+\midrule
+$\mathrm{PSL}_2(\mathbb{F}_{23})$ ($96.7\%$) & D: Chiral & $H_{RR}^{\mathrm{gc}}$ ($26$ zeros) & $2971$ & $0.5884 \pm 0.0062$ & $0.6496 \pm 0.7088$ & $3.967 \pm 0.847$ & $175.9$ \\
+$\mathrm{PSL}_2(\mathbb{F}_{23})$ ($96.7\%$) & D: Chiral & $H_{RR}^{\mathrm{2core}}$ ($C$: $.1882$) & $2588$ & $\mathbf{0.6050 \pm 0.0068}$ & $\mathbf{0.0702 \pm 0.0255}$ & $2.339 \pm 0.031$ & $9.8$ \\
+$\mathrm{SL}_2(\mathbb{Z}/28)$ ($97.1\%$) & D: Chiral & $H_{RR}^{\mathrm{2core}}$ (deg $0.3\%$) & $3661$ & $0.6020 \pm 0.0071$ & $0.2514 \pm 0.1563$ & $6.261 \pm 3.337$ & $3910.5$ \\
+$\mathrm{SL}_2(\mathbb{Z}/28)$ ($97.1\%$) & D: Chiral & $H_{\mathrm{eff}}$ (Schur) & $4032$ & $\mathbf{0.5977 \pm 0.0061}$ & $1.8386 \pm 1.5149^\dagger$ & $\mathbf{2.175 \pm 0.069}$ & $\mathbf{7.8}$ \\
+\midrule
+Q1: $2\mathrm{D}\ p3_{44}$ Planar ($18.2\%$) & C: Real & $\Sigma_{\mathrm{raw}}$ (Poisson) & $370$ & $0.3677 \pm 0.0359$ & $11.270 \pm 3.691$ & $10.994 \pm 1.003$ & $267.6$ \\
+Q1: $2\mathrm{D}\ p3_{44}$ Planar ($18.2\%$) & D: Chiral & $\Sigma_{\mathrm{raw}}$ (stalled) & $370$ & $0.5442 \pm 0.0284$ & $0.9301 \pm 0.2934$ & $3.558 \pm 0.252$ & $22.0$ \\
+Q2: $2\mathrm{D}\ p3_{44}$ Shear ($78.6\%$) & C: Real & $H_{RR}^{\mathrm{gc}}$ (localized) & $2442$ & $0.4036 \pm 0.0278$ & $3.4299 \pm 0.9919$ & $77.686 \pm 10.56$ & $26212$ \\
+Q2: $2\mathrm{D}\ p3_{44}$ Shear ($78.6\%$) & D: Chiral & $H_{RR}^{\mathrm{gc}}$ (localized) & $2442$ & $0.5334 \pm 0.0117$ & $0.9842 \pm 0.1967$ & $25.676 \pm 2.760$ & $3943.6$ \\
+Q2: $2\mathrm{D}\ p3_{44}$ Shear ($78.6\%$) & D: Chiral & $\Sigma_{\mathrm{raw}}$ (localized) & $1868$ & $0.5703 \pm 0.0107$ & $0.8186 \pm 0.1310$ & $14.786 \pm 1.599$ & $1634.2$ \\
+\midrule
+Q3: $3\mathrm{D}\ c3_{12}$ Planar ($44.2\%$) & C: Real & $H_{RR}^{\mathrm{gc}}$ (GOE) & $2570$ & $0.5407 \pm 0.0067$ & $0.2282 \pm 0.0636$ & $4.275 \pm 0.428$ & $76.6$ \\
+Q3: $3\mathrm{D}\ c3_{12}$ Planar ($44.2\%$) & D: Chiral & $H_{RR}^{\mathrm{gc}}$ ($\mathrm{null}=0$) & $2570$ & $\mathbf{0.6005 \pm 0.0054}$ & $\mathbf{0.1116 \pm 0.0186}$ & $2.572 \pm 0.174$ & $18.4$ \\
+Q3: $3\mathrm{D}\ c3_{12}$ Planar ($44.2\%$) & D: Chiral & $\Sigma_{\mathrm{raw}}$ ($C$: $.2653$) & $718$ & $\mathbf{0.5882 \pm 0.0112}$ & $\mathbf{0.1544 \pm 0.0906}$ & $2.781 \pm 0.349$ & $19.9$ \\
+Q3: $3\mathrm{D}\ c3_{12}$ Planar ($44.2\%$) & D: Chiral & $H_{\mathrm{eff}}$ ($\mathrm{KS}=.0131$) & $2592$ & $\mathbf{0.5914 \pm 0.0112}$ & $1.1105 \pm 0.9137^\dagger$ & $\mathbf{2.122 \pm 0.028}$ & $\mathbf{7.3}$ \\
+Q4: $3\mathrm{D}\ c3_{12}$ Shear ($74.4\%$) & D: Chiral & $\Sigma_{\mathrm{raw}}$ ($C$: $.3023$) & $1508$ & $\mathbf{0.5898 \pm 0.0082}$ & $\mathbf{0.1310 \pm 0.0211}$ & $4.286 \pm 0.512$ & $173.1$ \\
+Q4: $3\mathrm{D}\ c3_{12}$ Shear ($74.4\%$) & D: Chiral & $H_{\mathrm{eff}}$ ($\mathrm{KS}=.0176$) & $2592$ & $\mathbf{0.5929 \pm 0.0103}$ & $1.1637 \pm 1.0504^\dagger$ & $\mathbf{2.155 \pm 0.058}$ & $\mathbf{7.5}$ \\
+\midrule
+$\mathrm{Heis}_3(\mathbb{Z}/16)$ ($89.1\%$) & D: Chiral & $\widehat{\Sigma}_{\mathrm{diag}}$ ($C$: $.1707$) & $1618$ & $\mathbf{0.5927 \pm 0.0085}$ & $\mathbf{0.0930 \pm 0.0304}$ & $2.407 \pm 0.110$ & $10.3$ \\
+$\mathrm{Heis}_3(\mathbb{Z}/16)$ ($89.1\%$) & D: Chiral & $H_{\mathrm{eff}}$ ($\mathrm{KS}=.0057$) & $2048$ & $\mathbf{0.5946 \pm 0.0078}$ & $2.6812 \pm 2.6391^\dagger$ & $\mathbf{2.053 \pm 0.024}$ & $\mathbf{6.5}$ \\
+\bottomrule
+\end{tabular}
+\caption{\small Rounds 5--6 controls: Control E ($H_{RR}^{\mathrm{gc}}$ vs.\ $2$-core $H_{RR}^{\mathrm{2core}}$; closed $A_{c3}$ at $m=10$ has deg.\ frac.\ $0.8386$, $\langle r \rangle = 0.0042$) and the $2 \times 2$ `{2D, 3D} x {Planar, Sheared}` separation ($R_{\mathrm{gc}}, E_{\mathrm{gc}} \ge 78.7\%$ across all four quadrants).}
+\label{tab:round5}
+\end{table}
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.22em]
+    \item \textbf{Dirichlet $2$-Core vs.\ Schur Cage Hybridization:} Raw $H_{RR}^{\mathrm{gc}}$ fails long-range stiffness due to dangling degree-$1$ trees ($26$ exact $\lambda = 0$ cherry modes at $q = 23$). Peeling trees to $H_{RR}^{\mathrm{2core}}$ \textbf{already yields unscarred $\mathrm{GUE}$ with zero Schur folding} on simple $\mathrm{PSL}_2(\mathbb{F}_{23})$ ($\mathrm{slope}_W = 0.0702 \pm 0.0255$, $2.68\times$ below real $C$'s $0.1882$), whereas on congruence rings $\mathrm{SL}_2(\mathbb{Z}/28\mathbb{Z})/\{\pm I\}$, $H_{RR}^{\mathrm{2core}}$ traps nonzero congruence-quotient cages ($\langle \widetilde{I}_3 \rangle = 3910.5$) that require non-local Schur folding to hybridize ($500\times$ drop to $7.8$ on $H_{\mathrm{eff}}$; $\mathrm{slope}_W = 0.1071$ on $\widehat{\Sigma}_{\mathrm{diag}}$).
+    \item \textbf{Decisive $2 \times 2$ Separation ($d_{\mathrm{growth}} \ge 3$ Transience vs.\ Cut Shear):} In $2\mathrm{D}$ ($p3_{44}$, P\'olya-recurrent, marginal $g_{\mathrm{Th}} = O(1)$), replacing Q1's planar F\o lner cut ($B/M = 18.2\%$) with Q2's volume-law quadratic shear ($B/M = 78.6\%$) \emph{falsifies} the cut-shear-only hypothesis, triggering runaway $2\mathrm{D}$ Anderson localization ($\langle \widetilde{I}_2 \rangle : 9.78 \to 25.68$ on chiral $H_{RR}^{\mathrm{gc}}$ and $5.73 \to 14.79$ on $\Sigma_{\mathrm{raw}}$). Conversely, in $3\mathrm{D}$ ($c3_{12}$, transient walks, metallic $g_{\mathrm{Th}} \sim \Theta(m) \to \infty$), \textbf{even Q3's flat planar F\o lner cut passes $\mathrm{GUE}$} ($H_{RR}^{\mathrm{gc}}$ $\mathrm{slope}_W = 0.1116 \pm 0.0186$, $2.05\times$ below GOE; $\Sigma_{\mathrm{raw}}$ $\mathrm{slope}_W : 0.406 \to 0.285 \to 0.154$; $H_{\mathrm{eff}}$ $\mathrm{KS}_{\mathrm{GUE}} = 0.0131$), because the $3\mathrm{D}$ bath $E$ mediates long-range excursions across the $2\mathrm{D}$ boundary sheet. Adding Q4's quadratic shear in $3\mathrm{D}$ doubles boundary channels ($D_{\mathrm{act}} = 1508$ vs.\ $718$) and tightens $\Sigma_{\mathrm{raw}}$'s slope to $0.1310 \pm 0.0211$ ($2.31\times$ below GOE) at the cost of rough-cut IPR inflation---just as $d = 4$ $\mathrm{Heis}_3(\mathbb{Z}/16\mathbb{Z})$ hits $\mathrm{slope}_W = 0.0930 \pm 0.0304$ and $\mathrm{KS}_{\mathrm{GUE}} = 0.0057$ cleanly without pocket fragmentation.
+\end{enumerate}
+
+\subsection{Eigenvector Scaling Plateau \& The Cut-Gram Whitening Instability}
+
+Table~\ref{tab:eigen} tracks eigenstate statistics across system sizes alongside full L\"owdin Cut-Gram whitening $\widehat{\Sigma}_{\mathrm{gram}} = G_{\mathrm{cut}}^{+/2}\Sigma_{\partial R}G_{\mathrm{cut}}^{+/2}$ (computed via thin SVD of $H_{\partial R, \partial E}$) and $10$-decile $\times$ $6$-degree LDOS stratification $G_{\mathrm{deg}}$.
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\rowcolors{2}{rowtint}{white}
+\begin{tabular}{lllcccccc}
+\toprule
+\textbf{Group / Cond.} & \textbf{Operator} & $\langle \widetilde{I}_2 \rangle \pm \mathrm{SE}$ & $\langle \widetilde{I}_3 \rangle$ & $\langle \Delta\widetilde{S} \rangle$ & $f_{\mathrm{nodal}}$ & $\mathrm{KS}_{\mathrm{GUE}}$ & $\langle Q_{\mathcal{T}} \rangle$ & $G_{\mathrm{deg}}$ \\
+\midrule
+\emph{Haar GUE / GOE} & --- & $2.000$ / $3.000$ & $6$ / $15$ & $0.423$ / $0.730$ & $.049$ / $.177$ & $.000$ / $.165$ & $\sim 2/D$ / $1$ & $1.000$ \\
+\midrule
+$\mathbb{F}_{13}$ / $\mathbb{F}_{17}$ / $\mathbb{F}_{19}$ D & $H_{\mathrm{eff}}$ & $2.061$ / $2.086$ / $2.065$ & $6.6$--$6.9$ & $0.437$--$0.443$ & $0.050$ & $.007$--$.010$ & $.007 \to .002$ & $1.000$ \\
+$\mathbb{F}_{23}$ C (Real) & $H_{\mathrm{eff}}$ & $3.119 \pm 0.051$ & $17.0$ & $0.749$ & $0.180$ & $0.168^*$ & $1.00000$ & $1.000$ \\
+$\mathbb{F}_{23}$ D (Chiral) & $H_{\mathrm{eff}}$ & $\mathbf{2.067 \pm 0.028}$ & $\mathbf{6.6}$ & $\mathbf{0.439}$ & $\mathbf{0.050}$ & $\mathbf{0.0072}$ & $\mathbf{0.00134}$ & $1.000$ \\
+$\mathbb{F}_{23}$ B (Borel) & $H_{\mathrm{eff}}$ & $2.019 \pm 0.020$ & $6.3$ & $0.427$ & $0.050$ & $0.0019$ & $0.00034$ & $1.000$ \\
+\midrule
+$\mathbb{F}_{13..23}$ D (Chiral) & $\Sigma_{\mathrm{raw}}$ & $2.413 \to 2.415 \pm .150$ & $11.1$--$12.9$ & $0.504$--$0.516$ & $0.061$ & $.035$--$.041$ & $.004 \to .0009$ & $1.040$ \\
+$\mathbb{F}_{23}$ D (Chiral) & $\widehat{\Sigma}_{\mathrm{diag}}$ & $2.362 \pm 0.122$ & $11.6$ & $0.507$ & $0.062$ & $0.0388$ & $0.00083$ & $\mathbf{1.007}$ \\
+$\mathbb{F}_{23}$ D (Chiral) & $\widehat{\Sigma}_{\mathrm{gram}}$ & $2.636 \pm 0.190$ & $57.1$ & $0.517$ & $0.058$ & $0.0382$ & $0.00094$ & $\mathbf{1.001}$ \\
+\midrule
+$\mathbb{Z}/16..28$ D (Chiral) & $H_{\mathrm{eff}}$ & $2.171 \to 2.175 \pm .069$ & $7.6$--$7.8$ & $0.460$--$0.465$ & $0.053$ & $.017$--$.020$ & $.005 \to .0010$ & $1.000$ \\
+$\mathbb{Z}/16..28$ D (Chiral) & $\Sigma_{\mathrm{raw}}$ & $2.812 \to 2.847 \pm .169$ & $16.1$--$18.9$ & $0.589$--$0.600$ & $0.073$ & $.072$--$.077$ & $.004 \to .0008$ & $1.034$ \\
+$\mathbb{Z}/24$ D (Chiral) & $\widehat{\Sigma}_{\mathrm{gram}}$ & $5.033 \pm 0.513$ & $227.3$ & $0.777$ & $0.097$ & $0.1238$ & $0.00214$ & $1.026$ \\
+\bottomrule
+\end{tabular}
+\caption{\small Eigenvector scaling across Rounds 3--5 ($\mathbb{E}_{\mathrm{GUE}}[Q_{\mathcal{T}}] = 0.00069$ on $\mathbb{F}_{23}$ $\Sigma_{\mathrm{raw}}$). $^*$On $\mathbb{F}_{23}$ Control C $H_{\mathrm{eff}}$, $\mathrm{KS}_{\mathrm{GOE}} = \mathbf{0.0053}$.}
+\label{tab:eigen}
+\end{table}
+
+\begin{itemize}[leftmargin=1.6em, itemsep=0.2em]
+    \item \textbf{Scale-Invariant Short-Orbit Envelope $\times$ Universal $3/2$ Gaussian Carrier:} Unlike $\mathrm{slope}_W \to 1/\pi^2$, $\langle \widetilde{I}_2 \rangle - 2$ does \emph{not} decay with $N$: across $5.5\times$ growth in $N$, $\langle \widetilde{I}_2 \rangle$ stays flat at $\approx 2.066$ ($\mathbb{F}_q$ $H_{\mathrm{eff}}$), $\approx 2.17$ ($\mathbb{Z}/m\mathbb{Z}$ $H_{\mathrm{eff}}$), $\approx 2.41$ ($\mathbb{F}_q$ $\Sigma_{\mathrm{raw}}$), and $\approx 2.81$ ($\mathbb{Z}/m\mathbb{Z}$ $\Sigma_{\mathrm{raw}}$, where short $2$-step boundary returns $u \to e \to v$ and $3$-cycles carry $O(1)$ weight \cite{brouwer1995}). Round 4 falsified $1$-step port-degree tilting ($G_{\mathrm{deg}} = 1.040 \to 1.007$ removes only $13\%$ of the excess), yet the real-to-complex ratio $\langle \widetilde{I}_2(C)\rangle / \langle \widetilde{I}_2(D)\rangle = \mathbf{1.48\text{--}1.58}$ locks onto the universal $3/2$ Gaussian ratio everywhere, while unfolded bath columns $X_{:,u}$ fail Haar completely ($\langle \mathrm{IPR} \rangle \to 28.9$ from $0$-degree exterior islands and single-pole dominance) and Borel Control B warns that eigensolvers yield deceptive $\mathrm{KS}_{\mathrm{GUE}} = 0.0019$ inside degenerate irreps.
+    \item \textbf{Cut-Gram Whitening Backfire ($\widehat{\Sigma}_{\mathrm{gram}}$):} Sparse bipartite cuts carry evanescent alternating-path modes with $\gamma_{\min}^+ \sim 1.8 \times 10^{-5}$ ($\operatorname{cond}(G_{\mathrm{cut}}) \sim 7.7 \times 10^5$); multiplying by $G_{\mathrm{cut}}^{+/2}$ amplifies localized cut bottlenecks by $\gamma^{-1} \sim 10^5$, exploding $\langle \widetilde{I}_3 \rangle$ to $227.3$ and destroying long-range hyperuniformity ($\mathrm{slope}_W : 0.1927 \to 0.9145$ at $m = 24$).
+\end{itemize}
+
+\section{Reproducing All Six Rust Rounds \& The Lean 4 Proofs}
+
+The self-contained Rust + Lean 4 workspace requires zero system BLAS/LAPACK libraries and zero network access once vendored; each round's pre-flight test verifies the SHA-256 hashes of all preceding rounds:
+\begin{verbatim}
+# 1. Run all 29 Rust pre-flight algebra, odd-trace, SVD & SHA-256 tests
+cargo test --release --test preflight --test preflight_round2 \
+  --test preflight_round3 --test preflight_round4 \
+  --test preflight_round5 --test preflight_round6
+
+# 2. Execute Rounds 1-6 (bit-identical 0.000e0 repeatability)
+for bin in incommensurate-cut-experiment round2 round3 round4 round5 round6; do
+  cargo run --release --bin "$bin"
+done
+
+# 3. Verify all 28 Lean 4 theorems & #print axioms clean-room audit
+cd lean && lake build --no-ansi
+\end{verbatim}
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{wigner1955} E.~P.~Wigner, ``Characteristic vectors of bordered matrices with infinite dimensions,'' \emph{Ann.\ of Math.} \textbf{62} (1955), 548--564.
+\bibitem{montgomery1973} H.~L.~Montgomery, ``The pair correlation of zeros of the zeta function,'' \emph{Proc.\ Symp.\ Pure Math.} \textbf{24} (1973), 181--193.
+\bibitem{bggs1992} E.~B.~Bogomolny, B.~Georgeot, M.-J.~Giannoni, and C.~Schmit, ``Arithmetical chaos,'' \emph{Phys.\ Rep.} \textbf{291} (1997), 219--324.
+\bibitem{kottos1997} T.~Kottos and U.~Smilansky, ``Quantum chaos on graphs,'' \emph{Phys.\ Rev.\ Lett.} \textbf{79} (1997), 4794--4797.
+\bibitem{brouwer1995} P.~W.~Brouwer, ``Generalized circular ensemble of scattering matrices for a chaotic cavity with nonideal leads,'' \emph{Phys.\ Rev.\ B} \textbf{51} (1995), 16878--16884.
+\bibitem{atas2013} Y.~Y.~Atas, E.~Bogomolny, O.~Giraud, and G.~Roux, ``Distribution of the ratio of consecutive level spacings in random matrix ensembles,'' \emph{Phys.\ Rev.\ Lett.} \textbf{110} (2013), 084101.
+\bibitem{tekur2018} S.~H.~Tekur, U.~T.~Bhosale, and M.~S.~Santhanam, ``Higher-order spacing ratios in random matrix theory and complex quantum systems,'' \emph{Phys.\ Rev.\ B} \textbf{98} (2018), 104305.
+\bibitem{bhy2019} R.~Bauerschmidt, J.~Huang, A.~Knowles, and H.-T.~Yau, ``Bulk eigenvalue statistics for random regular graphs,'' \emph{Ann.\ Probab.} \textbf{45} (2017), 3626--3663.
+\bibitem{bg2008} J.~Bourgain and A.~Gamburd, ``Uniform expansion bounds for Cayley graphs of $\mathrm{SL}_2(\mathbb{F}_p)$,'' \emph{Ann.\ of Math.} \textbf{167} (2008), 625--642.
+\end{thebibliography}
+\endgroup
+
+\end{document}

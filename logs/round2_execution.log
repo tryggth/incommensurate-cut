@@ -1,0 +1,174 @@
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+warning: fields `lookup` and `identity_id` are never read
+   --> src/bin/../round2/composite.rs:107:5
+    |
+104 | pub struct CompositeRingGraph {
+    |            ------------------ fields in this struct
+...
+107 |     lookup: Vec<usize>,
+    |     ^^^^^^
+108 |     pub neighbors: Vec<[(usize, GenId); 6]>,
+109 |     pub identity_id: usize,
+    |         ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `entry_gauss` and `lookup_mat` are never used
+   --> src/bin/../round2/composite.rs:185:12
+    |
+112 | impl CompositeRingGraph {
+    | ----------------------- methods in this implementation
+...
+185 |     pub fn entry_gauss(&self, u: usize, v: usize, scheme: WeightScheme)...
+    |            ^^^^^^^^^^^
+...
+195 |     pub fn lookup_mat(&self, x: Mat2) -> usize {
+    |            ^^^^^^^^^^
+
+warning: `incommensurate-cut-experiment` (bin "round2") generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 11.32s
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+warning: fields `lookup` and `identity_id` are never read
+   --> src/bin/../round2/composite.rs:107:5
+    |
+104 | pub struct CompositeRingGraph {
+    |            ------------------ fields in this struct
+...
+107 |     lookup: Vec<usize>,
+    |     ^^^^^^
+108 |     pub neighbors: Vec<[(usize, GenId); 6]>,
+109 |     pub identity_id: usize,
+    |         ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `entry_gauss` and `lookup_mat` are never used
+   --> src/bin/../round2/composite.rs:185:12
+    |
+112 | impl CompositeRingGraph {
+    | ----------------------- methods in this implementation
+...
+185 |     pub fn entry_gauss(&self, u: usize, v: usize, scheme: WeightScheme)...
+    |            ^^^^^^^^^^^
+...
+195 |     pub fn lookup_mat(&self, x: Mat2) -> usize {
+    |            ^^^^^^^^^^
+
+warning: `incommensurate-cut-experiment` (bin "round2") generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 9.56s
+     Running tests/preflight_round2.rs (target/release/deps/preflight_round2-08306ee31aef2a69)
+
+running 5 tests
+test test_r2_1_composite_ring_algebra_and_cuts ... [PASS] R2-Test 1 (m=16): |V| = 1536, connected, strict 6-regular, exact Hermiticity, Tr(H)=0, |R_comp| = 768.
+[PASS] R2-Test 1 (m=20): |V| = 2880, connected, strict 6-regular, exact Hermiticity, Tr(H)=0, |R_comp| = 1440.
+[PASS] R2-Test 1 (m=24): |V| = 4608, connected, strict 6-regular, exact Hermiticity, Tr(H)=0, |R_comp| = 2304.
+[PASS] R2-Test 1 (q=23 R_comp): |R_comp| = 3036 = N/2 verified.
+ok
+test test_r2_2_composite_ring_holonomies ... [PASS] R2-Test 2 (m=16): 3-cycle -> I (holonomy +1); 6-cycle -> -I == [I] (holonomy +i, reverse -i).
+[PASS] R2-Test 2 (m=20): 3-cycle -> I (holonomy +1); 6-cycle -> -I == [I] (holonomy +i, reverse -i).
+[PASS] R2-Test 2 (m=24): 3-cycle -> I (holonomy +1); 6-cycle -> -I == [I] (holonomy +i, reverse -i).
+ok
+test test_r2_3_curvature_immunity_cauchy_picket_fence ... 
+thread 'test_r2_3_curvature_immunity_cauchy_picket_fence' (138) panicked at tests/preflight_round2.rs:185:5:
+Expected P_5 unfolding blow-up on Cauchy picket fence, got slope=0.14477214279866052, max_dev=5.2881160207339235
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test test_r2_4_quadrature_and_w_benchmarks_sanity ... [PASS] R2-Test 4 (Benchmarks): r_Poi^(1)=0.38629436 (err=8.33e-10), r_Poi^(2)=0.50000000 (err=5.55e-17), Tekur k=1 GOE=0.53590 / GUE=0.60266; all k=1..8 finite & ordered.
+ok
+test test_r2_5_repeatability_and_round1_sha256_integrity ... [PASS] R2-Test 5: m=16 repeat max_diff = 0.000e0 (bit-identical, res=5.608e-14); all 12 Round 1 SHA-256 checksums verified UNCHANGED.
+ok
+
+failures:
+
+failures:
+    test_r2_3_curvature_immunity_cauchy_picket_fence
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
+error: test failed, to rerun pass `--test preflight_round2`
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 11.09s
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 9.17s
+     Running tests/preflight_round2.rs (target/release/deps/preflight_round2-08306ee31aef2a69)
+
+running 5 tests
+test test_r2_1_composite_ring_algebra_and_cuts ... [PASS] R2-Test 1 (m=16): |V| = 1536, connected, strict 6-regular, exact Hermiticity, Tr(H)=0, |R_comp| = 768.
+[PASS] R2-Test 1 (m=20): |V| = 2880, connected, strict 6-regular, exact Hermiticity, Tr(H)=0, |R_comp| = 1440.
+[PASS] R2-Test 1 (m=24): |V| = 4608, connected, strict 6-regular, exact Hermiticity, Tr(H)=0, |R_comp| = 2304.
+[PASS] R2-Test 1 (q=23 R_comp): |R_comp| = 3036 = N/2 verified.
+ok
+test test_r2_2_composite_ring_holonomies ... [PASS] R2-Test 2 (m=16): 3-cycle -> I (holonomy +1); 6-cycle -> -I == [I] (holonomy +i, reverse -i).
+[PASS] R2-Test 2 (m=20): 3-cycle -> I (holonomy +1); 6-cycle -> -I == [I] (holonomy +i, reverse -i).
+[PASS] R2-Test 2 (m=24): 3-cycle -> I (holonomy +1); 6-cycle -> -I == [I] (holonomy +i, reverse -i).
+ok
+test test_r2_3_curvature_immunity_cauchy_picket_fence ... [PASS] R2-Test 3 (Cauchy picket fence, 3x scale mismatch): Round 1 P_5 failed (full: slope=33.376, max_dev=182.23, mono=false; 70% bulk: slope=0.1448 > GUE 0.1013, max_dev=5.29); Round 2 max_{k=1..12} W_theta(k) = 5.763e-5 < 0.01 (slope_W = 8.688e-6).
+ok
+test test_r2_4_quadrature_and_w_benchmarks_sanity ... [PASS] R2-Test 4 (Benchmarks): r_Poi^(1)=0.38629436 (err=8.33e-10), r_Poi^(2)=0.50000000 (err=5.55e-17), Tekur k=1 GOE=0.53590 / GUE=0.60266; all k=1..8 finite & ordered.
+ok
+test test_r2_5_repeatability_and_round1_sha256_integrity ... [PASS] R2-Test 5: m=16 repeat max_diff = 0.000e0 (bit-identical, res=5.608e-14); all 12 Round 1 SHA-256 checksums verified UNCHANGED.
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+
+==============================================================================================================
+Incommensurate-Cut Conjecture (Conjecture 1) — Round 2 Pre-Registered Falsification Experiment
+  Track 1: PSL(2, F_q), q in [13, 17, 19, 23] (C & D on R_inc) + Composite Cut-Key (4,6,8,9) Control at q = 23
+  Track 2: Prime-Free Composite Ring Ladder PSL(2, Z/mZ), m in [16, 20, 24] (A, C, D on R_comp)
+  Unfolding-Free Cayley Phase Map: theta_j = 2 * atan(lambda_j); W_theta(k) fit k in 2..=10; E_0 = 0.5
+  Benchmarks: slope_W GOE=0.20264, GUE=0.10132; W_Poi(10)=5.8065, W_GOE(10)=0.8466, W_GUE(10)=0.5483
+==============================================================================================================
+
+=== TRACK 1: PSL(2, F_q) Unfolding-Free Long-Range Diagnostics & q=23 Composite-Key Control ===
+  PSL(2,F_13)  | C_real_inc         | H_eff    | N=1092 M= 546 |dR|= 523 null=  0 degen=0.0000 | <r>_raw=0.52244±0.01557 <r>_th=0.52215 | W(2,6,10)=(0.611,5.076,5.341) | slope_W=3.6141±3.7907 (zG=  0.90, zU=  0.93, raw=3.436) | r(4,8)=(0.7252,0.7862) | res=6.46e-15 | t=0.20s
+  PSL(2,F_13)  | C_real_inc         | Sigma_dR | N=1092 M= 546 |dR|= 523 null= 16 degen=0.0287 | <r>_raw=0.52818±0.01380 <r>_th=0.52782 | W(2,6,10)=(0.416,0.808,1.375) | slope_W=0.6052±0.6940 (zG=  0.58, zU=  0.73, raw=0.602) | r(4,8)=(0.7742,0.8145) | res=6.46e-15 | t=0.20s
+  PSL(2,F_13)  | D_chiral_inc       | H_eff    | N=1092 M= 546 |dR|= 523 null=  0 degen=0.0000 | <r>_raw=0.57227±0.01476 <r>_th=0.57173 | W(2,6,10)=(0.393,3.573,10.436) | slope_W=5.9352±5.7246 (zG=  1.00, zU=  1.02, raw=5.787) | r(4,8)=(0.7506,0.7571) | res=5.47e-15 | t=0.18s
+  PSL(2,F_13)  | D_chiral_inc       | Sigma_dR | N=1092 M= 546 |dR|= 523 null= 17 degen=0.0307 | <r>_raw=0.59295±0.01119 <r>_th=0.59242 | W(2,6,10)=(0.276,0.652,1.424) | slope_W=0.6332±0.6954 (zG=  0.62, zU=  0.76, raw=0.633) | r(4,8)=(0.7922,0.8274) | res=5.47e-15 | t=0.17s
+  PSL(2,F_17)  | C_real_inc         | H_eff    | N=2448 M=1224 |dR|=1176 null=  1 degen=0.0008 | <r>_raw=0.51010±0.01447 <r>_th=0.51017 | W(2,6,10)=(0.508,3.549,7.967) | slope_W=5.0404±4.2042 (zG=  1.15, zU=  1.17, raw=4.991) | r(4,8)=(0.7628,0.8051) | res=8.06e-14 | t=0.37s
+  PSL(2,F_17)  | C_real_inc         | Sigma_dR | N=2448 M=1224 |dR|=1176 null= 83 degen=0.0698 | <r>_raw=0.52849±0.00941 <r>_th=0.52837 | W(2,6,10)=(0.333,0.617,0.917) | slope_W=0.3263±0.1201 (zG=  1.03, zU=  1.87, raw=0.324) | r(4,8)=(0.7759,0.8517) | res=8.06e-14 | t=0.35s
+  PSL(2,F_17)  | D_chiral_inc       | H_eff    | N=2448 M=1224 |dR|=1176 null=  0 degen=0.0000 | <r>_raw=0.58306±0.01037 <r>_th=0.58311 | W(2,6,10)=(0.425,4.423,10.180) | slope_W=6.6924±6.1758 (zG=  1.05, zU=  1.07, raw=6.684) | r(4,8)=(0.7901,0.7947) | res=2.54e-15 | t=0.68s
+  PSL(2,F_17)  | D_chiral_inc       | Sigma_dR | N=2448 M=1224 |dR|=1176 null= 84 degen=0.0706 | <r>_raw=0.62858±0.00965 <r>_th=0.62867 | W(2,6,10)=(0.222,0.309,0.540) | slope_W=0.1714±0.1060 (zG= -0.29, zU=  0.66, raw=0.171) | r(4,8)=(0.8398,0.8838) | res=2.54e-15 | t=0.66s
+  PSL(2,F_19)  | C_real_inc         | H_eff    | N=3420 M=1710 |dR|=1638 null=  0 degen=0.0000 | <r>_raw=0.53762±0.00833 <r>_th=0.53762 | W(2,6,10)=(0.422,2.054,5.043) | slope_W=2.9294±2.7008 (zG=  1.01, zU=  1.05, raw=2.892) | r(4,8)=(0.7761,0.8388) | res=3.76e-15 | t=0.97s
+  PSL(2,F_19)  | C_real_inc         | Sigma_dR | N=3420 M=1710 |dR|=1638 null= 71 degen=0.0428 | <r>_raw=0.52044±0.01138 <r>_th=0.52039 | W(2,6,10)=(0.335,0.662,0.751) | slope_W=0.2642±0.0666 (zG=  0.92, zU=  2.45, raw=0.264) | r(4,8)=(0.7839,0.8578) | res=3.76e-15 | t=0.95s
+  PSL(2,F_19)  | D_chiral_inc       | H_eff    | N=3420 M=1710 |dR|=1638 null=  0 degen=0.0000 | <r>_raw=0.58527±0.01302 <r>_th=0.58524 | W(2,6,10)=(0.293,2.117,6.729) | slope_W=3.8092±3.3354 (zG=  1.08, zU=  1.11, raw=3.804) | r(4,8)=(0.8140,0.8546) | res=2.26e-14 | t=1.79s
+  PSL(2,F_19)  | D_chiral_inc       | Sigma_dR | N=3420 M=1710 |dR|=1638 null= 71 degen=0.0428 | <r>_raw=0.61913±0.01017 <r>_th=0.61933 | W(2,6,10)=(0.207,0.304,0.463) | slope_W=0.1460±0.0776 (zG= -0.73, zU=  0.58, raw=0.146) | r(4,8)=(0.8388,0.8946) | res=2.26e-14 | t=1.68s
+  PSL(2,F_23)  | C_real_inc         | H_eff    | N=6072 M=3036 |dR|=2937 null=  0 degen=0.0000 | <r>_raw=0.52199±0.00850 <r>_th=0.52201 | W(2,6,10)=(0.428,2.828,9.105) | slope_W=5.0912±4.1424 (zG=  1.18, zU=  1.20, raw=5.084) | r(4,8)=(0.7708,0.8215) | res=3.00e-15 | t=4.98s
+  PSL(2,F_23)  | C_real_inc         | Sigma_dR | N=6072 M=3036 |dR|=2937 null=162 degen=0.0548 | <r>_raw=0.52945±0.00771 <r>_th=0.52947 | W(2,6,10)=(0.351,0.600,0.775) | slope_W=0.2465±0.0468 (zG=  0.94, zU=  3.10, raw=0.246) | r(4,8)=(0.7845,0.8632) | res=3.00e-15 | t=4.78s
+  PSL(2,F_23)  | D_chiral_inc       | H_eff    | N=6072 M=3036 |dR|=2937 null=  0 degen=0.0000 | <r>_raw=0.60383±0.00681 <r>_th=0.60384 | W(2,6,10)=(0.273,1.484,4.720) | slope_W=2.6034±1.8878 (zG=  1.27, zU=  1.33, raw=2.595) | r(4,8)=(0.8137,0.8630) | res=9.20e-15 | t=11.74s
+  PSL(2,F_23)  | D_chiral_inc       | Sigma_dR | N=6072 M=3036 |dR|=2937 null=162 degen=0.0548 | <r>_raw=0.60050±0.00402 <r>_th=0.60056 | W(2,6,10)=(0.215,0.358,0.426) | slope_W=0.1278±0.0326 (zG= -2.30, zU=  0.81, raw=0.128) | r(4,8)=(0.8327,0.8941) | res=9.20e-15 | t=11.32s
+  --- q = 23 Composite Cut-Key Control S_comp(x) = 4a + 6b + 8c + 9d ---
+  PSL(2,F_23)  | C_comp_key         | H_eff    | N=6072 M=3036 |dR|=2891 null=  0 degen=0.0000 | <r>_raw=0.51585±0.00737 <r>_th=0.51591 | W(2,6,10)=(0.487,2.852,8.929) | slope_W=4.9344±4.1425 (zG=  1.14, zU=  1.17, raw=4.929) | r(4,8)=(0.7603,0.8202) | res=7.78e-15 | t=5.72s
+  PSL(2,F_23)  | C_comp_key         | Sigma_dR | N=6072 M=3036 |dR|=2891 null=181 degen=0.0623 | <r>_raw=0.53049±0.00390 <r>_th=0.53050 | W(2,6,10)=(0.366,0.559,0.725) | slope_W=0.2329±0.0513 (zG=  0.59, zU=  2.56, raw=0.233) | r(4,8)=(0.7974,0.8694) | res=7.78e-15 | t=5.06s
+  PSL(2,F_23)  | D_comp_key         | H_eff    | N=6072 M=3036 |dR|=2891 null=  0 degen=0.0000 | <r>_raw=0.59837±0.00555 <r>_th=0.59836 | W(2,6,10)=(0.285,1.432,4.637) | slope_W=2.5310±1.8701 (zG=  1.25, zU=  1.30, raw=2.522) | r(4,8)=(0.8132,0.8626) | res=7.56e-15 | t=11.33s
+  PSL(2,F_23)  | D_comp_key         | Sigma_dR | N=6072 M=3036 |dR|=2891 null=180 degen=0.0619 | <r>_raw=0.59005±0.00732 <r>_th=0.59009 | W(2,6,10)=(0.242,0.352,0.483) | slope_W=0.1388±0.0566 (zG= -1.13, zU=  0.66, raw=0.139) | r(4,8)=(0.8287,0.8914) | res=7.56e-15 | t=10.42s
+
+=== TRACK 2: 100% Prime-Free Composite Ring Ladder PSL(2, Z / mZ) (m in [16, 20, 24]) ===
+
+--- Composite Modulus m = 16 (N = 1536, M = 768) ---
+  PSL(2,Z/16Z) | A_comp_ring        | H        | N=1536 M=1536 |dR|=   0 null=  0 degen=0.8879 | <r>_raw=0.00000±0.00000 (z_GOE=-12250766580296.70, z_GUE=-13841265576683.90) | long_range=N/A (degenerate closed bulk) | res=N/A      | t=0.92s
+  PSL(2,Z/16Z) | C_comp_ring        | H_eff    | N=1536 M= 768 |dR|= 740 null=  0 degen=0.0000 | <r>_raw=0.51433±0.01728 <r>_th=0.51459 | W(2,6,10)=(0.458,2.565,8.112) | slope_W=4.3499±4.9073 (zG=  0.85, zU=  0.87, raw=3.653) | r(4,8)=(0.7623,0.7990) | res=2.96e-14 | t=0.21s
+  PSL(2,Z/16Z) | C_comp_ring        | Sigma_dR | N=1536 M= 768 |dR|= 740 null= 88 degen=0.1177 | <r>_raw=0.52581±0.01738 <r>_th=0.52502 | W(2,6,10)=(0.323,0.720,1.135) | slope_W=0.4707±0.2571 (zG=  1.04, zU=  1.44, raw=0.471) | r(4,8)=(0.7692,0.8426) | res=2.96e-14 | t=0.20s
+  PSL(2,Z/16Z) | D_comp_ring        | H_eff    | N=1536 M= 768 |dR|= 740 null=  0 degen=0.0000 | <r>_raw=0.60127±0.01408 <r>_th=0.60114 | W(2,6,10)=(0.372,1.008,3.034) | slope_W=1.3290±1.3800 (zG=  0.82, zU=  0.89, raw=1.316) | r(4,8)=(0.7967,0.8347) | res=5.61e-14 | t=0.27s
+  PSL(2,Z/16Z) | D_comp_ring        | Sigma_dR | N=1536 M= 768 |dR|= 740 null= 88 degen=0.1177 | <r>_raw=0.59531±0.01385 <r>_th=0.59549 | W(2,6,10)=(0.242,0.379,0.855) | slope_W=0.3467±0.2378 (zG=  0.61, zU=  1.03, raw=0.350) | r(4,8)=(0.8360,0.8621) | res=5.61e-14 | t=0.26s
+
+--- Composite Modulus m = 20 (N = 2880, M = 1440) ---
+  PSL(2,Z/20Z) | A_comp_ring        | H        | N=2880 M=2880 |dR|=   0 null=  0 degen=0.9003 | <r>_raw=0.00000±0.00000 (z_GOE=-1032573083614.75, z_GUE=-1166630527483.49) | long_range=N/A (degenerate closed bulk) | res=N/A      | t=4.79s
+  PSL(2,Z/20Z) | C_comp_ring        | H_eff    | N=2880 M=1440 |dR|=1392 null=  0 degen=0.0000 | <r>_raw=0.53718±0.01318 <r>_th=0.53723 | W(2,6,10)=(0.477,3.193,7.166) | slope_W=4.3182±4.0825 (zG=  1.01, zU=  1.03, raw=4.159) | r(4,8)=(0.7602,0.8068) | res=7.19e-14 | t=0.72s
+  PSL(2,Z/20Z) | C_comp_ring        | Sigma_dR | N=2880 M=1440 |dR|=1392 null=159 degen=0.1136 | <r>_raw=0.51415±0.01067 <r>_th=0.51456 | W(2,6,10)=(0.378,0.582,0.952) | slope_W=0.2947±0.1493 (zG=  0.62, zU=  1.30, raw=0.295) | r(4,8)=(0.7789,0.8537) | res=7.19e-14 | t=0.72s
+  PSL(2,Z/20Z) | D_comp_ring        | H_eff    | N=2880 M=1440 |dR|=1392 null=  0 degen=0.0000 | <r>_raw=0.57650±0.01170 <r>_th=0.57655 | W(2,6,10)=(0.435,1.744,5.869) | slope_W=3.1350±2.4602 (zG=  1.19, zU=  1.23, raw=3.145) | r(4,8)=(0.7914,0.8345) | res=4.32e-15 | t=1.60s
+  PSL(2,Z/20Z) | D_comp_ring        | Sigma_dR | N=2880 M=1440 |dR|=1392 null=158 degen=0.1129 | <r>_raw=0.59505±0.01200 <r>_th=0.59509 | W(2,6,10)=(0.211,0.342,0.612) | slope_W=0.2139±0.1286 (zG=  0.09, zU=  0.88, raw=0.214) | r(4,8)=(0.8286,0.8842) | res=4.32e-15 | t=1.66s
+
+--- Composite Modulus m = 24 (N = 4608, M = 2304) ---
+  PSL(2,Z/24Z) | A_comp_ring        | H        | N=4608 M=4608 |dR|=   0 null=  0 degen=0.8808 | <r>_raw=0.00000±0.00000 (z_GOE=-1936547497515.13, z_GUE=-2187966609214.86) | long_range=N/A (degenerate closed bulk) | res=N/A      | t=18.86s
+  PSL(2,Z/24Z) | C_comp_ring        | H_eff    | N=4608 M=2304 |dR|=2234 null=  0 degen=0.0000 | <r>_raw=0.53379±0.00718 <r>_th=0.53374 | W(2,6,10)=(0.431,2.223,4.512) | slope_W=2.5973±2.4195 (zG=  0.99, zU=  1.03, raw=2.605) | r(4,8)=(0.7682,0.8424) | res=3.94e-14 | t=2.06s
+  PSL(2,Z/24Z) | C_comp_ring        | Sigma_dR | N=4608 M=2304 |dR|=2234 null=242 degen=0.1079 | <r>_raw=0.52964±0.00585 <r>_th=0.52957 | W(2,6,10)=(0.363,0.625,0.753) | slope_W=0.2440±0.0787 (zG=  0.53, zU=  1.81, raw=0.244) | r(4,8)=(0.7865,0.8657) | res=3.94e-14 | t=1.80s
+  PSL(2,Z/24Z) | D_comp_ring        | H_eff    | N=4608 M=2304 |dR|=2234 null=  0 degen=0.0000 | <r>_raw=0.59949±0.00881 <r>_th=0.59947 | W(2,6,10)=(0.307,1.647,3.548) | slope_W=2.0665±1.7517 (zG=  1.06, zU=  1.12, raw=2.081) | r(4,8)=(0.8107,0.8586) | res=4.81e-15 | t=5.37s
+  PSL(2,Z/24Z) | D_comp_ring        | Sigma_dR | N=4608 M=2304 |dR|=2234 null=242 degen=0.1079 | <r>_raw=0.60423±0.00723 <r>_th=0.60417 | W(2,6,10)=(0.194,0.342,0.531) | slope_W=0.1927±0.0962 (zG= -0.10, zU=  0.95, raw=0.192) | r(4,8)=(0.8385,0.8927) | res=4.81e-15 | t=5.24s
+
+==============================================================================================================
+Round 2 complete in 95.76s.
+Saved: results/round2_metrics.json
+Saved: results/round2_summary.csv
+Saved: results/round2_W_curves.csv
+Saved: results/round2_rk_curves.csv
+==============================================================================================================

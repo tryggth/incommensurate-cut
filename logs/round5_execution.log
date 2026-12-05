@@ -1,0 +1,362 @@
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+error[E0432]: unresolved import `incommensurate_cut_experiment::group::borel_cut`
+  --> src/bin/round5.rs:22:5
+   |
+22 |     borel_cut, incommensurate_cut, CutPartition, GenId, PslGraph, Weight...
+   |     ^^^^^^^^^ no `borel_cut` in `group`
+
+error[E0603]: constant import `SIGMA2_SLOPE_GOE` is private
+  --> src/bin/round5.rs:31:5
+   |
+31 |     SIGMA2_SLOPE_GOE, SIGMA2_SLOPE_GUE, W_FIT_K_MAX, W_FIT_K_MIN, W_K_MAX,
+   |     ^^^^^^^^^^^^^^^^ private constant import
+   |
+note: the constant import `SIGMA2_SLOPE_GOE` is defined here...
+  --> src/bin/../round2/long_range.rs:2:50
+   |
+ 2 |     bulk_slice_indices, R_GOE, R_GUE, R_POISSON, SIGMA2_SLOPE_GOE, SIGMA...
+   |                                                  ^^^^^^^^^^^^^^^^
+note: ...and refers to the constant `SIGMA2_SLOPE_GOE` which is defined here
+  --> src/stats.rs:15:1
+   |
+15 | pub const SIGMA2_SLOPE_GOE: f64 = 2.0 / (std::f64::consts::PI * std::f64...
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ you could import this directly
+
+error[E0603]: constant import `SIGMA2_SLOPE_GUE` is private
+  --> src/bin/round5.rs:31:23
+   |
+31 |     SIGMA2_SLOPE_GOE, SIGMA2_SLOPE_GUE, W_FIT_K_MAX, W_FIT_K_MIN, W_K_MAX,
+   |                       ^^^^^^^^^^^^^^^^ private constant import
+   |
+note: the constant import `SIGMA2_SLOPE_GUE` is defined here...
+  --> src/bin/../round2/long_range.rs:2:68
+   |
+ 2 | ...OISSON, SIGMA2_SLOPE_GOE, SIGMA2_SLOPE_GUE,
+   |                              ^^^^^^^^^^^^^^^^
+note: ...and refers to the constant `SIGMA2_SLOPE_GUE` which is defined here
+  --> src/stats.rs:18:1
+   |
+18 | pub const SIGMA2_SLOPE_GUE: f64 = 1.0 / (std::f64::consts::PI * std::f64...
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ you could import this directly
+
+error[E0560]: struct `FullBulkResult` has no field named `elapsed_seconds`
+   --> src/bin/../round5/amenable.rs:408:9
+    |
+408 |         elapsed_seconds: t0.elapsed().as_secs_f64(),
+    |         ^^^^^^^^^^^^^^^ `FullBulkResult` does not have this field
+    |
+    = note: available fields are: `solve_seconds`
+
+error[E0609]: no field `elapsed_seconds` on type `FullBulkResult`
+   --> src/bin/round5.rs:653:109
+    |
+653 | ..., gs.se_jack, bulk.elapsed_seconds
+    |                       ^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `eigenvalues`, `solve_seconds`
+
+error[E0609]: no field `elapsed_seconds` on type `FullBulkResult`
+   --> src/bin/round5.rs:662:39
+    |
+662 |                 elapsed_seconds: bulk.elapsed_seconds,
+    |                                       ^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `eigenvalues`, `solve_seconds`
+
+error[E0609]: no field `elapsed_seconds` on type `FullBulkResult`
+   --> src/bin/round5.rs:713:111
+    |
+713 | ..., gs.se_jack, bulk.elapsed_seconds
+    |                       ^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `eigenvalues`, `solve_seconds`
+
+error[E0609]: no field `elapsed_seconds` on type `FullBulkResult`
+   --> src/bin/round5.rs:722:39
+    |
+722 |                 elapsed_seconds: bulk.elapsed_seconds,
+    |                                       ^^^^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `eigenvalues`, `solve_seconds`
+
+Some errors have detailed explanations: E0432, E0560, E0603, E0609.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `incommensurate-cut-experiment` (bin "round5") due to 8 previous errors
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 13.43s
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+error[E0599]: no associated function or constant named `I` found for struct `GaussInt` in the current scope
+   --> tests/preflight_round5.rs:107:41
+    |
+107 |             assert_eq!(hol2r, GaussInt::I);
+    |                                         ^ associated function or constant not found in `GaussInt`
+
+error[E0599]: no associated function or constant named `I` found for struct `GaussInt` in the current scope
+   --> tests/preflight_round5.rs:125:41
+    |
+125 |             assert_eq!(hol3r, GaussInt::I);
+    |                                         ^ associated function or constant not found in `GaussInt`
+
+error[E0308]: mismatched types
+   --> tests/preflight_round5.rs:136:45
+    |
+136 | ...                   tr_h3_re += w123.re;
+    |                                   ^^^^^^^ expected `i64`, found `i32`
+
+error[E0277]: cannot add-assign `i32` to `i64`
+   --> tests/preflight_round5.rs:136:42
+    |
+136 | ...                   tr_h3_re += w123.re;
+    |                                ^^ no implementation for `i64 += i32`
+    |
+    = help: the trait `AddAssign<i32>` is not implemented for `i64`
+help: `i64` implements trait `AddAssign<Rhs>`
+   --> /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/arith.rs:786:8
+    |
+    = note: `AddAssign`
+   ::: /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/arith.rs:799:0
+    |
+    = note: in this macro invocation
+   --> /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/internal_macros.rs:61:8
+    |
+    = note: `AddAssign<&i64>`
+    = note: this error originates in the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> tests/preflight_round5.rs:137:45
+    |
+137 | ...                   tr_h3_im += w123.im;
+    |                                   ^^^^^^^ expected `i64`, found `i32`
+
+error[E0277]: cannot add-assign `i32` to `i64`
+   --> tests/preflight_round5.rs:137:42
+    |
+137 | ...                   tr_h3_im += w123.im;
+    |                                ^^ no implementation for `i64 += i32`
+    |
+    = help: the trait `AddAssign<i32>` is not implemented for `i64`
+help: `i64` implements trait `AddAssign<Rhs>`
+   --> /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/arith.rs:786:8
+    |
+    = note: `AddAssign`
+   ::: /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/arith.rs:799:0
+    |
+    = note: in this macro invocation
+   --> /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/internal_macros.rs:61:8
+    |
+    = note: `AddAssign<&i64>`
+    = note: this error originates in the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: no associated function or constant named `I` found for struct `GaussInt` in the current scope
+   --> tests/preflight_round5.rs:169:41
+    |
+169 |             assert_eq!(hol_f, GaussInt::I);
+    |                                         ^ associated function or constant not found in `GaussInt`
+
+Some errors have detailed explanations: E0277, E0308, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `incommensurate-cut-experiment` (test "preflight_round5") due to 7 previous errors
+   Compiling incommensurate-cut-experiment v0.1.0 (/home/tryggth2009/prob-graph)
+    Finished `release` profile [optimized] target(s) in 10.18s
+     Running tests/preflight_round5.rs (target/release/deps/preflight_round5-f8fcb01602a2797f)
+
+running 4 tests
+test test_r5_1_p3_wallpaper_group_algebra_and_local_3cycle_holonomies ... [PASS] R5-Test 1 (p3_20): N=1200, connected, 6-reg, ecc=14, (H^3)_{0,0}=6 > 0, [G1,G2,G3Inv]=+1, [G2^3]=[G3^3]=-i (rev +i).
+[PASS] R5-Test 1 (p3_28): N=2352, connected, 6-reg, ecc=20, (H^3)_{0,0}=6 > 0, [G1,G2,G3Inv]=+1, [G2^3]=[G3^3]=-i (rev +i).
+[PASS] R5-Test 1 (p3_36): N=3888, connected, 6-reg, ecc=25, (H^3)_{0,0}=6 > 0, [G1,G2,G3Inv]=+1, [G2^3]=[G3^3]=-i (rev +i).
+[PASS] R5-Test 1 (p3_44): N=5808, connected, 6-reg, ecc=30, (H^3)_{0,0}=6 > 0, [G1,G2,G3Inv]=+1, [G2^3]=[G3^3]=-i (rev +i).
+ok
+test test_r5_2_heisenberg_nilpotent_algebra_and_5plaquette_holonomy ... [PASS] R5-Test 2 (Heis_3(Z/12Z)): N=1728, connected, 6-reg, ecc=7, 5-plaquette [G2,G1,G2,G1,G3Inv]=+i (rev -i) at all 1728 vertices.
+[PASS] R5-Test 2 (Heis_3(Z/16Z)): N=4096, connected, 6-reg, ecc=9, 5-plaquette [G2,G1,G2,G1,G3Inv]=+i (rev -i) at all 4096 vertices.
+ok
+test test_r5_3_track2_m28_control_e_submatrix_and_bit_repeatability ... [PASS] R5-Test 3: SL(2,Z/28Z)/{+-I} N=8064 connected 6-reg (ecc=10); q=13 H_RR_gc exact submatrix diff=0.0 (M_gc=532, M_2core=471 all deg>=2); bit-identical repeatability = 0.000e0 on q=13 H_RR_gc & p3_20.
+ok
+test test_r5_4_all_44_prior_round1234_sha256_integrity ... [PASS] R5-Test 4: All 44 prior Round 1 (13), Round 2 (11), Round 3 (10), and Round 4 (10) files verified UNCHANGED via SHA-256.
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+==========================================================================================================================================
+Incommensurate-Cut Conjecture (Conjecture 1) — Round 5 Peer-Review Controls & Scaling Extension
+  Control E: Bare Dirichlet H_RR_gc (& H_RR_2core) across PSL(2, F_q) q in [13,17,19,23] and SL(2, Z/mZ)/{+-I} m in [16,20,24,28]
+  Track 2 Extension: SL(2, Z/28Z)/{+-I} (N=8064, M=4032) full Sigma_raw, Sigma_diag, H_eff, H_RR_gc, H_RR_2core
+  Control F: Amenable Non-Abelian Cayley Graphs — p3_m (m in [20,28,36,44]) & Heis_3(Z/mZ) (m in [12,16])
+  Shift E_0 = 0.5; Zero fitted parameters; Zero PRNGs.
+==========================================================================================================================================
+
+=== BLOCK 1: Control E — Bare Dirichlet H_RR_gc on Track 1 PSL(2, F_q) ===
+
+--- Prime q = 13 (N = 1092, M = 546) ---
+  [PSL(2,F_13) | B_alg       ] M= 546, M_gc= 546, M_2core= 546, comps=  1, deg0=  0, deg1=  0
+  PSL(2,F_13)       | B_alg        | H_RR_gc    | D= 546 null=  0 deg=0.7706 | <r>=0.03226±0.00519 (nn=0.03226) | long_range=N/A | I2=2.1686±0.0483 I3=  7.52 dS=0.4682 KS(U/O)=(0.0253/0.1458) Q_T=0.01665 | evd=(4.1e-15,8.0e-14) | t=0.27s
+  [PSL(2,F_13) | C_real_inc  ] M= 546, M_gc= 532, M_2core= 471, comps= 15, deg0= 14, deg1= 50
+  PSL(2,F_13)       | C_real_inc   | H_RR_gc    | D= 532 null=  5 deg=0.0075 | <r>=0.50411±0.01722 (nn=0.51173) | W10=1.165±0.673 sl=0.4184±0.3839 (raw=0.4117, R2=0.832) r(4,8)=(0.7744,0.8476) | I2=5.3903±1.3556 I3=253.98 dS=0.9150 KS(U/O)=(0.2089/0.0454) Q_T=1.00000 | evd=(3.0e-15,7.3e-14) | t=0.10s
+  [PSL(2,F_13) | D_chiral_inc] M= 546, M_gc= 532, M_2core= 471, comps= 15, deg0= 14, deg1= 50
+  PSL(2,F_13)       | D_chiral_inc | H_RR_gc    | D= 532 null=  5 deg=0.0075 | <r>=0.59367±0.01375 (nn=0.60276) | W10=1.078±0.993 sl=0.5346±0.5769 (raw=0.5236, R2=0.894) r(4,8)=(0.8195,0.8608) | I2=3.8012±0.8796 I3=124.49 dS=0.6249 KS(U/O)=(0.0686/0.1065) Q_T=0.00557 | evd=(3.4e-15,8.1e-14) | t=0.14s
+
+--- Prime q = 17 (N = 2448, M = 1224) ---
+  [PSL(2,F_17) | B_alg       ] M=1224, M_gc= 612, M_2core= 612, comps=  2, deg0=  0, deg1=  0
+  PSL(2,F_17)       | B_alg        | H_RR_gc    | D= 612 null=  0 deg=0.7070 | <r>=0.02613±0.00496 (nn=0.02613) | long_range=N/A | I2=2.0987±0.0518 I3=  6.73 dS=0.4549 KS(U/O)=(0.0211/0.1482) Q_T=0.02318 | evd=(4.3e-15,8.7e-14) | t=0.17s
+  [PSL(2,F_17) | C_real_inc  ] M=1224, M_gc=1180, M_2core=1046, comps= 41, deg0= 37, deg1=122
+  PSL(2,F_17)       | C_real_inc   | H_RR_gc    | D=1180 null= 10 deg=0.0085 | <r>=0.54506±0.01725 (nn=0.55337) | W10=1.562±1.137 sl=0.7521±0.6604 (raw=0.7511, R2=0.935) r(4,8)=(0.7738,0.8532) | I2=5.8485±1.2440 I3=437.55 dS=0.9486 KS(U/O)=(0.2152/0.0523) Q_T=1.00000 | evd=(3.4e-15,1.3e-13) | t=0.38s
+  [PSL(2,F_17) | D_chiral_inc] M=1224, M_gc=1180, M_2core=1046, comps= 41, deg0= 37, deg1=122
+  PSL(2,F_17)       | D_chiral_inc | H_RR_gc    | D=1180 null=  9 deg=0.0068 | <r>=0.60464±0.01011 (nn=0.61215) | W10=0.916±0.786 sl=0.3755±0.4501 (raw=0.3741, R2=0.900) r(4,8)=(0.8196,0.8880) | I2=3.9769±0.8751 I3=180.47 dS=0.6423 KS(U/O)=(0.0769/0.1026) Q_T=0.00337 | evd=(3.9e-15,1.5e-13) | t=0.63s
+
+--- Prime q = 19 (N = 3420, M = 1710) ---
+  [PSL(2,F_19) | B_alg       ] M=1710, M_gc=1710, M_2core=1710, comps=  1, deg0=  0, deg1=  0
+  PSL(2,F_19)       | B_alg        | H_RR_gc    | D=1710 null=  0 deg=0.8426 | <r>=0.01925±0.00427 (nn=0.01925) | long_range=N/A | I2=2.0387±0.0105 I3=  6.30 dS=0.4347 KS(U/O)=(0.0073/0.1593) Q_T=0.00123 | evd=(5.3e-15,1.7e-13) | t=1.70s
+  [PSL(2,F_19) | C_real_inc  ] M=1710, M_gc=1674, M_2core=1461, comps= 35, deg0= 32, deg1=171
+  PSL(2,F_19)       | C_real_inc   | H_RR_gc    | D=1674 null= 11 deg=0.0060 | <r>=0.53312±0.00975 (nn=0.53824) | W10=1.167±0.705 sl=0.4967±0.4437 (raw=0.4963, R2=0.966) r(4,8)=(0.7809,0.8638) | I2=5.8375±1.2469 I3=395.32 dS=0.9432 KS(U/O)=(0.2130/0.0500) Q_T=1.00000 | evd=(4.0e-15,1.8e-13) | t=0.68s
+  [PSL(2,F_19) | D_chiral_inc] M=1710, M_gc=1674, M_2core=1461, comps= 35, deg0= 32, deg1=171
+  PSL(2,F_19)       | D_chiral_inc | H_RR_gc    | D=1674 null= 11 deg=0.0060 | <r>=0.59186±0.00836 (nn=0.59744) | W10=0.871±0.719 sl=0.4036±0.4403 (raw=0.4032, R2=0.945) r(4,8)=(0.8298,0.8957) | I2=3.8847±0.7894 I3=181.30 dS=0.6321 KS(U/O)=(0.0716/0.1043) Q_T=0.00302 | evd=(4.4e-15,1.9e-13) | t=1.56s
+
+--- Prime q = 23 (N = 6072, M = 3036) ---
+  [PSL(2,F_23) | B_alg       ] M=3036, M_gc=3036, M_2core=2783, comps=  1, deg0=  0, deg1=253
+  PSL(2,F_23)       | B_alg        | H_RR_gc    | D=3036 null=  0 deg=0.8699 | <r>=0.01636±0.00189 (nn=0.01636) | long_range=N/A | I2=2.3996±0.1719 I3= 10.92 dS=0.5094 KS(U/O)=(0.0343/0.1366) Q_T=0.00030 | evd=(5.4e-15,2.3e-13) | t=13.40s
+  [PSL(2,F_23) | C_real_inc  ] M=3036, M_gc=2971, M_2core=2588, comps= 58, deg0= 51, deg1=317
+  PSL(2,F_23)       | C_real_inc   | H_RR_gc    | D=2971 null= 26 deg=0.0084 | <r>=0.52026±0.00840 (nn=0.52642) | W10=1.655±1.193 sl=0.7994±0.7183 (raw=0.7992, R2=0.864) r(4,8)=(0.7775,0.8554) | I2=6.1454±1.3580 I3=525.77 dS=0.9507 KS(U/O)=(0.2143/0.0512) Q_T=1.00000 | evd=(4.1e-15,2.7e-13) | t=5.10s
+  PSL(2,F_23)       | C_real_inc   | H_RR_2core | D=2588 null=  0 deg=0.0000 | <r>=0.54121±0.00726 (nn=0.54121) | W10=0.642±0.032 sl=0.1882±0.0237 (raw=0.1882, R2=0.979) r(4,8)=(0.7871,0.8742) | I2=3.5520±0.0332 I3= 25.21 dS=0.8111 KS(U/O)=(0.1820/0.0215) Q_T=1.00000 | evd=(4.0e-15,2.4e-13) | t=3.47s
+  [PSL(2,F_23) | D_chiral_inc] M=3036, M_gc=2971, M_2core=2588, comps= 58, deg0= 51, deg1=317
+  PSL(2,F_23)       | D_chiral_inc | H_RR_gc    | D=2971 null= 26 deg=0.0084 | <r>=0.58842±0.00616 (nn=0.59568) | W10=1.302±1.167 sl=0.6496±0.7088 (raw=0.6496, R2=0.809) r(4,8)=(0.8264,0.8848) | I2=3.9671±0.8466 I3=175.86 dS=0.6366 KS(U/O)=(0.0716/0.1033) Q_T=0.00111 | evd=(4.8e-15,3.0e-13) | t=12.30s
+  PSL(2,F_23)       | D_chiral_inc | H_RR_2core | D=2588 null=  0 deg=0.0000 | <r>=0.60498±0.00682 (nn=0.60498) | W10=0.352±0.038 sl=0.0702±0.0255 (raw=0.0701, R2=0.979) r(4,8)=(0.8357,0.9066) | I2=2.3390±0.0307 I3=  9.79 dS=0.4979 KS(U/O)=(0.0324/0.1442) Q_T=0.00075 | evd=(4.7e-15,2.7e-13) | t=8.06s
+  [PSL(2,F_23) | C_comp_key  ] M=3036, M_gc=2995, M_2core=2673, comps= 38, deg0= 34, deg1=271
+  PSL(2,F_23)       | C_comp_key   | H_RR_gc    | D=2995 null= 20 deg=0.0063 | <r>=0.53373±0.00765 (nn=0.53923) | W10=1.334±0.869 sl=0.5731±0.5437 (raw=0.5730, R2=0.914) r(4,8)=(0.7774,0.8619) | I2=5.8398±1.2660 I3=615.09 dS=0.9200 KS(U/O)=(0.2066/0.0437) Q_T=1.00000 | evd=(4.1e-15,2.7e-13) | t=5.48s
+  [PSL(2,F_23) | D_comp_key  ] M=3036, M_gc=2995, M_2core=2673, comps= 38, deg0= 34, deg1=271
+  PSL(2,F_23)       | D_comp_key   | H_RR_gc    | D=2995 null= 19 deg=0.0060 | <r>=0.59844±0.00670 (nn=0.60383) | W10=0.966±0.770 sl=0.4781±0.4950 (raw=0.4780, R2=0.923) r(4,8)=(0.8246,0.8910) | I2=3.9482±0.8985 I3=277.64 dS=0.6074 KS(U/O)=(0.0619/0.1127) Q_T=0.00102 | evd=(4.9e-15,3.0e-13) | t=12.22s
+
+=== BLOCK 2: Track 2 SL(2, Z/mZ)/{+-I} — Control E (m=16..28) & Full Schur Extension (m=28) ===
+
+--- Composite Modulus m = 16 (N = 1536, M = 768, schur=false, 2core=false) ---
+  [SL(2,Z/16Z)/{+-I} | C_comp_ring ] M= 768, M_gc= 745, M_2core= 675, comps= 19, deg0= 16, deg1= 54
+  SL(2,Z/16Z)/{+-I} | C_comp_ring  | H_RR_gc    | D= 745 null=  1 deg=0.0000 | <r>=0.53725±0.01273 (nn=0.53619) | W10=0.620±0.070 sl=0.1795±0.0398 (raw=0.1775, R2=0.853) r(4,8)=(0.7864,0.8642) | I2=6.4601±0.8960 I3=469.65 dS=1.0299 KS(U/O)=(0.2350/0.0745) Q_T=1.00000 | evd=(3.6e-15,1.0e-13) | t=0.24s
+  [SL(2,Z/16Z)/{+-I} | D_comp_ring ] M= 768, M_gc= 745, M_2core= 675, comps= 19, deg0= 16, deg1= 54
+  SL(2,Z/16Z)/{+-I} | D_comp_ring  | H_RR_gc    | D= 745 null=  1 deg=0.0000 | <r>=0.60630±0.01193 (nn=0.60792) | W10=0.566±0.118 sl=0.1846±0.0645 (raw=0.1824, R2=0.841) r(4,8)=(0.8277,0.8815) | I2=4.5447±0.8658 I3=417.28 dS=0.6845 KS(U/O)=(0.0940/0.0975) Q_T=0.00560 | evd=(3.9e-15,1.1e-13) | t=0.40s
+
+--- Composite Modulus m = 20 (N = 2880, M = 1440, schur=false, 2core=false) ---
+  [SL(2,Z/20Z)/{+-I} | C_comp_ring ] M=1440, M_gc=1409, M_2core=1298, comps= 26, deg0= 22, deg1= 93
+  SL(2,Z/20Z)/{+-I} | C_comp_ring  | H_RR_gc    | D=1409 null=  3 deg=0.0043 | <r>=0.51952±0.01149 (nn=0.52218) | W10=0.961±0.164 sl=0.3509±0.0932 (raw=0.3505, R2=0.965) r(4,8)=(0.7808,0.8602) | I2=8.6680±2.3941 I3=1743.83 dS=1.0404 KS(U/O)=(0.2321/0.0712) Q_T=1.00000 | evd=(3.8e-15,1.5e-13) | t=0.67s
+  [SL(2,Z/20Z)/{+-I} | D_comp_ring ] M=1440, M_gc=1409, M_2core=1298, comps= 26, deg0= 22, deg1= 93
+  SL(2,Z/20Z)/{+-I} | D_comp_ring  | H_RR_gc    | D=1409 null=  3 deg=0.0043 | <r>=0.60436±0.01140 (nn=0.60628) | W10=0.500±0.109 sl=0.1377±0.0463 (raw=0.1374, R2=0.891) r(4,8)=(0.8193,0.8945) | I2=6.3844±2.2451 I3=1482.59 dS=0.6850 KS(U/O)=(0.0882/0.0984) Q_T=0.00467 | evd=(4.3e-15,1.7e-13) | t=1.51s
+
+--- Composite Modulus m = 24 (N = 4608, M = 2304, schur=false, 2core=true) ---
+  [SL(2,Z/24Z)/{+-I} | C_comp_ring ] M=2304, M_gc=2266, M_2core=2096, comps= 36, deg0= 33, deg1=134
+  SL(2,Z/24Z)/{+-I} | C_comp_ring  | H_RR_gc    | D=2266 null=  4 deg=0.0026 | <r>=0.54090±0.00687 (nn=0.54198) | W10=0.719±0.085 sl=0.2498±0.0526 (raw=0.2497, R2=0.968) r(4,8)=(0.7878,0.8692) | I2=8.3382±1.8807 I3=1944.63 dS=1.0460 KS(U/O)=(0.2343/0.0734) Q_T=1.00000 | evd=(3.9e-15,2.2e-13) | t=2.38s
+  SL(2,Z/24Z)/{+-I} | C_comp_ring  | H_RR_2core | D=2096 null=  0 deg=0.0043 | <r>=0.52344±0.00859 (nn=0.52344) | W10=0.994±0.340 sl=0.3990±0.2310 (raw=0.3987, R2=0.987) r(4,8)=(0.7804,0.8632) | I2=7.4218±2.6335 I3=1627.72 dS=0.9900 KS(U/O)=(0.2211/0.0612) Q_T=1.00000 | evd=(3.8e-15,2.1e-13) | t=2.00s
+  [SL(2,Z/24Z)/{+-I} | D_comp_ring ] M=2304, M_gc=2266, M_2core=2096, comps= 36, deg0= 33, deg1=134
+  SL(2,Z/24Z)/{+-I} | D_comp_ring  | H_RR_gc    | D=2266 null=  4 deg=0.0026 | <r>=0.60987±0.00557 (nn=0.61163) | W10=0.501±0.073 sl=0.1700±0.0480 (raw=0.1700, R2=0.973) r(4,8)=(0.8374,0.8976) | I2=5.6630±1.4971 I3=1270.52 dS=0.6927 KS(U/O)=(0.0930/0.0961) Q_T=0.00312 | evd=(4.5e-15,2.4e-13) | t=5.54s
+  SL(2,Z/24Z)/{+-I} | D_comp_ring  | H_RR_2core | D=2096 null=  0 deg=0.0043 | <r>=0.59484±0.00841 (nn=0.59484) | W10=0.789±0.402 sl=0.3460±0.2350 (raw=0.3461, R2=0.910) r(4,8)=(0.8317,0.8931) | I2=4.8617±1.9637 I3=923.95 dS=0.6340 KS(U/O)=(0.0753/0.1113) Q_T=0.00218 | evd=(4.5e-15,2.2e-13) | t=4.66s
+
+--- Composite Modulus m = 28 (N = 8064, M = 4032, schur=true, 2core=true) ---
+  [SL(2,Z/28Z)/{+-I} | C_comp_ring ] M=4032, M_gc=3950, M_2core=3661, comps= 70, deg0= 59, deg1=231
+  SL(2,Z/28Z)/{+-I} | C_comp_ring  | H_RR_gc    | D=3950 null=  7 deg=0.0038 | <r>=0.52917±0.00775 (nn=0.53066) | W10=1.044±0.221 sl=0.4191±0.1419 (raw=0.4194, R2=0.957) r(4,8)=(0.7863,0.8621) | I2=9.0352±2.3456 I3=2601.97 dS=1.0483 KS(U/O)=(0.2333/0.0727) Q_T=1.00000 | evd=(4.8e-15,3.5e-13) | t=11.28s
+  SL(2,Z/28Z)/{+-I} | C_comp_ring  | H_RR_2core | D=3661 null=  0 deg=0.0030 | <r>=0.53063±0.00739 (nn=0.53063) | W10=0.904±0.271 sl=0.3466±0.1484 (raw=0.3465, R2=0.973) r(4,8)=(0.7928,0.8692) | I2=7.4649±2.6774 I3=2128.80 dS=0.9792 KS(U/O)=(0.2187/0.0592) Q_T=1.00000 | evd=(4.7e-15,3.3e-13) | t=9.91s
+    Schur fold: B=3916, cut_edges=10656, d_cut=[666, 1106, 1147, 707, 231, 59], solver_res=1.28e-14 (factor/solve 4.79s)
+  SL(2,Z/28Z)/{+-I} | C_comp_ring  | Sigma_raw  | D=3466 null=450 deg=0.1147 | <r>=0.53224±0.00713             | W10=0.755±0.097 sl=0.2442±0.0534 (raw=0.2441, R2=0.948) r(4,8)=(0.7944,0.8711) | I2=4.4966±0.3237 I3= 54.61 dS=0.9311 KS(U/O)=(0.2150/0.0547) Q_T=1.00000 G_deg=1.0339 | evd=(4.3e-15,3.0e-13) | t=10.78s
+  SL(2,Z/28Z)/{+-I} | C_comp_ring  | Sigma_diag | D=3466 null=450 deg=0.1147 | <r>=0.52295±0.00439             | W10=0.800±0.079 sl=0.2481±0.0474 (raw=0.2480, R2=0.957) r(4,8)=(0.7889,0.8692) | I2=4.7685±0.3441 I3= 67.48 dS=0.9665 KS(U/O)=(0.2261/0.0661) Q_T=1.00000 G_deg=1.0196 | evd=(5.1e-15,3.0e-13) | t=10.78s
+  SL(2,Z/28Z)/{+-I} | C_comp_ring  | H_eff      | D=4032 null=  0 deg=0.0000 | <r>=0.52396±0.00610             | W10=4.573±3.122 sl=2.4066±1.7223 (raw=2.4184, R2=0.812) r(4,8)=(0.7749,0.8401) | I2=3.3109±0.1280 I3= 20.63 dS=0.7779 KS(U/O)=(0.1757/0.0136) Q_T=1.00000 G_deg=N/A   | evd=(5.7e-15,3.3e-13) | t=12.09s
+  [SL(2,Z/28Z)/{+-I} | D_comp_ring ] M=4032, M_gc=3950, M_2core=3661, comps= 70, deg0= 59, deg1=231
+  SL(2,Z/28Z)/{+-I} | D_comp_ring  | H_RR_gc    | D=3950 null=  7 deg=0.0038 | <r>=0.59066±0.00495 (nn=0.59240) | W10=0.726±0.234 sl=0.2986±0.1423 (raw=0.2983, R2=0.959) r(4,8)=(0.8216,0.8923) | I2=7.2665±2.7853 I3=4051.45 dS=0.6922 KS(U/O)=(0.0910/0.0978) Q_T=0.00201 | evd=(5.6e-15,3.9e-13) | t=27.38s
+  SL(2,Z/28Z)/{+-I} | D_comp_ring  | H_RR_2core | D=3661 null=  0 deg=0.0030 | <r>=0.60199±0.00710 (nn=0.60199) | W10=0.653±0.280 sl=0.2514±0.1563 (raw=0.2515, R2=0.915) r(4,8)=(0.8358,0.8971) | I2=6.2606±3.3374 I3=3910.45 dS=0.6249 KS(U/O)=(0.0727/0.1148) Q_T=0.00204 | evd=(5.5e-15,3.6e-13) | t=21.86s
+    Schur fold: B=3916, cut_edges=10656, d_cut=[666, 1106, 1147, 707, 231, 59], solver_res=9.48e-15 (factor/solve 12.00s)
+  SL(2,Z/28Z)/{+-I} | D_comp_ring  | Sigma_raw  | D=3466 null=450 deg=0.1147 | <r>=0.59476±0.00803             | W10=0.428±0.044 sl=0.1220±0.0213 (raw=0.1220, R2=0.950) r(4,8)=(0.8338,0.8990) | I2=2.8474±0.1690 I3= 18.92 dS=0.5997 KS(U/O)=(0.0755/0.1122) Q_T=0.00082 G_deg=1.0341 | evd=(4.5e-15,3.2e-13) | t=29.49s
+  SL(2,Z/28Z)/{+-I} | D_comp_ring  | Sigma_diag | D=3466 null=450 deg=0.1147 | <r>=0.61037±0.00486             | W10=0.393±0.051 sl=0.1071±0.0279 (raw=0.1071, R2=0.990) r(4,8)=(0.8324,0.9020) | I2=2.9919±0.1873 I3= 22.75 dS=0.6303 KS(U/O)=(0.0898/0.1022) Q_T=0.00083 G_deg=1.0186 | evd=(5.3e-15,3.2e-13) | t=29.25s
+  SL(2,Z/28Z)/{+-I} | D_comp_ring  | H_eff      | D=4032 null=  0 deg=0.0000 | <r>=0.59770±0.00611             | W10=3.252±2.553 sl=1.8386±1.5149 (raw=1.8359, R2=0.860) r(4,8)=(0.8198,0.8682) | I2=2.1745±0.0687 I3=  7.82 dS=0.4645 KS(U/O)=(0.0191/0.1510) Q_T=0.00097 G_deg=N/A   | evd=(5.4e-15,3.6e-13) | t=28.68s
+
+=== BLOCK 3A: Control F — Amenable 2D Wallpaper Group p3_m = (Z/mZ)^2 x| C_3 ===
+
+--- Amenable p3_20 (N = 1200, M = 600) ---
+  p3_20             | A_p3         | Closed H   | N=1200 null=  0 deg=0.8907 | <r>=0.00160±0.00109 | t=0.43s
+  [p3_20 | C_p3        ] M= 600, M_gc= 597, M_2core= 575, comps=  3, deg0=  1, deg1= 13
+  p3_20             | C_p3         | H_RR_gc    | D= 597 null=  0 deg=0.0000 | <r>=0.51448±0.01163 (nn=0.51448) | W10=2.788±1.965 sl=1.1969±0.9231 (raw=1.0095, R2=0.729) r(4,8)=(0.7455,0.7873) | I2=4.5374±0.7170 I3= 88.34 dS=0.8938 KS(U/O)=(0.2038/0.0410) Q_T=1.00000 | evd=(3.2e-15,8.2e-14) | t=0.09s
+    Schur fold: B= 232, cut_edges=  466, d_cut=[121, 30, 54, 13, 13, 1], solver_res=3.52e-15 (factor/solve 0.04s)
+  p3_20             | C_p3         | Sigma_raw  | D= 162 null= 70 deg=0.2987 | <r>=0.40640±0.03203             | W10=25.461±24.618 sl=13.3742±12.4914 (raw=13.7197, R2=0.740) r(4,8)=(0.4611,0.4916) | I2=9.5235±0.6260 I3=164.31 dS=1.7140 KS(U/O)=(0.4916/0.3391) Q_T=1.00000 G_deg=1.4543 | evd=(1.1e-14,6.8e-14) | t=0.01s
+  p3_20             | C_p3         | Sigma_diag | D= 162 null= 70 deg=0.2987 | <r>=0.40943±0.05858             | W10=15.919±7.859 sl=9.5084±4.5450 (raw=9.4460, R2=0.878) r(4,8)=(0.5322,0.5558) | I2=10.1610±0.5602 I3=199.59 dS=1.7518 KS(U/O)=(0.5104/0.3536) Q_T=1.00000 G_deg=1.5450 | evd=(1.6e-14,8.0e-14) | t=0.02s
+  p3_20             | C_p3         | H_eff      | D= 600 null=  0 deg=0.0000 | <r>=0.51591±0.02527             | W10=3.756±2.936 sl=1.8684±1.4883 (raw=1.3616, R2=0.799) r(4,8)=(0.7461,0.7952) | I2=3.2184±0.1233 I3= 18.89 dS=0.7655 KS(U/O)=(0.1760/0.0121) Q_T=1.00000 G_deg=N/A   | evd=(7.8e-15,8.2e-14) | t=0.12s
+  [p3_20 | D_p3        ] M= 600, M_gc= 597, M_2core= 575, comps=  3, deg0=  1, deg1= 13
+  p3_20             | D_p3         | H_RR_gc    | D= 597 null=  0 deg=0.0000 | <r>=0.57472±0.01259 (nn=0.57472) | W10=0.681±0.139 sl=0.2709±0.0841 (raw=0.2583, R2=0.988) r(4,8)=(0.8049,0.8391) | I2=2.8520±0.1043 I3= 22.38 dS=0.5837 KS(U/O)=(0.0628/0.1175) Q_T=0.03301 | evd=(3.7e-15,9.0e-14) | t=0.22s
+    Schur fold: B= 232, cut_edges=  466, d_cut=[121, 30, 54, 13, 13, 1], solver_res=1.84e-14 (factor/solve 0.08s)
+  p3_20             | D_p3         | Sigma_raw  | D= 162 null= 70 deg=0.2987 | <r>=0.56335±0.03123             | W10=3.406±2.020 sl=1.7849±1.0763 (raw=2.0567, R2=0.736) r(4,8)=(0.7628,0.7264) | I2=3.3746±0.2541 I3= 19.98 dS=0.7892 KS(U/O)=(0.1846/0.0411) Q_T=0.03225 G_deg=1.1506 | evd=(6.3e-15,6.7e-14) | t=0.02s
+  p3_20             | D_p3         | Sigma_diag | D= 162 null= 70 deg=0.2987 | <r>=0.54232±0.03478             | W10=2.303±1.714 sl=1.1600±0.9082 (raw=1.5713, R2=0.787) r(4,8)=(0.7723,0.7201) | I2=3.4682±0.2395 I3= 21.19 dS=0.8252 KS(U/O)=(0.2066/0.0614) Q_T=0.02868 G_deg=1.2203 | evd=(6.1e-15,6.6e-14) | t=0.02s
+  p3_20             | D_p3         | H_eff      | D= 600 null=  0 deg=0.0000 | <r>=0.55427±0.02808             | W10=5.686±5.490 sl=3.1252±2.9747 (raw=3.0228, R2=0.862) r(4,8)=(0.7376,0.7686) | I2=2.1533±0.0442 I3=  7.35 dS=0.4650 KS(U/O)=(0.0234/0.1468) Q_T=0.09562 G_deg=N/A   | evd=(5.0e-15,9.2e-14) | t=0.12s
+
+--- Amenable p3_28 (N = 2352, M = 1176) ---
+  p3_28             | A_p3         | Closed H   | N=2352 null=  0 deg=0.8983 | <r>=0.00040±0.00027 | t=2.92s
+  [p3_28 | C_p3        ] M=1176, M_gc=1174, M_2core=1138, comps=  2, deg0=  0, deg1= 19
+  p3_28             | C_p3         | H_RR_gc    | D=1174 null=  0 deg=0.0000 | <r>=0.53435±0.01234 (nn=0.53435) | W10=1.421±0.603 sl=0.5786±0.3313 (raw=0.5383, R2=0.927) r(4,8)=(0.7646,0.8406) | I2=4.4221±0.5142 I3= 70.41 dS=0.8846 KS(U/O)=(0.2018/0.0383) Q_T=1.00000 | evd=(3.5e-15,1.3e-13) | t=0.40s
+    Schur fold: B= 329, cut_edges=  654, d_cut=[173, 44, 74, 19, 19, 0], solver_res=1.56e-14 (factor/solve 0.09s)
+  p3_28             | C_p3         | Sigma_raw  | D= 231 null= 98 deg=0.2957 | <r>=0.40899±0.04418             | W10=17.985±6.273 sl=9.5022±3.3111 (raw=9.7688, R2=0.878) r(4,8)=(0.4455,0.5010) | I2=10.4659±1.2754 I3=230.68 dS=1.7582 KS(U/O)=(0.4957/0.3403) Q_T=1.00000 G_deg=1.4513 | evd=(1.7e-15,6.2e-14) | t=0.02s
+  p3_28             | C_p3         | Sigma_diag | D= 231 null= 98 deg=0.2957 | <r>=0.37562±0.04847             | W10=22.279±13.640 sl=13.6231±8.3452 (raw=13.0269, R2=0.851) r(4,8)=(0.5115,0.5041) | I2=11.7143±1.1675 I3=294.65 dS=1.8451 KS(U/O)=(0.5226/0.3697) Q_T=1.00000 G_deg=1.5375 | evd=(3.5e-15,5.7e-14) | t=0.04s
+  p3_28             | C_p3         | H_eff      | D=1176 null=  0 deg=0.0000 | <r>=0.50681±0.01701             | W10=3.057±2.205 sl=1.5130±1.1528 (raw=1.3297, R2=0.805) r(4,8)=(0.7790,0.8244) | I2=3.2995±0.1302 I3= 20.94 dS=0.7767 KS(U/O)=(0.1788/0.0149) Q_T=1.00000 G_deg=N/A   | evd=(2.5e-15,1.3e-13) | t=0.39s
+  [p3_28 | D_p3        ] M=1176, M_gc=1174, M_2core=1138, comps=  2, deg0=  0, deg1= 19
+  p3_28             | D_p3         | H_RR_gc    | D=1174 null=  0 deg=0.0000 | <r>=0.59453±0.00842 (nn=0.59453) | W10=0.626±0.105 sl=0.1785±0.0519 (raw=0.1760, R2=0.850) r(4,8)=(0.8054,0.8695) | I2=2.8109±0.0925 I3= 20.79 dS=0.5734 KS(U/O)=(0.0571/0.1201) Q_T=0.02970 | evd=(4.2e-15,1.5e-13) | t=0.86s
+    Schur fold: B= 329, cut_edges=  654, d_cut=[173, 44, 74, 19, 19, 0], solver_res=3.09e-14 (factor/solve 0.20s)
+  p3_28             | D_p3         | Sigma_raw  | D= 231 null= 98 deg=0.2957 | <r>=0.58243±0.01908             | W10=2.876±1.603 sl=1.5450±0.8248 (raw=1.4678, R2=0.787) r(4,8)=(0.7787,0.7456) | I2=3.4332±0.2264 I3= 20.48 dS=0.8051 KS(U/O)=(0.1836/0.0393) Q_T=0.02763 G_deg=1.1454 | evd=(5.0e-15,7.1e-14) | t=0.06s
+  p3_28             | D_p3         | Sigma_diag | D= 231 null= 98 deg=0.2957 | <r>=0.59142±0.02184             | W10=1.892±1.380 sl=1.1981±0.7938 (raw=1.3176, R2=0.911) r(4,8)=(0.7631,0.7536) | I2=3.6744±0.2217 I3= 24.37 dS=0.8730 KS(U/O)=(0.2193/0.0708) Q_T=0.02523 G_deg=1.2198 | evd=(4.8e-15,6.4e-14) | t=0.05s
+  p3_28             | D_p3         | H_eff      | D=1176 null=  0 deg=0.0000 | <r>=0.55706±0.02451             | W10=3.154±2.394 sl=1.9487±1.6734 (raw=1.9007, R2=0.915) r(4,8)=(0.7761,0.8082) | I2=2.1909±0.0501 I3=  7.98 dS=0.4710 KS(U/O)=(0.0237/0.1444) Q_T=0.08799 G_deg=N/A   | evd=(4.1e-15,1.5e-13) | t=0.89s
+
+--- Amenable p3_36 (N = 3888, M = 1944) ---
+  p3_36             | A_p3         | Closed H   | N=3888 null=  0 deg=0.9030 | <r>=0.00023±0.00016 | t=11.75s
+  [p3_36 | C_p3        ] M=1944, M_gc=1943, M_2core=1897, comps=  2, deg0=  1, deg1= 22
+  p3_36             | C_p3         | H_RR_gc    | D=1943 null=  0 deg=0.0000 | <r>=0.52229±0.01141 (nn=0.52229) | W10=1.325±0.424 sl=0.5864±0.2654 (raw=0.5701, R2=0.941) r(4,8)=(0.7757,0.8452) | I2=4.4209±0.5952 I3= 89.34 dS=0.8688 KS(U/O)=(0.1963/0.0330) Q_T=1.00000 | evd=(4.4e-15,2.1e-13) | t=2.23s
+    Schur fold: B= 427, cut_edges=  844, d_cut=[227, 55, 97, 25, 22, 1], solver_res=1.44e-14 (factor/solve 0.21s)
+  p3_36             | C_p3         | Sigma_raw  | D= 300 null=127 deg=0.2958 | <r>=0.39641±0.04019             | W10=17.724±4.374 sl=10.8078±2.7892 (raw=11.2982, R2=0.908) r(4,8)=(0.5086,0.4820) | I2=11.0463±1.1996 I3=290.15 dS=1.8021 KS(U/O)=(0.5055/0.3566) Q_T=1.00000 G_deg=1.4660 | evd=(6.3e-15,7.9e-14) | t=0.04s
+  p3_36             | C_p3         | Sigma_diag | D= 300 null=127 deg=0.2958 | <r>=0.37892±0.04751             | W10=27.490±13.257 sl=15.8877±6.9230 (raw=15.5759, R2=0.790) r(4,8)=(0.5179,0.4763) | I2=11.7277±1.1702 I3=314.02 dS=1.8595 KS(U/O)=(0.5300/0.3798) Q_T=1.00000 G_deg=1.5882 | evd=(7.4e-15,7.8e-14) | t=0.04s
+  p3_36             | C_p3         | H_eff      | D=1944 null=  0 deg=0.0000 | <r>=0.52078±0.01981             | W10=1.938±1.130 sl=0.7803±0.5776 (raw=0.7387, R2=0.769) r(4,8)=(0.7695,0.8510) | I2=3.2905±0.1220 I3= 21.47 dS=0.7729 KS(U/O)=(0.1766/0.0132) Q_T=1.00000 G_deg=N/A   | evd=(4.9e-15,2.0e-13) | t=1.39s
+  [p3_36 | D_p3        ] M=1944, M_gc=1943, M_2core=1897, comps=  2, deg0=  1, deg1= 22
+  p3_36             | D_p3         | H_RR_gc    | D=1943 null=  0 deg=0.0000 | <r>=0.60471±0.00568 (nn=0.60471) | W10=0.626±0.075 sl=0.2263±0.0485 (raw=0.2261, R2=0.958) r(4,8)=(0.8116,0.8751) | I2=2.8293±0.1168 I3= 27.47 dS=0.5630 KS(U/O)=(0.0509/0.1240) Q_T=0.02719 | evd=(5.0e-15,2.3e-13) | t=3.92s
+    Schur fold: B= 427, cut_edges=  844, d_cut=[227, 55, 97, 25, 22, 1], solver_res=3.03e-14 (factor/solve 0.73s)
+  p3_36             | D_p3         | Sigma_raw  | D= 300 null=127 deg=0.2958 | <r>=0.52414±0.01176             | W10=2.299±1.038 sl=1.1654±0.5750 (raw=1.1607, R2=0.883) r(4,8)=(0.7575,0.7632) | I2=3.5863±0.2478 I3= 23.83 dS=0.8320 KS(U/O)=(0.1910/0.0422) Q_T=0.02112 G_deg=1.1450 | evd=(2.2e-15,9.4e-14) | t=0.08s
+  p3_36             | D_p3         | Sigma_diag | D= 300 null=127 deg=0.2958 | <r>=0.54865±0.03463             | W10=2.690±1.798 sl=1.4630±1.0107 (raw=1.5323, R2=0.810) r(4,8)=(0.7642,0.7663) | I2=3.8658±0.2389 I3= 28.38 dS=0.9065 KS(U/O)=(0.2293/0.0752) Q_T=0.02272 G_deg=1.2326 | evd=(3.5e-15,8.8e-14) | t=0.08s
+  p3_36             | D_p3         | H_eff      | D=1944 null=  0 deg=0.0000 | <r>=0.56185±0.02204             | W10=3.059±2.247 sl=1.7255±1.3655 (raw=1.7010, R2=0.935) r(4,8)=(0.7760,0.8305) | I2=2.2064±0.0523 I3=  8.40 dS=0.4729 KS(U/O)=(0.0241/0.1443) Q_T=0.08009 G_deg=N/A   | evd=(2.5e-15,2.2e-13) | t=3.56s
+
+--- Amenable p3_44 (N = 5808, M = 2904) ---
+  [p3_44 | C_p3        ] M=2904, M_gc=2901, M_2core=2847, comps=  3, deg0=  1, deg1= 29
+  p3_44             | C_p3         | H_RR_gc    | D=2901 null=  0 deg=0.0000 | <r>=0.52086±0.00507 (nn=0.52086) | W10=1.265±0.469 sl=0.5555±0.2838 (raw=0.5462, R2=0.948) r(4,8)=(0.7725,0.8520) | I2=4.3800±0.6162 I3=122.66 dS=0.8538 KS(U/O)=(0.1924/0.0287) Q_T=1.00000 | evd=(4.3e-15,2.6e-13) | t=4.96s
+    Schur fold: B= 528, cut_edges= 1042, d_cut=[281, 70, 118, 29, 29, 1], solver_res=1.30e-14 (factor/solve 0.59s)
+  p3_44             | C_p3         | Sigma_raw  | D= 370 null=158 deg=0.2979 | <r>=0.36772±0.03588             | W10=18.760±5.456 sl=11.2699±3.6905 (raw=11.5933, R2=0.879) r(4,8)=(0.5295,0.4929) | I2=10.9935±1.0025 I3=267.58 dS=1.8087 KS(U/O)=(0.5101/0.3606) Q_T=1.00000 G_deg=1.4774 | evd=(4.4e-15,6.8e-14) | t=0.07s
+  p3_44             | C_p3         | Sigma_diag | D= 370 null=158 deg=0.2979 | <r>=0.36520±0.04114             | W10=24.362±10.375 sl=13.8095±4.8976 (raw=13.7170, R2=0.779) r(4,8)=(0.5312,0.4934) | I2=11.8863±0.8876 I3=331.60 dS=1.8658 KS(U/O)=(0.5312/0.3792) Q_T=1.00000 G_deg=1.5799 | evd=(3.9e-15,6.6e-14) | t=0.04s
+  p3_44             | C_p3         | H_eff      | D=2904 null=  0 deg=0.0000 | <r>=0.51224±0.01537             | W10=1.437±0.574 sl=0.6409±0.3191 (raw=0.6155, R2=0.971) r(4,8)=(0.7742,0.8522) | I2=3.2923±0.1196 I3= 22.63 dS=0.7711 KS(U/O)=(0.1762/0.0125) Q_T=1.00000 G_deg=N/A   | evd=(5.1e-15,2.6e-13) | t=4.71s
+  [p3_44 | D_p3        ] M=2904, M_gc=2901, M_2core=2847, comps=  3, deg0=  1, deg1= 29
+  p3_44             | D_p3         | H_RR_gc    | D=2901 null=  0 deg=0.0000 | <r>=0.59957±0.00721 (nn=0.59957) | W10=0.537±0.047 sl=0.1832±0.0235 (raw=0.1831, R2=0.986) r(4,8)=(0.8218,0.8833) | I2=2.7197±0.0958 I3= 22.91 dS=0.5450 KS(U/O)=(0.0438/0.1290) Q_T=0.02543 | evd=(5.3e-15,2.9e-13) | t=11.53s
+    Schur fold: B= 528, cut_edges= 1042, d_cut=[281, 70, 118, 29, 29, 1], solver_res=6.52e-15 (factor/solve 1.56s)
+  p3_44             | D_p3         | Sigma_raw  | D= 370 null=158 deg=0.2979 | <r>=0.54424±0.02841             | W10=2.049±0.582 sl=0.9301±0.2934 (raw=0.8846, R2=0.683) r(4,8)=(0.7939,0.7859) | I2=3.5578±0.2518 I3= 21.99 dS=0.8389 KS(U/O)=(0.1960/0.0444) Q_T=0.01807 G_deg=1.1519 | evd=(2.8e-15,7.6e-14) | t=0.22s
+  p3_44             | D_p3         | Sigma_diag | D= 370 null=158 deg=0.2979 | <r>=0.56098±0.02984             | W10=2.260±0.590 sl=1.1223±0.3034 (raw=1.1892, R2=0.769) r(4,8)=(0.7780,0.7845) | I2=3.9000±0.2492 I3= 28.25 dS=0.9199 KS(U/O)=(0.2325/0.0779) Q_T=0.01696 G_deg=1.2447 | evd=(4.4e-15,7.4e-14) | t=0.14s
+  p3_44             | D_p3         | H_eff      | D=2904 null=  0 deg=0.0000 | <r>=0.57114±0.02198             | W10=1.747±0.991 sl=0.9959±0.6942 (raw=0.9944, R2=0.980) r(4,8)=(0.7893,0.8465) | I2=2.2215±0.0591 I3=  9.09 dS=0.4722 KS(U/O)=(0.0224/0.1450) Q_T=0.07534 G_deg=N/A   | evd=(4.3e-15,2.9e-13) | t=11.27s
+
+=== BLOCK 3B: Control F — Amenable 3D Nilpotent Heisenberg Group Heis_3(Z/mZ) ===
+
+--- Amenable Heis_3(Z/12Z) (N = 1728, M = 864) ---
+  Heis_3(Z/12Z)     | A_heis       | Closed H   | N=1728 null= 34 deg=0.8958 | <r>=0.00000±0.00000 | t=1.23s
+  [Heis_3(Z/12Z) | C_heis      ] M= 864, M_gc= 864, M_2core= 853, comps=  1, deg0=  0, deg1=  8
+  Heis_3(Z/12Z)     | C_heis       | H_RR_gc    | D= 864 null=  0 deg=0.0000 | <r>=0.53735±0.00898 (nn=0.53735) | W10=0.790±0.134 sl=0.2854±0.0959 (raw=0.2851, R2=0.994) r(4,8)=(0.7848,0.8639) | I2=3.3400±0.0363 I3= 21.53 dS=0.7797 KS(U/O)=(0.1760/0.0133) Q_T=1.00000 | evd=(3.9e-15,1.1e-13) | t=0.26s
+    Schur fold: B= 799, cut_edges= 1750, d_cut=[216, 289, 228, 58, 8, 0], solver_res=6.23e-14 (factor/solve 0.08s)
+  Heis_3(Z/12Z)     | C_heis       | Sigma_raw  | D= 741 null= 58 deg=0.0714 | <r>=0.54757±0.00931             | W10=0.673±0.123 sl=0.2118±0.0851 (raw=0.2104, R2=0.960) r(4,8)=(0.7880,0.8643) | I2=3.5246±0.1866 I3= 25.30 dS=0.8097 KS(U/O)=(0.1851/0.0242) Q_T=1.00000 G_deg=1.0209 | evd=(4.2e-15,1.1e-13) | t=0.15s
+  Heis_3(Z/12Z)     | C_heis       | Sigma_diag | D= 741 null= 58 deg=0.0714 | <r>=0.54287±0.01308             | W10=0.608±0.074 sl=0.1467±0.0579 (raw=0.1456, R2=0.915) r(4,8)=(0.7952,0.8777) | I2=3.5359±0.1602 I3= 24.28 dS=0.8223 KS(U/O)=(0.1909/0.0302) Q_T=1.00000 G_deg=1.0156 | evd=(4.1e-15,1.1e-13) | t=0.18s
+  Heis_3(Z/12Z)     | C_heis       | H_eff      | D= 864 null=  0 deg=0.0000 | <r>=0.52486±0.01184             | W10=5.540±5.353 sl=3.1468±3.2283 (raw=3.0356, R2=0.849) r(4,8)=(0.7583,0.8045) | I2=3.0118±0.0521 I3= 15.32 dS=0.7306 KS(U/O)=(0.1649/0.0019) Q_T=1.00000 G_deg=N/A   | evd=(4.1e-15,1.2e-13) | t=0.17s
+  [Heis_3(Z/12Z) | D_heis      ] M= 864, M_gc= 864, M_2core= 853, comps=  1, deg0=  0, deg1=  8
+  Heis_3(Z/12Z)     | D_heis       | H_RR_gc    | D= 864 null=  0 deg=0.0000 | <r>=0.58516±0.00768 (nn=0.58516) | W10=0.371±0.090 sl=0.0767±0.0441 (raw=0.0759, R2=0.837) r(4,8)=(0.8279,0.8972) | I2=2.2447±0.0258 I3=  8.85 dS=0.4759 KS(U/O)=(0.0230/0.1492) Q_T=0.00294 | evd=(4.4e-15,1.3e-13) | t=0.40s
+    Schur fold: B= 799, cut_edges= 1750, d_cut=[216, 289, 228, 58, 8, 0], solver_res=2.01e-15 (factor/solve 0.18s)
+  Heis_3(Z/12Z)     | D_heis       | Sigma_raw  | D= 742 null= 57 deg=0.0702 | <r>=0.61375±0.01267             | W10=0.462±0.068 sl=0.1478±0.0430 (raw=0.1471, R2=0.981) r(4,8)=(0.8249,0.8908) | I2=2.3453±0.1379 I3= 10.24 dS=0.4990 KS(U/O)=(0.0342/0.1410) Q_T=0.00505 G_deg=1.0221 | evd=(5.4e-15,1.2e-13) | t=0.37s
+  Heis_3(Z/12Z)     | D_heis       | Sigma_diag | D= 742 null= 57 deg=0.0702 | <r>=0.60214±0.00566             | W10=0.438±0.075 sl=0.1106±0.0616 (raw=0.1106, R2=0.874) r(4,8)=(0.8330,0.8953) | I2=2.3490±0.1175 I3=  9.92 dS=0.5102 KS(U/O)=(0.0436/0.1325) Q_T=0.00484 G_deg=1.0151 | evd=(6.1e-15,1.2e-13) | t=0.35s
+  Heis_3(Z/12Z)     | D_heis       | H_eff      | D= 864 null=  0 deg=0.0000 | <r>=0.61080±0.01508             | W10=6.716±5.297 sl=3.9999±3.3252 (raw=3.9517, R2=0.869) r(4,8)=(0.7955,0.8258) | I2=2.0478±0.0262 I3=  6.44 dS=0.4342 KS(U/O)=(0.0051/0.1601) Q_T=0.00336 G_deg=N/A   | evd=(6.2e-15,1.3e-13) | t=0.43s
+
+--- Amenable Heis_3(Z/16Z) (N = 4096, M = 2048) ---
+  [Heis_3(Z/16Z) | C_heis      ] M=2048, M_gc=2048, M_2core=2021, comps=  1, deg0=  0, deg1= 15
+  Heis_3(Z/16Z)     | C_heis       | H_RR_gc    | D=2048 null=  0 deg=0.0000 | <r>=0.52571±0.00414 (nn=0.52571) | W10=0.695±0.075 sl=0.2356±0.0446 (raw=0.2356, R2=0.989) r(4,8)=(0.7857,0.8706) | I2=3.4563±0.0651 I3= 25.77 dS=0.7925 KS(U/O)=(0.1784/0.0161) Q_T=1.00000 | evd=(4.3e-15,2.2e-13) | t=1.85s
+    Schur fold: B=1824, cut_edges= 3900, d_cut=[519, 692, 470, 128, 15, 0], solver_res=2.94e-15 (factor/solve 0.90s)
+  Heis_3(Z/16Z)     | C_heis       | Sigma_raw  | D=1618 null=206 deg=0.1125 | <r>=0.51345±0.00742             | W10=0.680±0.062 sl=0.2133±0.0267 (raw=0.2134, R2=0.960) r(4,8)=(0.7910,0.8702) | I2=3.5832±0.1861 I3= 26.25 dS=0.8216 KS(U/O)=(0.1889/0.0278) Q_T=1.00000 G_deg=1.0135 | evd=(7.4e-15,1.8e-13) | t=1.27s
+  Heis_3(Z/16Z)     | C_heis       | Sigma_diag | D=1618 null=206 deg=0.1125 | <r>=0.50006±0.00405             | W10=0.684±0.060 sl=0.1707±0.0228 (raw=0.1705, R2=0.918) r(4,8)=(0.7966,0.8741) | I2=3.6523±0.1727 I3= 26.51 dS=0.8459 KS(U/O)=(0.2013/0.0401) Q_T=1.00000 G_deg=1.0221 | evd=(5.8e-15,1.9e-13) | t=1.17s
+  Heis_3(Z/16Z)     | C_heis       | H_eff      | D=2048 null=  0 deg=0.0000 | <r>=0.51417±0.01189             | W10=5.801±4.780 sl=3.0554±2.6781 (raw=3.0702, R2=0.782) r(4,8)=(0.7696,0.8255) | I2=3.1058±0.0388 I3= 16.77 dS=0.7461 KS(U/O)=(0.1678/0.0047) Q_T=1.00000 G_deg=N/A   | evd=(4.6e-15,2.1e-13) | t=1.84s
+  [Heis_3(Z/16Z) | D_heis      ] M=2048, M_gc=2048, M_2core=2021, comps=  1, deg0=  0, deg1= 15
+  Heis_3(Z/16Z)     | D_heis       | H_RR_gc    | D=2048 null=  0 deg=0.0000 | <r>=0.60303±0.00340 (nn=0.60303) | W10=0.408±0.015 sl=0.1306±0.0117 (raw=0.1304, R2=0.926) r(4,8)=(0.8393,0.8942) | I2=2.2697±0.0335 I3=  9.46 dS=0.4792 KS(U/O)=(0.0228/0.1488) Q_T=0.00144 | evd=(5.0e-15,2.4e-13) | t=4.37s
+    Schur fold: B=1824, cut_edges= 3900, d_cut=[519, 692, 470, 128, 15, 0], solver_res=4.26e-15 (factor/solve 1.64s)
+  Heis_3(Z/16Z)     | D_heis       | Sigma_raw  | D=1618 null=206 deg=0.1125 | <r>=0.59523±0.00753             | W10=0.409±0.046 sl=0.1168±0.0321 (raw=0.1167, R2=0.933) r(4,8)=(0.8362,0.8988) | I2=2.3660±0.1267 I3= 10.39 dS=0.5088 KS(U/O)=(0.0407/0.1361) Q_T=0.00245 G_deg=1.0126 | evd=(4.4e-15,2.0e-13) | t=3.38s
+  Heis_3(Z/16Z)     | D_heis       | Sigma_diag | D=1618 null=206 deg=0.1125 | <r>=0.59265±0.00853             | W10=0.397±0.052 sl=0.0930±0.0304 (raw=0.0930, R2=0.915) r(4,8)=(0.8284,0.9017) | I2=2.4070±0.1100 I3= 10.34 dS=0.5333 KS(U/O)=(0.0585/0.1210) Q_T=0.00217 G_deg=1.0235 | evd=(4.7e-15,1.9e-13) | t=3.54s
+  Heis_3(Z/16Z)     | D_heis       | H_eff      | D=2048 null=  0 deg=0.0000 | <r>=0.59462±0.00779             | W10=4.303±3.912 sl=2.6812±2.6391 (raw=2.6617, R2=0.904) r(4,8)=(0.8039,0.8464) | I2=2.0526±0.0235 I3=  6.53 dS=0.4355 KS(U/O)=(0.0057/0.1591) Q_T=0.00109 G_deg=N/A   | evd=(3.9e-15,2.3e-13) | t=4.08s
+
+==========================================================================================================================================
+Round 5 complete in 386.80s.
+Saved: results/round5_metrics.json
+Saved: results/round5_summary.csv
+Saved: results/round5_W_curves.csv
+==========================================================================================================================================

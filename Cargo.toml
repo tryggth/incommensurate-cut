@@ -1,0 +1,16 @@
+[package]
+name = "incommensurate-cut-experiment"
+version = "0.1.0"
+edition = "2021"
+description = "Pre-registered mathematical physics falsification experiment for Conjecture 1 (Incommensurate-Cut Conjecture on PSL(2, F_q))"
+
+[dependencies]
+faer = { version = "0.24", default-features = false, features = ["std", "rayon"] }
+rayon = "1.12"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
