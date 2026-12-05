@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2026.8.8)  4 DEC 2026 20:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2026.8.8)  5 DEC 2026 05:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -703,116 +703,151 @@ LaTeX Font Info:    Font shape `U/msa/m/n' will be
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
 (Font)              scaled to size 5.21004pt on input line 134.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 11.40997pt on input line 148.
+(Font)              scaled to size 11.40997pt on input line 150.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 6.25204pt on input line 148.
+(Font)              scaled to size 6.25204pt on input line 150.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 11.40997pt on input line 148.
+(Font)              scaled to size 11.40997pt on input line 150.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 6.25204pt on input line 148.
+(Font)              scaled to size 6.25204pt on input line 150.
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/pplx/m/sc/9'.
 (microtype)             Ignoring protrusion settings for this character.
- [2]
+ [2] [3]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [3]
+ [4]
 LaTeX Font Info:    Trying to load font information for TS1+pplx on input line 
-246.
+249.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1pplx.fd
 File: ts1pplx.fd 2004/09/06 font definitions for TS1/pplx.
-) [4] [5] [6]
-[7] [8] [9] [10]
-<figures/fig1_hyperuniform_rigidity.pdf, id=368, 739.80339pt x 302.56992pt>
+) [5] [6] [7]
+[8] [9] [10] [11]
+<figures/fig1_hyperuniform_rigidity.pdf, id=412, 739.80339pt x 302.56992pt>
 File: figures/fig1_hyperuniform_rigidity.pdf Graphic file (type pdf)
 <use figures/fig1_hyperuniform_rigidity.pdf>
 Package pdftex.def Info: figures/fig1_hyperuniform_rigidity.pdf  used on input 
-line 613.
+line 616.
 (pdftex.def)             Requested size: 445.68613pt x 182.28203pt.
- [11] [12 <./figures/fig1_hyperuniform_rigidity.pdf>] [13]
-<figures/fig2_bulk_boundary_scar.pdf, id=484, 739.79272pt x 302.56992pt>
+ [12] [13 <./figures/fig1_hyperuniform_rigidity.pdf>]
+<figures/fig2_bulk_boundary_scar.pdf, id=520, 739.79272pt x 302.56992pt>
 File: figures/fig2_bulk_boundary_scar.pdf Graphic file (type pdf)
 <use figures/fig2_bulk_boundary_scar.pdf>
 Package pdftex.def Info: figures/fig2_bulk_boundary_scar.pdf  used on input lin
-e 752.
+e 755.
 (pdftex.def)             Requested size: 445.68613pt x 182.28203pt.
-
-[14]
-<figures/fig3_porter_thomas_and_whitening.pdf, id=503, 739.80339pt x 302.56992p
+ [14]
+<figures/fig3_porter_thomas_and_whitening.pdf, id=538, 739.80339pt x 302.56992p
 t>
 File: figures/fig3_porter_thomas_and_whitening.pdf Graphic file (type pdf)
 <use figures/fig3_porter_thomas_and_whitening.pdf>
 Package pdftex.def Info: figures/fig3_porter_thomas_and_whitening.pdf  used on 
-input line 803.
+input line 806.
 (pdftex.def)             Requested size: 445.68613pt x 182.28203pt.
- [15 <./figures/fig2_bulk_boundary_scar.pdf>]
-Underfull \hbox (badness 1043) in paragraph at lines 853--853
+
+[15 <./figures/fig2_bulk_boundary_scar.pdf>] [16 <./figures/fig3_porter_thomas_
+and_whitening.pdf>]
+Underfull \hbox (badness 1043) in paragraph at lines 856--856
 [][]\T1/pplx/b/n/9 (+20) Table 7[][]: []|\T1/pplx/m/n/9 (+20) Bare Dirich-let s
 ub-graphs ver-sus Schur fold-ing (top block), or-thog-o-nal $\OT1/pplx/m/n/9 (+
 20) 2 \OMS/zplm/m/n/9 ^^B \OT1/pplx/m/n/9 (+20) 2$ \T1/pplx/m/n/9 (+20) crys-ta
 l fac-to-rial across
  []
 
-<figures/fig4_scaling_and_dimensional_transition.pdf, id=561, 754.25742pt x 522
+<figures/fig4_scaling_and_dimensional_transition.pdf, id=654, 754.25742pt x 522
 .9934pt>
 File: figures/fig4_scaling_and_dimensional_transition.pdf Graphic file (type pd
 f)
 <use figures/fig4_scaling_and_dimensional_transition.pdf>
 Package pdftex.def Info: figures/fig4_scaling_and_dimensional_transition.pdf  u
-sed on input line 859.
+sed on input line 862.
 (pdftex.def)             Requested size: 445.68613pt x 309.03426pt.
-[16 <./figures/fig3_porter_thomas_and_whitening.pdf>] [17 <./figures/fig4_scali
-ng_and_dimensional_transition.pdf>] [18]
+[17] [18 <./figures/fig4_scaling_and_dimensional_transition.pdf>]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 920.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 923.
  [19] [20]
-<figures/fig5_lax_memory_and_modes.pdf, id=760, 739.80339pt x 309.79692pt>
+[21]
+<figures/fig5_lax_memory_and_modes.pdf, id=806, 739.80339pt x 309.79692pt>
 File: figures/fig5_lax_memory_and_modes.pdf Graphic file (type pdf)
 <use figures/fig5_lax_memory_and_modes.pdf>
 Package pdftex.def Info: figures/fig5_lax_memory_and_modes.pdf  used on input l
-ine 1092.
+ine 1095.
 (pdftex.def)             Requested size: 455.80974pt x 190.87614pt.
- [21]
-<figures/fig6_hydro_isotropy_and_2d.pdf, id=774, 739.79346pt x 309.79692pt>
+ [22 <./figures/fig5_lax_memory_and_modes.pdf>]
+<figures/fig6_hydro_isotropy_and_2d.pdf, id=853, 739.79346pt x 309.79692pt>
 File: figures/fig6_hydro_isotropy_and_2d.pdf Graphic file (type pdf)
 <use figures/fig6_hydro_isotropy_and_2d.pdf>
 Package pdftex.def Info: figures/fig6_hydro_isotropy_and_2d.pdf  used on input 
-line 1135.
+line 1138.
 (pdftex.def)             Requested size: 455.80974pt x 190.87614pt.
- [22 <./figures/fig5_lax_memory_and_modes.pdf>] [23 <./figures/fig6_hydro_isotr
-opy_and_2d.pdf>]
-<figures/fig7_shocks_and_focusing.pdf, id=852, 739.7961pt x 309.79692pt>
+ [23 <./figures/fig6_hydro_isotropy_and_2d.pdf>]
+<figures/fig7_shocks_and_focusing.pdf, id=887, 739.7961pt x 309.79692pt>
 File: figures/fig7_shocks_and_focusing.pdf Graphic file (type pdf)
 <use figures/fig7_shocks_and_focusing.pdf>
 Package pdftex.def Info: figures/fig7_shocks_and_focusing.pdf  used on input li
-ne 1188.
+ne 1191.
 (pdftex.def)             Requested size: 455.80974pt x 190.87614pt.
-<figures/fig8_subriemannian_heis.pdf, id=859, 739.78642pt x 309.79692pt>
+ [24 <./figures/fig7_shocks_and_focusing.pdf>]
+<figures/fig8_subriemannian_heis.pdf, id=931, 739.78642pt x 309.79692pt>
 File: figures/fig8_subriemannian_heis.pdf Graphic file (type pdf)
 <use figures/fig8_subriemannian_heis.pdf>
 Package pdftex.def Info: figures/fig8_subriemannian_heis.pdf  used on input lin
-e 1202.
+e 1205.
 (pdftex.def)             Requested size: 455.80974pt x 190.87614pt.
+ [25 <./figures/fig8_subriemannian_heis.pdf>] [26] [27] [28] [29]
+<figures/fig9_eth_diagonal_and_mazur.pdf, id=1057, 739.80339pt x 313.41043pt>
+File: figures/fig9_eth_diagonal_and_mazur.pdf Graphic file (type pdf)
+<use figures/fig9_eth_diagonal_and_mazur.pdf>
+Package pdftex.def Info: figures/fig9_eth_diagonal_and_mazur.pdf  used on input
+ line 1502.
+(pdftex.def)             Requested size: 455.80974pt x 193.10254pt.
+ [30]
+<figures/fig10_offdiag_gaussianity_and_cooperon.pdf, id=1076, 741.20885pt x 313
+.41043pt>
+File: figures/fig10_offdiag_gaussianity_and_cooperon.pdf Graphic file (type pdf
+)
+<use figures/fig10_offdiag_gaussianity_and_cooperon.pdf>
+Package pdftex.def Info: figures/fig10_offdiag_gaussianity_and_cooperon.pdf  us
+ed on input line 1519.
+(pdftex.def)             Requested size: 455.80974pt x 192.7343pt.
+ [31 <./figures/fig9_eth_diagonal_and_mazur.pdf> <./figures/fig10_offdiag_gauss
+ianity_and_cooperon.pdf>]
+<figures/fig11_kubo_poisson_bridge_and_isotropy.pdf, id=1162, 739.80339pt x 313
+.41043pt>
+File: figures/fig11_kubo_poisson_bridge_and_isotropy.pdf Graphic file (type pdf
+)
+<use figures/fig11_kubo_poisson_bridge_and_isotropy.pdf>
+Package pdftex.def Info: figures/fig11_kubo_poisson_bridge_and_isotropy.pdf  us
+ed on input line 1535.
+(pdftex.def)             Requested size: 455.80974pt x 193.10254pt.
 
-[24 <./figures/fig7_shocks_and_focusing.pdf>] [25 <./figures/fig8_subriemannian
-_heis.pdf>] [26] (./monograph_master.aux)
+Underfull \hbox (badness 1270) in paragraph at lines 1565--1565
+[][]\T1/pplx/b/n/9 (+20) Table 17[][]: []|\T1/pplx/m/n/9 (+20) Dis-crete Poisso
+n--Lorentzian Kubo bridge on $\OT1/pplx/m/n/9 (+20) 3D$\T1/pplx/m/n/9 (+20) /$\
+OT1/pplx/m/n/9 (+20) 4D$ \T1/pplx/m/n/9 (+20) cuts, Track A cross-check ($\OT1/
+zplm/m/n/9 ^^@[]$\T1/pplx/m/n/9 (+20) ), $[]\OT1/zplm/m/n/9 (\OT1/pplx/m/n/9 (+
+20) 3\OT1/zplm/m/n/9 )$ \T1/pplx/m/n/9 (+20) spec-
+ []
+
+[32 <./figures/fig11_kubo_poisson_bridge_and_isotropy.pdf>] [33] [34]
+(./monograph_master.aux)
 Package rerunfilecheck Info: File `monograph_master.out' has not changed.
-(rerunfilecheck)             Checksum: C116487A0DDB75A8802DFBFAF1110B16;14468.
+(rerunfilecheck)             Checksum: 168CDEAA439793C83D7A1764D2BEADF6;18157.
  ) 
 Here is how much of TeX's memory you used:
- 17858 strings out of 477975
- 279059 string characters out of 5839282
- 1909330 words of memory out of 5000000
- 36330 multiletter control sequences out of 15000+600000
- 664774 words of font info for 1004 fonts, out of 8000000 for 9000
+ 18127 strings out of 477975
+ 282830 string characters out of 5839282
+ 1935330 words of memory out of 5000000
+ 36394 multiletter control sequences out of 15000+600000
+ 673233 words of font info for 1104 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,14n,76p,2009b,699s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,14n,76p,2009b,695s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texlive/texmf-dist
 /fonts/enc/dvips/base/8r.enc}</usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
@@ -832,10 +867,10 @@ t/fonts/type1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/urw/palatino/uplbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palat
 ino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.
 pfb>
-Output written on monograph_master.pdf (26 pages, 905494 bytes).
+Output written on monograph_master.pdf (34 pages, 1094343 bytes).
 PDF statistics:
- 1212 PDF objects out of 1440 (max. 8388607)
- 841 compressed objects within 9 object streams
- 226 named destinations out of 1000 (max. 500000)
- 163137 words of extra memory for PDF output out of 184870 (max. 10000000)
+ 1546 PDF objects out of 1728 (max. 8388607)
+ 1086 compressed objects within 11 object streams
+ 298 named destinations out of 1000 (max. 500000)
+ 163216 words of extra memory for PDF output out of 184870 (max. 10000000)
 
