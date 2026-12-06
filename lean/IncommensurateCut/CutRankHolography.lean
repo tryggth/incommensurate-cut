@@ -111,6 +111,25 @@ theorem finrank_range_cutSigma_le_finrank_range_cutGram [DecidableEq E]
     exact Matrix.rank_self_mul_conjTranspose W
   omega
 
+/-- **Boundary-Cardinality Cut-Rank Ceiling (Proposition 3.3, Part 1)**:
+`finrank (range (W * K * Wᴴ)) ≤ min |B| |E|`. -/
+theorem finrank_range_cutSigma_le_min_card [DecidableEq E]
+    (W : Matrix B E ℂ) (K : Matrix E E ℂ) :
+    Module.finrank ℂ (LinearMap.range (Matrix.toLin' (cutSigma W K))) ≤
+      min (Fintype.card B) (Fintype.card E) := by
+  have hleW : Module.finrank ℂ (LinearMap.range (Matrix.toLin' (cutSigma W K))) ≤
+      Module.finrank ℂ (LinearMap.range (Matrix.toLin' W)) :=
+    Submodule.finrank_mono (range_cutSigma_le_range W K)
+  have hleB : Module.finrank ℂ (LinearMap.range (Matrix.toLin' W)) ≤ Fintype.card B := by
+    calc Module.finrank ℂ (LinearMap.range (Matrix.toLin' W))
+        ≤ Module.finrank ℂ (B → ℂ) := Submodule.finrank_le _
+      _ = Fintype.card B := by simp
+  have hleE : Module.finrank ℂ (LinearMap.range (Matrix.toLin' W)) ≤ Fintype.card E := by
+    calc Module.finrank ℂ (LinearMap.range (Matrix.toLin' W))
+        ≤ Module.finrank ℂ (E → ℂ) := LinearMap.finrank_range_le (Matrix.toLin' W)
+      _ = Fintype.card E := by simp
+  exact Nat.le_min.mpr ⟨hleW.trans hleB, hleW.trans hleE⟩
+
 /-- **Definite-Regime Kernel Equality (Positive Definite)**:
 If `K.PosDef`, then `ker (W * K * Wᴴ) = ker (W * Wᴴ)`. -/
 theorem ker_cutSigma_eq_ker_cutGram_of_posDef

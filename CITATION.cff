@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this monograph, Lean 4 formalization, code, or deterministic datasets, please cite this work as below."
+title: "Incommensurate Cuts of Deterministic Chiral Cayley Graphs: GUE Universality, Q(i) Hydrodynamics, ETH, and 2-Hodge Curvature"
+version: "4.0.0"
+date-released: "2026-12-06"
+type: software
+authors:
+  - family-names: "Walters"
+    given-names: "Jim"
+    affiliation: "Independent Researcher, Port Townsend, WA"
+repository-code: "https://github.com/tryggth/incommensurate-cut"
+url: "https://github.com/tryggth/incommensurate-cut"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - "random matrix theory"
+  - "GUE universality"
+  - "Cayley graphs"
+  - "deterministic hydrodynamics"
+  - "eigenstate thermalization hypothesis"
+  - "combinatorial Hodge decomposition"
+  - "Cech-Wilson curvature"
+  - "Lean 4 formal verification"
+abstract: >-
+  A unified four-part archival monograph (45 pp.), zero-PRNG Rust computational suite
+  (12 binaries, 16 integration tests), deterministic dataset archive (12 JSONs, 31 RFC-4180 CSVs),
+  and kernel-checked Lean 4 formalization (117 zero-sorry theorems across 17 modules)
+  investigating how static GUE spectral rigidity, rational Q(i) Fickian and sub-Riemannian
+  hydrodynamics, deterministic Eigenstate Thermalization (ETH) with discrete Poisson-Lorentzian
+  Kubo duality, and zero-scaffolding U(M_a)-invariant Cech-Wilson 2-Hodge cohomology emerge
+  from finite 6-regular Z[i] Cayley graphs partitioned by incommensurate integer cuts.
+  Explicit finite-size ceilings (m <= 12 dense EVD/Hodge, m <= 64 matrix-free transport),
+  rational Cauchy principal-value broadening (G_eta calibrated to the Thouless width), and
+  matched-S^3 4-Subgroup Conjugate-Borel symmetry-transversality controls are documented
+  throughout.

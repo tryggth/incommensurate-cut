@@ -3,20 +3,23 @@ use std::io::{BufWriter, Write};
 use std::path::Path;
 use std::time::Instant;
 
-use incommensurate_cut_experiment::group::{
+use incommensurate_cut_experiment::core::group::{
     algebraic_borel_cut, incommensurate_cut, PslGraph, WeightScheme,
 };
-use incommensurate_cut_experiment::schur::{
-    full_bulk_eigenvalues, schur_fold_and_eigenvalues, E0_SHIFT, MAX_SOLVER_RESIDUAL,
+use incommensurate_cut_experiment::core::io::{
+    csv_escape, fmt_opt_f64, fmt_opt_sci, write_timing_json,
 };
-use incommensurate_cut_experiment::stats::{
+use incommensurate_cut_experiment::core::linalg::{
+    full_bulk_eigenvalues_neighbors, schur_fold_eigenvalues_neighbors, E0_SHIFT,
+    MAX_SOLVER_RESIDUAL,
+};
+use incommensurate_cut_experiment::core::stats::{
     compute_gap_ratio_stats, compute_number_variance, GapRatioStats, NumberVarianceStats, R_GOE,
     R_GUE, R_POISSON, SIGMA2_SLOPE_GOE, SIGMA2_SLOPE_GUE,
 };
 use serde::Serialize;
 
 const PRIMES: [u32; 4] = [13, 17, 19, 23];
-const CONTROL_A_Q23_BUDGET_SECONDS: f64 = 180.0;
 
 #[derive(Clone, Debug, Serialize)]
 struct ExperimentMetadata {
@@ -31,7 +34,6 @@ struct ExperimentMetadata {
     sigma2_slope_gue: f64,
     control_a_q23_included: bool,
     control_a_q23_decision_note: String,
-    total_wall_seconds: f64,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -48,9 +50,6 @@ struct AblationRecord {
     gap_stats: GapRatioStats,
     unfiltered_gap_stats: Option<GapRatioStats>,
     number_variance: Option<NumberVarianceStats>,
-    factor_solve_seconds: f64,
-    evd_seconds: f64,
-    solve_seconds: f64,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -59,21 +58,24 @@ struct FullExperimentOutput {
     records: Vec<AblationRecord>,
 }
 
-fn fmt_opt_f64(val: Option<f64>, prec: usize) -> String {
-    match val {
-        Some(v) if v.is_finite() => format!("{v:.prec$}"),
-        _ => String::new(),
-    }
+#[derive(Clone, Debug, Serialize)]
+struct RecordTiming {
+    q: u32,
+    condition: String,
+    observable: String,
+    factor_solve_seconds: f64,
+    evd_seconds: f64,
+    solve_seconds: f64,
 }
 
-fn fmt_opt_sci(val: Option<f64>) -> String {
-    match val {
-        Some(v) if v.is_finite() => format!("{v:.3e}"),
-        _ => String::new(),
-    }
+#[derive(Clone, Debug, Serialize)]
+struct Round1Timings {
+    binary: String,
+    total_wall_seconds: f64,
+    records: Vec<RecordTiming>,
 }
 
-fn print_record_line(rec: &AblationRecord) {
+fn print_record_line(rec: &AblationRecord, solve_seconds: f64) {
     let gs = &rec.gap_stats;
     let zp = fmt_opt_f64(gs.z_poi, 2);
     let zg = fmt_opt_f64(gs.z_goe, 2);
@@ -81,7 +83,12 @@ fn print_record_line(rec: &AblationRecord) {
     let slope_str = rec
         .number_variance
         .as_ref()
-        .map(|nv| format!("{:.5} (R2={:.4}, mono={})", nv.slope, nv.r_squared, nv.unfolding_monotonic))
+        .map(|nv| {
+            format!(
+                "{:.5} (R2={:.4}, mono={})",
+                nv.slope, nv.r_squared, nv.unfolding_monotonic
+            )
+        })
         .unwrap_or_else(|| "N/A".to_string());
     let unfilt_str = rec
         .unfiltered_gap_stats
@@ -111,7 +118,7 @@ fn print_record_line(rec: &AblationRecord) {
         if zg.is_empty() { "N/A" } else { &zg },
         if zu.is_empty() { "N/A" } else { &zu },
         slope_str,
-        rec.solve_seconds,
+        solve_seconds,
         res_str,
         unfilt_str
     );
@@ -121,7 +128,10 @@ fn main() {
     let total_t0 = Instant::now();
     println!("==========================================================================================");
     println!("Incommensurate-Cut Conjecture (Conjecture 1) — Pre-Registered 4-Way Falsification Experiment");
-    println!("Group family: PSL(2, F_q), q in {:?}; Shift E_0 = {}; Zero PRNGs.", PRIMES, E0_SHIFT);
+    println!(
+        "Group family: PSL(2, F_q), q in {:?}; Shift E_0 = {}; Zero PRNGs.",
+        PRIMES, E0_SHIFT
+    );
     println!(
         "Benchmarks (Atas et al.): r_Poi={:.6}, r_GOE={:.4}, r_GUE={:.4}; slopes: GOE={:.5}, GUE={:.5}",
         R_POISSON, R_GOE, R_GUE, SIGMA2_SLOPE_GOE, SIGMA2_SLOPE_GUE
@@ -129,9 +139,7 @@ fn main() {
     println!("==========================================================================================");
 
     let mut records: Vec<AblationRecord> = Vec::new();
-    let mut control_a_q19_secs: Option<f64> = None;
-    let mut control_a_q23_included = false;
-    let mut control_a_q23_decision_note = String::new();
+    let mut timings: Vec<RecordTiming> = Vec::new();
 
     for &q in &PRIMES {
         println!("\n--- Prime q = {q} ---");
@@ -142,41 +150,10 @@ fn main() {
 
         // ------------------------------------------------------------------
         // Control A: Closed Bulk (Chiral weights, full N x N matrix H)
+        // Always executed deterministically for all q in [13, 17, 19, 23].
         // ------------------------------------------------------------------
-        let run_control_a = if q < 23 {
-            true
-        } else {
-            let est_q23 = control_a_q19_secs
-                .map(|t19| t19 * (6072.0_f64 / 3420.0_f64).powi(3))
-                .unwrap_or(0.0);
-            if est_q23 < CONTROL_A_Q23_BUDGET_SECONDS {
-                control_a_q23_included = true;
-                control_a_q23_decision_note = format!(
-                    "Included: q=19 Control A took {:.2}s; cubic O(N^3) projection for q=23 (N=6072) is {:.1}s < {:.0}s budget.",
-                    control_a_q19_secs.unwrap_or(0.0),
-                    est_q23,
-                    CONTROL_A_Q23_BUDGET_SECONDS
-                );
-                println!("  [Control A q=23] {}", control_a_q23_decision_note);
-                true
-            } else {
-                control_a_q23_included = false;
-                control_a_q23_decision_note = format!(
-                    "Omitted per spec: q=19 Control A took {:.2}s; cubic O(N^3) projection for q=23 (N=6072) is {:.1}s >= {:.0}s budget.",
-                    control_a_q19_secs.unwrap_or(0.0),
-                    est_q23,
-                    CONTROL_A_Q23_BUDGET_SECONDS
-                );
-                println!("  [Control A q=23] {}", control_a_q23_decision_note);
-                false
-            }
-        };
-
-        if run_control_a {
-            let full_res = full_bulk_eigenvalues(&graph, WeightScheme::Chiral);
-            if q == 19 {
-                control_a_q19_secs = Some(full_res.solve_seconds);
-            }
+        {
+            let full_res = full_bulk_eigenvalues_neighbors(&graph.neighbors, WeightScheme::Chiral);
             let (gap_stats, _bulk) = compute_gap_ratio_stats(&full_res.eigenvalues, false);
             let rec = AblationRecord {
                 q,
@@ -191,11 +168,16 @@ fn main() {
                 gap_stats,
                 unfiltered_gap_stats: None,
                 number_variance: None,
+            };
+            print_record_line(&rec, full_res.solve_seconds);
+            timings.push(RecordTiming {
+                q,
+                condition: rec.condition.clone(),
+                observable: rec.observable.clone(),
                 factor_solve_seconds: 0.0,
                 evd_seconds: full_res.solve_seconds,
                 solve_seconds: full_res.solve_seconds,
-            };
-            print_record_line(&rec);
+            });
             records.push(rec);
         }
 
@@ -207,7 +189,7 @@ fn main() {
         // Control B: Algebraic Right-Borel Cut (Chiral weights, cut R_alg)
         // ------------------------------------------------------------------
         {
-            let fold = schur_fold_and_eigenvalues(&graph, &cut_alg, WeightScheme::Chiral);
+            let fold = schur_fold_eigenvalues_neighbors(&graph.neighbors, &cut_alg, WeightScheme::Chiral);
             let (heff_stats, _heff_bulk) = compute_gap_ratio_stats(&fold.h_eff_eigenvalues, false);
             let (sig_stats, _sig_bulk) = compute_gap_ratio_stats(&fold.sigma_dr_eigenvalues, true);
             let (sig_unfilt, _) = compute_gap_ratio_stats(&fold.sigma_dr_eigenvalues, false);
@@ -225,11 +207,17 @@ fn main() {
                 gap_stats: heff_stats,
                 unfiltered_gap_stats: None,
                 number_variance: None,
+            };
+            let t_heff = fold.factor_solve_seconds + fold.h_eff_evd_seconds;
+            print_record_line(&rec_heff, t_heff);
+            timings.push(RecordTiming {
+                q,
+                condition: rec_heff.condition.clone(),
+                observable: rec_heff.observable.clone(),
                 factor_solve_seconds: fold.factor_solve_seconds,
                 evd_seconds: fold.h_eff_evd_seconds,
-                solve_seconds: fold.factor_solve_seconds + fold.h_eff_evd_seconds,
-            };
-            print_record_line(&rec_heff);
+                solve_seconds: t_heff,
+            });
             records.push(rec_heff);
 
             let rec_sig = AblationRecord {
@@ -245,11 +233,17 @@ fn main() {
                 gap_stats: sig_stats,
                 unfiltered_gap_stats: Some(sig_unfilt),
                 number_variance: None,
+            };
+            let t_sig = fold.factor_solve_seconds + fold.sigma_dr_evd_seconds;
+            print_record_line(&rec_sig, t_sig);
+            timings.push(RecordTiming {
+                q,
+                condition: rec_sig.condition.clone(),
+                observable: rec_sig.observable.clone(),
                 factor_solve_seconds: fold.factor_solve_seconds,
                 evd_seconds: fold.sigma_dr_evd_seconds,
-                solve_seconds: fold.factor_solve_seconds + fold.sigma_dr_evd_seconds,
-            };
-            print_record_line(&rec_sig);
+                solve_seconds: t_sig,
+            });
             records.push(rec_sig);
         }
 
@@ -257,7 +251,7 @@ fn main() {
         // Control C: Real Incommensurate Cut (Real weights, cut R_inc)
         // ------------------------------------------------------------------
         {
-            let fold = schur_fold_and_eigenvalues(&graph, &cut_inc, WeightScheme::Real);
+            let fold = schur_fold_eigenvalues_neighbors(&graph.neighbors, &cut_inc, WeightScheme::Real);
             let (heff_stats, heff_bulk) = compute_gap_ratio_stats(&fold.h_eff_eigenvalues, false);
             let heff_nv = compute_number_variance(&heff_bulk);
             let (sig_stats, sig_bulk) = compute_gap_ratio_stats(&fold.sigma_dr_eigenvalues, true);
@@ -277,11 +271,17 @@ fn main() {
                 gap_stats: heff_stats,
                 unfiltered_gap_stats: None,
                 number_variance: Some(heff_nv),
+            };
+            let t_heff = fold.factor_solve_seconds + fold.h_eff_evd_seconds;
+            print_record_line(&rec_heff, t_heff);
+            timings.push(RecordTiming {
+                q,
+                condition: rec_heff.condition.clone(),
+                observable: rec_heff.observable.clone(),
                 factor_solve_seconds: fold.factor_solve_seconds,
                 evd_seconds: fold.h_eff_evd_seconds,
-                solve_seconds: fold.factor_solve_seconds + fold.h_eff_evd_seconds,
-            };
-            print_record_line(&rec_heff);
+                solve_seconds: t_heff,
+            });
             records.push(rec_heff);
 
             let rec_sig = AblationRecord {
@@ -297,11 +297,17 @@ fn main() {
                 gap_stats: sig_stats,
                 unfiltered_gap_stats: Some(sig_unfilt),
                 number_variance: Some(sig_nv),
+            };
+            let t_sig = fold.factor_solve_seconds + fold.sigma_dr_evd_seconds;
+            print_record_line(&rec_sig, t_sig);
+            timings.push(RecordTiming {
+                q,
+                condition: rec_sig.condition.clone(),
+                observable: rec_sig.observable.clone(),
                 factor_solve_seconds: fold.factor_solve_seconds,
                 evd_seconds: fold.sigma_dr_evd_seconds,
-                solve_seconds: fold.factor_solve_seconds + fold.sigma_dr_evd_seconds,
-            };
-            print_record_line(&rec_sig);
+                solve_seconds: t_sig,
+            });
             records.push(rec_sig);
         }
 
@@ -309,7 +315,7 @@ fn main() {
         // Test D: Chiral Incommensurate Cut (Chiral weights, cut R_inc)
         // ------------------------------------------------------------------
         {
-            let fold = schur_fold_and_eigenvalues(&graph, &cut_inc, WeightScheme::Chiral);
+            let fold = schur_fold_eigenvalues_neighbors(&graph.neighbors, &cut_inc, WeightScheme::Chiral);
             let (heff_stats, heff_bulk) = compute_gap_ratio_stats(&fold.h_eff_eigenvalues, false);
             let heff_nv = compute_number_variance(&heff_bulk);
             let (sig_stats, sig_bulk) = compute_gap_ratio_stats(&fold.sigma_dr_eigenvalues, true);
@@ -329,11 +335,17 @@ fn main() {
                 gap_stats: heff_stats,
                 unfiltered_gap_stats: None,
                 number_variance: Some(heff_nv),
+            };
+            let t_heff = fold.factor_solve_seconds + fold.h_eff_evd_seconds;
+            print_record_line(&rec_heff, t_heff);
+            timings.push(RecordTiming {
+                q,
+                condition: rec_heff.condition.clone(),
+                observable: rec_heff.observable.clone(),
                 factor_solve_seconds: fold.factor_solve_seconds,
                 evd_seconds: fold.h_eff_evd_seconds,
-                solve_seconds: fold.factor_solve_seconds + fold.h_eff_evd_seconds,
-            };
-            print_record_line(&rec_heff);
+                solve_seconds: t_heff,
+            });
             records.push(rec_heff);
 
             let rec_sig = AblationRecord {
@@ -349,11 +361,17 @@ fn main() {
                 gap_stats: sig_stats,
                 unfiltered_gap_stats: Some(sig_unfilt),
                 number_variance: Some(sig_nv),
+            };
+            let t_sig = fold.factor_solve_seconds + fold.sigma_dr_evd_seconds;
+            print_record_line(&rec_sig, t_sig);
+            timings.push(RecordTiming {
+                q,
+                condition: rec_sig.condition.clone(),
+                observable: rec_sig.observable.clone(),
                 factor_solve_seconds: fold.factor_solve_seconds,
                 evd_seconds: fold.sigma_dr_evd_seconds,
-                solve_seconds: fold.factor_solve_seconds + fold.sigma_dr_evd_seconds,
-            };
-            print_record_line(&rec_sig);
+                solve_seconds: t_sig,
+            });
             records.push(rec_sig);
         }
     }
@@ -371,14 +389,15 @@ fn main() {
             r_gue: R_GUE,
             sigma2_slope_goe: SIGMA2_SLOPE_GOE,
             sigma2_slope_gue: SIGMA2_SLOPE_GUE,
-            control_a_q23_included,
-            control_a_q23_decision_note,
-            total_wall_seconds,
+            control_a_q23_included: true,
+            control_a_q23_decision_note:
+                "Deterministic unconditional inclusion of Control A for all q in [13, 17, 19, 23]."
+                    .to_string(),
         },
         records,
     };
 
-    // Export structured results to results/.
+    // Export deterministic scientific results to results/.
     let results_dir = Path::new("results");
     fs::create_dir_all(results_dir).expect("Failed to create results/ directory");
 
@@ -387,12 +406,13 @@ fn main() {
     let json_str = serde_json::to_string_pretty(&output).expect("JSON serialization failed");
     fs::write(&json_path, json_str).expect("Failed to write ablation_metrics.json");
 
-    // 2. results/ablation_summary.csv
+    // 2. results/ablation_summary.csv (deterministic, timing-free, RFC-4180 escaped)
     let csv_path = results_dir.join("ablation_summary.csv");
-    let mut csv_w = BufWriter::new(File::create(&csv_path).expect("Failed to create ablation_summary.csv"));
+    let mut csv_w =
+        BufWriter::new(File::create(&csv_path).expect("Failed to create ablation_summary.csv"));
     writeln!(
         csv_w,
-        "q,condition,observable,N,M,boundary_dR,cut_edges,solver_rel_residual,pre_sym_max_asym,null_kernel_count,degeneracy_fraction,D_active,K_ratios,mean_r,se_iid,se_jack,z_Poi,z_GOE,z_GUE,unfiltered_mean_r,sigma2_slope,sigma2_intercept,sigma2_r2,unfolding_monotonic,factor_solve_seconds,evd_seconds,solve_seconds"
+        "q,condition,observable,N,M,boundary_dR,cut_edges,solver_rel_residual,pre_sym_max_asym,null_kernel_count,degeneracy_fraction,D_active,K_ratios,mean_r,se_iid,se_jack,z_Poi,z_GOE,z_GUE,unfiltered_mean_r,sigma2_slope,sigma2_intercept,sigma2_r2,unfolding_monotonic"
     )
     .unwrap();
     for rec in &output.records {
@@ -409,10 +429,10 @@ fn main() {
 
         writeln!(
             csv_w,
-            "{},{},{},{},{},{},{},{},{},{},{:.8},{},{},{:.8},{:.8},{:.8},{},{},{},{},{},{},{},{},{:.4},{:.4},{:.4}",
+            "{},{},{},{},{},{},{},{},{},{},{:.8},{},{},{:.8},{:.8},{:.8},{},{},{},{},{},{},{},{}",
             rec.q,
-            rec.condition,
-            rec.observable,
+            csv_escape(&rec.condition),
+            csv_escape(&rec.observable),
             rec.n,
             rec.m,
             rec.boundary_dr,
@@ -433,10 +453,7 @@ fn main() {
             fmt_opt_f64(nv_slope, 8),
             fmt_opt_f64(nv_int, 8),
             fmt_opt_f64(nv_r2, 6),
-            nv_mono,
-            rec.factor_solve_seconds,
-            rec.evd_seconds,
-            rec.solve_seconds
+            nv_mono
         )
         .unwrap();
     }
@@ -444,7 +461,9 @@ fn main() {
 
     // 3. results/number_variance_curves.csv
     let nv_path = results_dir.join("number_variance_curves.csv");
-    let mut nv_w = BufWriter::new(File::create(&nv_path).expect("Failed to create number_variance_curves.csv"));
+    let mut nv_w = BufWriter::new(
+        File::create(&nv_path).expect("Failed to create number_variance_curves.csv"),
+    );
     writeln!(nv_w, "q,condition,observable,L,ln_L,mean_N,sigma2").unwrap();
     for rec in &output.records {
         if let Some(nv) = &rec.number_variance {
@@ -453,8 +472,8 @@ fn main() {
                     nv_w,
                     "{},{},{},{:.1},{:.8},{:.8},{:.8}",
                     rec.q,
-                    rec.condition,
-                    rec.observable,
+                    csv_escape(&rec.condition),
+                    csv_escape(&rec.observable),
                     pt.l,
                     pt.l.ln(),
                     pt.mean_n,
@@ -466,10 +485,21 @@ fn main() {
     }
     nv_w.flush().unwrap();
 
+    // 4. Wall-clock telemetry stored strictly outside results/.
+    write_timing_json(
+        "round1",
+        &Round1Timings {
+            binary: "incommensurate-cut-experiment".to_string(),
+            total_wall_seconds,
+            records: timings,
+        },
+    );
+
     println!("\n==========================================================================================");
     println!("Experiment complete in {:.2}s.", total_wall_seconds);
     println!("Saved: results/ablation_metrics.json");
     println!("Saved: results/ablation_summary.csv");
     println!("Saved: results/number_variance_curves.csv");
+    println!("Saved: logs/timings/round1.json");
     println!("==========================================================================================");
 }

@@ -1,35 +1,25 @@
-#[allow(dead_code)]
-#[path = "../round2/mod.rs"]
-mod round2;
-
-#[allow(dead_code)]
-#[path = "../round3/mod.rs"]
-mod round3;
-
-#[allow(dead_code)]
-#[path = "../round4/mod.rs"]
-mod round4;
-
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::path::Path;
 use std::time::Instant;
 
-use incommensurate_cut_experiment::group::{
-    algebraic_borel_cut, incommensurate_cut, CutPartition, GenId, PslGraph, WeightScheme,
+use incommensurate_cut_experiment::core::group::{
+    algebraic_borel_cut, composite_cut_psl, composite_cut_ring, incommensurate_cut,
+    sl2_ring_label, CompositeRingGraph, GenId, PslGraph, WeightScheme,
 };
-use incommensurate_cut_experiment::schur::{E0_SHIFT, MAX_SOLVER_RESIDUAL};
-use incommensurate_cut_experiment::stats::{
+use incommensurate_cut_experiment::core::io::{csv_escape, fmt_opt_f64, write_timing_json};
+use incommensurate_cut_experiment::core::linalg::{E0_SHIFT, MAX_SOLVER_RESIDUAL};
+use incommensurate_cut_experiment::core::partition::CutPartition;
+use incommensurate_cut_experiment::core::stats::{
     R_GOE, R_GUE, R_POISSON, SIGMA2_SLOPE_GOE, SIGMA2_SLOPE_GUE,
 };
-use round2::composite::{composite_cut_psl, composite_cut_ring, CompositeRingGraph};
-use round2::long_range::{
+use incommensurate_cut_experiment::part1_spectral::impedance::{
+    run_round4_boundary_fold, BoundaryOperatorReport, Round4FoldReport, Round4FoldTimings,
+    GRAM_RANK_THRESHOLD, MAX_GRAM_EVD_RESIDUAL,
+};
+use incommensurate_cut_experiment::part1_spectral::long_range::{
     rk_benchmarks, w_benchmarks, RkBenchmarkPoint, WBenchmarkPoint, W_FIT_K_MAX, W_FIT_K_MIN,
     W_K_MAX,
-};
-use round4::impedance::{
-    run_round4_boundary_fold, BoundaryOperatorReport, Round4FoldReport, GRAM_RANK_THRESHOLD,
-    MAX_GRAM_EVD_RESIDUAL,
 };
 use serde::Serialize;
 
@@ -55,7 +45,6 @@ struct Round4Metadata {
     slope_w_gue: f64,
     w_benchmarks: Vec<WBenchmarkPoint>,
     rk_benchmarks: Vec<RkBenchmarkPoint>,
-    total_wall_seconds: f64,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -64,14 +53,14 @@ struct Round4Output {
     folds: Vec<Round4FoldReport>,
 }
 
-fn fmt_opt(val: Option<f64>, prec: usize) -> String {
-    match val {
-        Some(v) if v.is_finite() => format!("{v:.prec$}"),
-        _ => String::new(),
-    }
+#[derive(Clone, Debug, Serialize)]
+struct Round4Timings {
+    binary: String,
+    total_wall_seconds: f64,
+    folds: Vec<Round4FoldTimings>,
 }
 
-fn print_op_line(f: &Round4FoldReport, op: &BoundaryOperatorReport) {
+fn print_op_line(f: &Round4FoldReport, op: &BoundaryOperatorReport, op_seconds: f64) {
     let gs = &op.gap_stats;
     let es = &op.eigen_stats;
     let gdeg = op.deg_strat.g_deg;
@@ -91,7 +80,7 @@ fn print_op_line(f: &Round4FoldReport, op: &BoundaryOperatorReport) {
     };
 
     println!(
-        "  {:<12} | {:<13} | {:<10} | D={:>4}(==rk:{:<5}) | <r>={:.5}±{:.5} | {:<58} | I2={:.4}±{:.4} I3={:.2} dS={:.4} nod={:.4} KS(U/O)=({:.4}/{:.4}) Q_T={:.5} G_deg={:.4} | evd=({:.1e},{:.1e}) | t={:.2}s",
+        "  {:<18} | {:<13} | {:<10} | D={:>4}(==rk:{:<5}) | <r>={:.5}±{:.5} | {:<58} | I2={:.4}±{:.4} I3={:.2} dS={:.4} nod={:.4} KS(U/O)=({:.4}/{:.4}) Q_T={:.5} G_deg={:.4} | evd=({:.1e},{:.1e}) | t={:.2}s",
         f.group_label,
         f.condition,
         op.operator_name,
@@ -111,12 +100,14 @@ fn print_op_line(f: &Round4FoldReport, op: &BoundaryOperatorReport) {
         gdeg,
         op.evd_recon_res,
         op.evd_ortho_err,
-        op.evd_and_analysis_seconds
+        op_seconds
     );
 }
 
+#[allow(clippy::too_many_arguments)]
 fn run_and_log_fold(
     folds: &mut Vec<Round4FoldReport>,
+    timings: &mut Vec<Round4FoldTimings>,
     track: &str,
     group_label: &str,
     modulus: u32,
@@ -129,7 +120,7 @@ fn run_and_log_fold(
     export_histograms: bool,
     rk_bench: &[RkBenchmarkPoint],
 ) {
-    let report = run_round4_boundary_fold(
+    let (report, ft) = run_round4_boundary_fold(
         track,
         group_label,
         modulus,
@@ -144,7 +135,7 @@ fn run_and_log_fold(
     );
     let cg = &report.cut_gram;
     println!(
-        "  [{:<12} | {:<13}] B={:>4}, rank(G_cut)={:>4}, gamma=[{:.4}, {:.4}] (max_zero={:.1e}), d_cut={:?}, res={:.2e}, G_evd={:.1e} ({:.2}s)",
+        "  [{:<18} | {:<13}] B={:>4}, rank(G_cut)={:>4}, gamma=[{:.4}, {:.4}] (max_zero={:.1e}), d_cut={:?}, res={:.2e}, G_evd={:.1e} ({:.2}s)",
         report.group_label,
         report.condition,
         cg.dim_b,
@@ -155,12 +146,13 @@ fn run_and_log_fold(
         cg.d_cut_counts,
         report.solver_rel_residual,
         cg.gram_evd_recon_res,
-        cg.gram_evd_seconds
+        ft.gram_svd_seconds
     );
-    print_op_line(&report, &report.sigma_raw);
-    print_op_line(&report, &report.sigma_diag);
-    print_op_line(&report, &report.sigma_gram);
+    print_op_line(&report, &report.sigma_raw, ft.sigma_raw_seconds);
+    print_op_line(&report, &report.sigma_diag, ft.sigma_diag_seconds);
+    print_op_line(&report, &report.sigma_gram, ft.sigma_gram_seconds);
     folds.push(report);
+    timings.push(ft);
 }
 
 fn write_summary_op_row(w: &mut BufWriter<File>, f: &Round4FoldReport, op: &BoundaryOperatorReport) {
@@ -170,12 +162,12 @@ fn write_summary_op_row(w: &mut BufWriter<File>, f: &Round4FoldReport, op: &Boun
     let lr = op.long_range.as_ref();
     writeln!(
         w,
-        "{},{},{},{},{},{},{},{},{},{},{},{},{:.8},{:.8},{},{},{},{},{},{},{},{},{},{},{},{},{},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.3e},{:.3e},{:.3e},{:.4}",
-        f.track,
-        f.group_label,
+        "{},{},{},{},{},{},{},{},{},{},{},{},{:.8},{:.8},{},{},{},{},{},{},{},{},{},{},{},{},{},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.3e},{:.3e},{:.3e}",
+        csv_escape(&f.track),
+        csv_escape(&f.group_label),
         f.modulus,
-        f.condition,
-        op.operator_name,
+        csv_escape(&f.condition),
+        csv_escape(&op.operator_name),
         f.n,
         f.m,
         f.boundary_dr,
@@ -185,19 +177,19 @@ fn write_summary_op_row(w: &mut BufWriter<File>, f: &Round4FoldReport, op: &Boun
         gs.null_kernel_count,
         gs.mean_r,
         gs.se_jack,
-        fmt_opt(gs.z_goe, 4),
-        fmt_opt(gs.z_gue, 4),
-        fmt_opt(lr.map(|x| x.rk_points[0].mean_r_theta), 8),
-        fmt_opt(lr.map(|x| x.w_points[1].w_theta), 8),
-        fmt_opt(lr.map(|x| x.w_points[5].w_theta), 8),
-        fmt_opt(lr.map(|x| x.w_points[9].w_theta), 8),
-        fmt_opt(lr.map(|x| x.w_points[9].se_jack_w_theta), 8),
-        fmt_opt(lr.map(|x| x.slope_w), 8),
-        fmt_opt(lr.map(|x| x.se_jack_slope_w), 8),
-        fmt_opt(lr.and_then(|x| x.z_slope_goe), 4),
-        fmt_opt(lr.and_then(|x| x.z_slope_gue), 4),
-        fmt_opt(lr.map(|x| x.rk_points[3].mean_r_theta), 8),
-        fmt_opt(lr.map(|x| x.rk_points[7].mean_r_theta), 8),
+        fmt_opt_f64(gs.z_goe, 4),
+        fmt_opt_f64(gs.z_gue, 4),
+        fmt_opt_f64(lr.map(|x| x.rk_points[0].mean_r_theta), 8),
+        fmt_opt_f64(lr.map(|x| x.w_points[1].w_theta), 8),
+        fmt_opt_f64(lr.map(|x| x.w_points[5].w_theta), 8),
+        fmt_opt_f64(lr.map(|x| x.w_points[9].w_theta), 8),
+        fmt_opt_f64(lr.map(|x| x.w_points[9].se_jack_w_theta), 8),
+        fmt_opt_f64(lr.map(|x| x.slope_w), 8),
+        fmt_opt_f64(lr.map(|x| x.se_jack_slope_w), 8),
+        fmt_opt_f64(lr.and_then(|x| x.z_slope_goe), 4),
+        fmt_opt_f64(lr.and_then(|x| x.z_slope_gue), 4),
+        fmt_opt_f64(lr.map(|x| x.rk_points[3].mean_r_theta), 8),
+        fmt_opt_f64(lr.map(|x| x.rk_points[7].mean_r_theta), 8),
         es.ipr_raw_mean,
         es.i2_tilde_mean,
         es.i2_tilde_se_jack,
@@ -215,8 +207,7 @@ fn write_summary_op_row(w: &mut BufWriter<File>, f: &Round4FoldReport, op: &Boun
         es.min_p_u,
         f.solver_rel_residual,
         op.evd_recon_res,
-        op.evd_ortho_err,
-        op.evd_and_analysis_seconds
+        op.evd_ortho_err
     )
     .unwrap();
 }
@@ -229,12 +220,19 @@ fn main() {
     println!("==================================================================================================================================");
     println!("Incommensurate-Cut Conjecture (Conjecture 1) — Round 4 Kinematic Boundary Impedance Normalization Experiment");
     println!("  Operators: Sigma_raw, Sigma_diag = D_cut^(-1/2) Sigma_raw D_cut^(-1/2), Sigma_gram = G_cut^(+/2) Sigma_raw G_cut^(+/2)");
-    println!("  Track 1: PSL(2, F_q), q in {:?} (C & D on R_inc) + q=23 B_alg, C_comp_key, D_comp_key", TRACK1_PRIMES);
-    println!("  Track 2: Prime-Free Composite Ring Ladder PSL(2, Z/mZ), m in {:?} (C & D on R_comp)", TRACK2_MODULI);
+    println!(
+        "  Track 1: PSL(2, F_q), q in {:?} (C & D on R_inc) + q=23 B_alg, C_comp_key, D_comp_key",
+        TRACK1_PRIMES
+    );
+    println!(
+        "  Track 2: Prime-Free Composite Ring Ladder SL(2, Z/mZ)/{{+-I}}, m in {:?} (C & D on R_comp)",
+        TRACK2_MODULI
+    );
     println!("  Shift E_0 = {E0_SHIFT}; Zero fitted parameters; Zero PRNGs.");
     println!("==================================================================================================================================");
 
     let mut folds: Vec<Round4FoldReport> = Vec::new();
+    let mut timings: Vec<Round4FoldTimings> = Vec::new();
 
     // =========================================================================
     // TRACK 1: PSL(2, F_q)
@@ -252,6 +250,7 @@ fn main() {
             let cut_alg = algebraic_borel_cut(&g);
             run_and_log_fold(
                 &mut folds,
+                &mut timings,
                 "track1_prime_field",
                 &label,
                 q,
@@ -268,6 +267,7 @@ fn main() {
 
         run_and_log_fold(
             &mut folds,
+            &mut timings,
             "track1_prime_field",
             &label,
             q,
@@ -282,6 +282,7 @@ fn main() {
         );
         run_and_log_fold(
             &mut folds,
+            &mut timings,
             "track1_prime_field",
             &label,
             q,
@@ -300,6 +301,7 @@ fn main() {
             let cut_comp = composite_cut_psl(&g);
             run_and_log_fold(
                 &mut folds,
+                &mut timings,
                 "track1_comp_key",
                 &label,
                 q,
@@ -314,6 +316,7 @@ fn main() {
             );
             run_and_log_fold(
                 &mut folds,
+                &mut timings,
                 "track1_comp_key",
                 &label,
                 q,
@@ -330,18 +333,19 @@ fn main() {
     }
 
     // =========================================================================
-    // TRACK 2: Zero-Prime Composite Ring Ladder PSL(2, Z / mZ)
+    // TRACK 2: Zero-Prime Composite Ring Ladder SL(2, Z / mZ) / {+-I}
     // =========================================================================
-    println!("\n=== TRACK 2: Zero-Prime Composite Ring Ladder PSL(2, Z / mZ) ===");
+    println!("\n=== TRACK 2: Zero-Prime Composite Ring Ladder SL(2, Z / mZ) / {{+-I}} ===");
     for &m in &TRACK2_MODULI {
         let g = CompositeRingGraph::new(m);
         let n = g.n();
-        let label = format!("PSL(2,Z/{m}Z)");
-        println!("\n--- Composite Modulus m = {m} (N = {n}, M = {}) ---", n / 2);
+        let label = sl2_ring_label(m);
+        println!("\n--- Composite Modulus m = {m} ({label}, N = {n}, M = {}) ---", n / 2);
 
         let cut_comp = composite_cut_ring(&g);
         run_and_log_fold(
             &mut folds,
+            &mut timings,
             "track2_comp_ring",
             &label,
             m,
@@ -356,6 +360,7 @@ fn main() {
         );
         run_and_log_fold(
             &mut folds,
+            &mut timings,
             "track2_comp_ring",
             &label,
             m,
@@ -373,7 +378,9 @@ fn main() {
     let total_wall_seconds = total_t0.elapsed().as_secs_f64();
     let output = Round4Output {
         metadata: Round4Metadata {
-            experiment_name: "Incommensurate-Cut Conjecture (Conjecture 1) — Round 4 Boundary Impedance Normalization Experiment".to_string(),
+            experiment_name:
+                "Incommensurate-Cut Conjecture (Conjecture 1) — Round 4 Boundary Impedance Normalization Experiment"
+                    .to_string(),
             track1_primes: TRACK1_PRIMES.to_vec(),
             track2_composite_moduli: TRACK2_MODULI.to_vec(),
             e0_shift: E0_SHIFT,
@@ -390,12 +397,10 @@ fn main() {
             slope_w_gue: SIGMA2_SLOPE_GUE,
             w_benchmarks: w_bench.clone(),
             rk_benchmarks: rk_bench.clone(),
-            total_wall_seconds,
         },
         folds,
     };
 
-    // Export all four structured Round 4 result files.
     let results_dir = Path::new("results");
     fs::create_dir_all(results_dir).expect("Failed to ensure results/");
 
@@ -404,14 +409,14 @@ fn main() {
     fs::write(results_dir.join("round4_metrics.json"), json_str)
         .expect("Failed to write results/round4_metrics.json");
 
-    // 2. results/round4_summary.csv
+    // 2. results/round4_summary.csv (deterministic, timing-free, RFC-4180 escaped)
     let mut sum_w = BufWriter::new(
         File::create(results_dir.join("round4_summary.csv"))
             .expect("Failed to create results/round4_summary.csv"),
     );
     writeln!(
         sum_w,
-        "track,group_label,modulus,condition,operator,N,M,B,rank_g_cut,D_act,d_act_eq_rank,null_kernel_count,mean_r_raw,se_jack_r_raw,z_GOE_raw,z_GUE_raw,mean_r_theta,W_theta_2,W_theta_6,W_theta_10,se_jack_W10,slope_W,se_jack_slope_W,z_slope_GOE,z_slope_GUE,r4_theta,r8_theta,ipr_raw_mean,i2_tilde_mean,i2_tilde_se_jack,i3_tilde_mean,i3_tilde_se_jack,ds_tilde_mean,ds_tilde_se_jack,f_nodal,f_tail,ks_gue,ks_goe,q_t_mean,q_t_gue_exact,G_deg,min_p_u,solver_rel_residual,evd_recon_res,evd_ortho_err,evd_seconds"
+        "track,group_label,modulus,condition,operator,N,M,B,rank_g_cut,D_act,d_act_eq_rank,null_kernel_count,mean_r_raw,se_jack_r_raw,z_GOE_raw,z_GUE_raw,mean_r_theta,W_theta_2,W_theta_6,W_theta_10,se_jack_W10,slope_W,se_jack_slope_W,z_slope_GOE,z_slope_GUE,r4_theta,r8_theta,ipr_raw_mean,i2_tilde_mean,i2_tilde_se_jack,i3_tilde_mean,i3_tilde_se_jack,ds_tilde_mean,ds_tilde_se_jack,f_nodal,f_tail,ks_gue,ks_goe,q_t_mean,q_t_gue_exact,G_deg,min_p_u,solver_rel_residual,evd_recon_res,evd_ortho_err"
     )
     .unwrap();
     for f in &output.folds {
@@ -439,11 +444,11 @@ fn main() {
                     writeln!(
                         w_csv,
                         "{},{},{},{},{},{},{:.8},{},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8}",
-                        f.track,
-                        f.group_label,
+                        csv_escape(&f.track),
+                        csv_escape(&f.group_label),
                         f.modulus,
-                        f.condition,
-                        op.operator_name,
+                        csv_escape(&f.condition),
+                        csv_escape(&op.operator_name),
                         pt.k,
                         (pt.k as f64).ln(),
                         pt.n_stencils,
@@ -479,11 +484,11 @@ fn main() {
                     writeln!(
                         hist_w,
                         "{},{},{},{},{},{},{},{:.2},{:.2},{:.3},{},{:.8},{:.8},{:.8}",
-                        f.track,
-                        f.group_label,
+                        csv_escape(&f.track),
+                        csv_escape(&f.group_label),
                         f.modulus,
-                        f.condition,
-                        op.operator_name,
+                        csv_escape(&f.condition),
+                        csv_escape(&op.operator_name),
                         op.eigen_stats.d_active,
                         bin.bin_idx,
                         bin.x_lo,
@@ -501,11 +506,21 @@ fn main() {
     }
     hist_w.flush().unwrap();
 
+    write_timing_json(
+        "round4",
+        &Round4Timings {
+            binary: "round4".to_string(),
+            total_wall_seconds,
+            folds: timings,
+        },
+    );
+
     println!("\n==================================================================================================================================");
     println!("Round 4 complete in {:.2}s.", total_wall_seconds);
     println!("Saved: results/round4_metrics.json");
     println!("Saved: results/round4_summary.csv");
     println!("Saved: results/round4_W_curves.csv");
     println!("Saved: results/round4_pt_histograms.csv");
+    println!("Saved: logs/timings/round4.json");
     println!("==================================================================================================================================");
 }

@@ -1,0 +1,18 @@
+# Dual License — `incommensurate-cut` (v4.0.0)
+
+Copyright (c) 2026 Jim Walters (Independent Researcher, Port Townsend, Washington)
+
+This repository is dual-licensed by content type:
+
+1. **Software, Scripts, and Formal Proofs — MIT License (`LICENSE-MIT`)**
+   - All Rust source code (`src/`, `tests/`, `Cargo.toml`, `Cargo.lock`)
+   - All Python and shell verification/figure scripts (`scripts/`)
+   - All Lean 4 formalizations (`lean/`)
+
+2. **Manuscripts, Figures, Documentation, and Datasets — CC BY 4.0 (`LICENSE-CC-BY-4.0`)**
+   - The archival technical monograph (`monograph_master.tex`, `monograph_master.pdf`)
+   - The companion narrative overview (`docs/theory_building_overview.{tex,pdf,md}`) and audit trail (`docs/audit_trail/`)
+   - All vector figures (`figures/fig*.pdf`)
+   - All deterministic numerical datasets (`results/*.{json,csv}`, `logs/timings/*.json`, `SHA256SUMS.txt`)
+
+See [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) for the full legal texts.

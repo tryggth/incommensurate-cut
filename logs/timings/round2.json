@@ -1,0 +1,286 @@
+{
+  "binary": "round2",
+  "total_wall_seconds": 109.750099466,
+  "records": [
+    {
+      "group_label": "PSL(2,F_13)",
+      "condition": "C_real_inc",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.263465325,
+      "evd_seconds": 0.020959845,
+      "solve_seconds": 0.28442516999999995
+    },
+    {
+      "group_label": "PSL(2,F_13)",
+      "condition": "C_real_inc",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.263465325,
+      "evd_seconds": 0.016017151,
+      "solve_seconds": 0.279482476
+    },
+    {
+      "group_label": "PSL(2,F_13)",
+      "condition": "D_chiral_inc",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.113719435,
+      "evd_seconds": 0.039740494,
+      "solve_seconds": 0.153459929
+    },
+    {
+      "group_label": "PSL(2,F_13)",
+      "condition": "D_chiral_inc",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.113719435,
+      "evd_seconds": 0.049474243,
+      "solve_seconds": 0.163193678
+    },
+    {
+      "group_label": "PSL(2,F_17)",
+      "condition": "C_real_inc",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.238263772,
+      "evd_seconds": 0.162282434,
+      "solve_seconds": 0.400546206
+    },
+    {
+      "group_label": "PSL(2,F_17)",
+      "condition": "C_real_inc",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.238263772,
+      "evd_seconds": 0.131887774,
+      "solve_seconds": 0.370151546
+    },
+    {
+      "group_label": "PSL(2,F_17)",
+      "condition": "D_chiral_inc",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.30833762,
+      "evd_seconds": 0.341980076,
+      "solve_seconds": 0.650317696
+    },
+    {
+      "group_label": "PSL(2,F_17)",
+      "condition": "D_chiral_inc",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.30833762,
+      "evd_seconds": 0.28592785,
+      "solve_seconds": 0.59426547
+    },
+    {
+      "group_label": "PSL(2,F_19)",
+      "condition": "C_real_inc",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.680355343,
+      "evd_seconds": 0.518165661,
+      "solve_seconds": 1.198521004
+    },
+    {
+      "group_label": "PSL(2,F_19)",
+      "condition": "C_real_inc",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.680355343,
+      "evd_seconds": 0.35375837,
+      "solve_seconds": 1.034113713
+    },
+    {
+      "group_label": "PSL(2,F_19)",
+      "condition": "D_chiral_inc",
+      "observable": "H_eff",
+      "factor_solve_seconds": 1.855162973,
+      "evd_seconds": 1.229162537,
+      "solve_seconds": 3.08432551
+    },
+    {
+      "group_label": "PSL(2,F_19)",
+      "condition": "D_chiral_inc",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 1.855162973,
+      "evd_seconds": 1.157759155,
+      "solve_seconds": 3.012922128
+    },
+    {
+      "group_label": "PSL(2,F_23)",
+      "condition": "C_real_inc",
+      "observable": "H_eff",
+      "factor_solve_seconds": 3.154227966,
+      "evd_seconds": 3.085933961,
+      "solve_seconds": 6.240161927
+    },
+    {
+      "group_label": "PSL(2,F_23)",
+      "condition": "C_real_inc",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 3.154227966,
+      "evd_seconds": 2.807109348,
+      "solve_seconds": 5.961337314
+    },
+    {
+      "group_label": "PSL(2,F_23)",
+      "condition": "D_chiral_inc",
+      "observable": "H_eff",
+      "factor_solve_seconds": 6.001452338,
+      "evd_seconds": 6.41576154,
+      "solve_seconds": 12.417213878
+    },
+    {
+      "group_label": "PSL(2,F_23)",
+      "condition": "D_chiral_inc",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 6.001452338,
+      "evd_seconds": 5.754590967,
+      "solve_seconds": 11.756043305
+    },
+    {
+      "group_label": "PSL(2,F_23)",
+      "condition": "C_comp_key",
+      "observable": "H_eff",
+      "factor_solve_seconds": 2.37761411,
+      "evd_seconds": 2.968166774,
+      "solve_seconds": 5.345780884
+    },
+    {
+      "group_label": "PSL(2,F_23)",
+      "condition": "C_comp_key",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 2.37761411,
+      "evd_seconds": 2.535506994,
+      "solve_seconds": 4.913121104
+    },
+    {
+      "group_label": "PSL(2,F_23)",
+      "condition": "D_comp_key",
+      "observable": "H_eff",
+      "factor_solve_seconds": 6.242264971,
+      "evd_seconds": 6.566699809,
+      "solve_seconds": 12.80896478
+    },
+    {
+      "group_label": "PSL(2,F_23)",
+      "condition": "D_comp_key",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 6.242264971,
+      "evd_seconds": 5.639526123,
+      "solve_seconds": 11.881791094
+    },
+    {
+      "group_label": "SL(2,Z/16Z)/{+-I}",
+      "condition": "A_comp_ring",
+      "observable": "H",
+      "factor_solve_seconds": 0.0,
+      "evd_seconds": 1.127189642,
+      "solve_seconds": 1.127189642
+    },
+    {
+      "group_label": "SL(2,Z/16Z)/{+-I}",
+      "condition": "C_comp_ring",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.111455473,
+      "evd_seconds": 0.102530424,
+      "solve_seconds": 0.21398589699999998
+    },
+    {
+      "group_label": "SL(2,Z/16Z)/{+-I}",
+      "condition": "C_comp_ring",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.111455473,
+      "evd_seconds": 0.076230943,
+      "solve_seconds": 0.187686416
+    },
+    {
+      "group_label": "SL(2,Z/16Z)/{+-I}",
+      "condition": "D_comp_ring",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.187926685,
+      "evd_seconds": 0.146958403,
+      "solve_seconds": 0.334885088
+    },
+    {
+      "group_label": "SL(2,Z/16Z)/{+-I}",
+      "condition": "D_comp_ring",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.187926685,
+      "evd_seconds": 0.104311648,
+      "solve_seconds": 0.292238333
+    },
+    {
+      "group_label": "SL(2,Z/20Z)/{+-I}",
+      "condition": "A_comp_ring",
+      "observable": "H",
+      "factor_solve_seconds": 0.0,
+      "evd_seconds": 5.8916086199999995,
+      "solve_seconds": 5.8916086199999995
+    },
+    {
+      "group_label": "SL(2,Z/20Z)/{+-I}",
+      "condition": "C_comp_ring",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.516417341,
+      "evd_seconds": 0.411765037,
+      "solve_seconds": 0.928182378
+    },
+    {
+      "group_label": "SL(2,Z/20Z)/{+-I}",
+      "condition": "C_comp_ring",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.516417341,
+      "evd_seconds": 0.493731141,
+      "solve_seconds": 1.010148482
+    },
+    {
+      "group_label": "SL(2,Z/20Z)/{+-I}",
+      "condition": "D_comp_ring",
+      "observable": "H_eff",
+      "factor_solve_seconds": 1.132415626,
+      "evd_seconds": 0.769309034,
+      "solve_seconds": 1.90172466
+    },
+    {
+      "group_label": "SL(2,Z/20Z)/{+-I}",
+      "condition": "D_comp_ring",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 1.132415626,
+      "evd_seconds": 0.678431205,
+      "solve_seconds": 1.810846831
+    },
+    {
+      "group_label": "SL(2,Z/24Z)/{+-I}",
+      "condition": "A_comp_ring",
+      "observable": "H",
+      "factor_solve_seconds": 0.0,
+      "evd_seconds": 21.826474385,
+      "solve_seconds": 21.826474385
+    },
+    {
+      "group_label": "SL(2,Z/24Z)/{+-I}",
+      "condition": "C_comp_ring",
+      "observable": "H_eff",
+      "factor_solve_seconds": 1.356424375,
+      "evd_seconds": 1.478205003,
+      "solve_seconds": 2.834629378
+    },
+    {
+      "group_label": "SL(2,Z/24Z)/{+-I}",
+      "condition": "C_comp_ring",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 1.356424375,
+      "evd_seconds": 1.432568444,
+      "solve_seconds": 2.7889928189999997
+    },
+    {
+      "group_label": "SL(2,Z/24Z)/{+-I}",
+      "condition": "D_comp_ring",
+      "observable": "H_eff",
+      "factor_solve_seconds": 3.351901865,
+      "evd_seconds": 3.629820956,
+      "solve_seconds": 6.981722821
+    },
+    {
+      "group_label": "SL(2,Z/24Z)/{+-I}",
+      "condition": "D_comp_ring",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 3.351901865,
+      "evd_seconds": 3.535429651,
+      "solve_seconds": 6.887331516
+    }
+  ]
+}

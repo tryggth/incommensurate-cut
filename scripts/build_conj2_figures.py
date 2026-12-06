@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path("/home/tryggth2009/prob-graph")
+ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 FIGS = ROOT / "figures"
 FIGS.mkdir(parents=True, exist_ok=True)
@@ -376,19 +376,20 @@ def build_fig7(r2_json):
     # Panel (b): 3D Coherent Phase-Focused Wavepacket Implosion on c3_24 (n_focus = 12)
     ax2.axvline(12.0, color=C_GRAY, ls=":", lw=1.1, zorder=0)
     for rid, lbl, col, ls, mk in [
-        ("Focus_c3_24_uncut_chiral", r"Uncut $c3_{24}$ ($p_{\mathrm{core}}(12)=1.000$)", C_CRIMSON, "-", "o"),
-        ("Focus_c3_24_weyl_chiral", r"Chiral Weyl ($159.1\times$ arrest)", C_NAVY, "-", "s"),
-        ("Focus_c3_24_weyl_real", r"Real Weyl ($297.1\times$ arrest)", C_TEAL, "--", "^"),
+        ("Focus_c3_24_uncut_chiral", r"Uncut Chiral ($p_{\mathrm{core}}(12)=1.000$)", C_CRIMSON, "-", "o"),
+        ("Focus_c3_24_weyl_real_matched", r"Real Weyl matched-$H$ ($8.0\times$ arrest)", C_AMBER, "--", "D"),
+        ("Focus_c3_24_weyl_chiral", r"Chiral Weyl matched-$H$ ($159.1\times$ arrest)", C_NAVY, "-", "s"),
+        ("Focus_c3_24_weyl_real", r"Real Weyl cross-$H$ ($297.1\times$ arrest)", C_TEAL, ":", "^"),
     ]:
         rs = focus[rid]
         ns = np.array([int(r["step"]) for r in rs], dtype=float)
         pc = np.array([float(r["p_core"]) for r in rs], dtype=float)
-        ax2.semilogy(ns, pc, ls, marker=mk, markevery=2, color=col, lw=1.55, ms=3.9, label=lbl)
+        ax2.semilogy(ns, pc, ls, marker=mk, markevery=2, color=col, lw=1.45, ms=3.7, label=lbl)
 
     ax2.annotate(
         r"Exact Loschmidt refocus" + "\n" + r"$p_{\mathrm{core}}(12) = 1.00000$",
-        xy=(12.0, 1.0), xytext=(22.0, 0.85),
-        fontsize=7.1, color=C_CRIMSON, ha="center",
+        xy=(12.0, 1.0), xytext=(22.2, 2.05),
+        fontsize=7.0, color=C_CRIMSON, ha="center",
         arrowprops=dict(arrowstyle="->", color=C_CRIMSON, lw=0.85),
         bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=C_CRIMSON, lw=0.65, alpha=0.94),
     )
@@ -397,17 +398,18 @@ def build_fig7(r2_json):
     ax2.set_ylabel(r"Core probability $p_{\mathrm{core}}(n)$")
     ax2.set_title(r"(b) 3D Coherent Phase-Focused Implosion ($c3_{24}$, $M_{\mathrm{gc}}=31{,}104$)", pad=6)
     ax2.set_xlim(-0.5, 30.5)
-    ax2.set_ylim(0.0009, 2.5)
+    ax2.set_ylim(0.0009, 4.6)
     style_ax(ax2)
-    ax2.legend(loc="lower left", frameon=True, framealpha=0.93, edgecolor="#CBD5E1", fontsize=6.7)
+    ax2.legend(loc="lower left", frameon=True, framealpha=0.93, edgecolor="#CBD5E1", fontsize=6.5)
 
-    # Inset: MSD(n) placed in clean white space right of n=16 red descent and below refocus callout
-    ins = ax2.inset_axes([0.60, 0.38, 0.37, 0.32])
+    # Inset: MSD(n) placed in clean white space strictly above n>=16 curves and below refocus callout
+    ins = ax2.inset_axes([0.60, 0.52, 0.37, 0.26])
     ins.set_facecolor("white")
     for rid, col, ls in [
         ("Focus_c3_24_uncut_chiral", C_CRIMSON, "-"),
+        ("Focus_c3_24_weyl_real_matched", C_AMBER, "--"),
         ("Focus_c3_24_weyl_chiral", C_NAVY, "-"),
-        ("Focus_c3_24_weyl_real", C_TEAL, "--"),
+        ("Focus_c3_24_weyl_real", C_TEAL, ":"),
     ]:
         rs = focus[rid]
         ns = np.array([int(r["step"]) for r in rs], dtype=float)

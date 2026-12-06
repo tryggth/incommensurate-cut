@@ -1,0 +1,230 @@
+{
+  "binary": "incommensurate-cut-experiment",
+  "total_wall_seconds": 169.018715102,
+  "records": [
+    {
+      "q": 13,
+      "condition": "A_closed_bulk",
+      "observable": "H",
+      "factor_solve_seconds": 0.0,
+      "evd_seconds": 0.400047006,
+      "solve_seconds": 0.400047006
+    },
+    {
+      "q": 13,
+      "condition": "B_algebraic_cut",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.173620378,
+      "evd_seconds": 0.047752315,
+      "solve_seconds": 0.22137269299999998
+    },
+    {
+      "q": 13,
+      "condition": "B_algebraic_cut",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.173620378,
+      "evd_seconds": 0.025141234,
+      "solve_seconds": 0.19876161199999998
+    },
+    {
+      "q": 13,
+      "condition": "C_real_incommensurate",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.13970289,
+      "evd_seconds": 0.019104562,
+      "solve_seconds": 0.158807452
+    },
+    {
+      "q": 13,
+      "condition": "C_real_incommensurate",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.13970289,
+      "evd_seconds": 0.01697506,
+      "solve_seconds": 0.15667795
+    },
+    {
+      "q": 13,
+      "condition": "D_chiral_incommensurate",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.18534515,
+      "evd_seconds": 0.04642233,
+      "solve_seconds": 0.23176747999999997
+    },
+    {
+      "q": 13,
+      "condition": "D_chiral_incommensurate",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.18534515,
+      "evd_seconds": 0.077868907,
+      "solve_seconds": 0.263214057
+    },
+    {
+      "q": 17,
+      "condition": "A_closed_bulk",
+      "observable": "H",
+      "factor_solve_seconds": 0.0,
+      "evd_seconds": 4.6788909400000005,
+      "solve_seconds": 4.6788909400000005
+    },
+    {
+      "q": 17,
+      "condition": "B_algebraic_cut",
+      "observable": "H_eff",
+      "factor_solve_seconds": 1.156491308,
+      "evd_seconds": 1.076793918,
+      "solve_seconds": 2.233285226
+    },
+    {
+      "q": 17,
+      "condition": "B_algebraic_cut",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 1.156491308,
+      "evd_seconds": 1.029533552,
+      "solve_seconds": 2.18602486
+    },
+    {
+      "q": 17,
+      "condition": "C_real_incommensurate",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.488905454,
+      "evd_seconds": 0.366922349,
+      "solve_seconds": 0.8558278029999999
+    },
+    {
+      "q": 17,
+      "condition": "C_real_incommensurate",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.488905454,
+      "evd_seconds": 0.292463787,
+      "solve_seconds": 0.7813692409999999
+    },
+    {
+      "q": 17,
+      "condition": "D_chiral_incommensurate",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.656757151,
+      "evd_seconds": 0.691605656,
+      "solve_seconds": 1.348362807
+    },
+    {
+      "q": 17,
+      "condition": "D_chiral_incommensurate",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.656757151,
+      "evd_seconds": 0.713937752,
+      "solve_seconds": 1.370694903
+    },
+    {
+      "q": 19,
+      "condition": "A_closed_bulk",
+      "observable": "H",
+      "factor_solve_seconds": 0.0,
+      "evd_seconds": 11.282990009,
+      "solve_seconds": 11.282990009
+    },
+    {
+      "q": 19,
+      "condition": "B_algebraic_cut",
+      "observable": "H_eff",
+      "factor_solve_seconds": 1.784694808,
+      "evd_seconds": 1.611595093,
+      "solve_seconds": 3.3962899010000003
+    },
+    {
+      "q": 19,
+      "condition": "B_algebraic_cut",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 1.784694808,
+      "evd_seconds": 1.6962760019999998,
+      "solve_seconds": 3.4809708099999996
+    },
+    {
+      "q": 19,
+      "condition": "C_real_incommensurate",
+      "observable": "H_eff",
+      "factor_solve_seconds": 0.863826022,
+      "evd_seconds": 0.857250126,
+      "solve_seconds": 1.7210761479999999
+    },
+    {
+      "q": 19,
+      "condition": "C_real_incommensurate",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 0.863826022,
+      "evd_seconds": 0.789413823,
+      "solve_seconds": 1.6532398449999999
+    },
+    {
+      "q": 19,
+      "condition": "D_chiral_incommensurate",
+      "observable": "H_eff",
+      "factor_solve_seconds": 2.092123033,
+      "evd_seconds": 1.634450625,
+      "solve_seconds": 3.726573658
+    },
+    {
+      "q": 19,
+      "condition": "D_chiral_incommensurate",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 2.092123033,
+      "evd_seconds": 1.468953238,
+      "solve_seconds": 3.561076271
+    },
+    {
+      "q": 23,
+      "condition": "A_closed_bulk",
+      "observable": "H",
+      "factor_solve_seconds": 0.0,
+      "evd_seconds": 66.408765438,
+      "solve_seconds": 66.408765438
+    },
+    {
+      "q": 23,
+      "condition": "B_algebraic_cut",
+      "observable": "H_eff",
+      "factor_solve_seconds": 9.080861106,
+      "evd_seconds": 10.619613061,
+      "solve_seconds": 19.700474167000003
+    },
+    {
+      "q": 23,
+      "condition": "B_algebraic_cut",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 9.080861106,
+      "evd_seconds": 8.282864455,
+      "solve_seconds": 17.363725561000003
+    },
+    {
+      "q": 23,
+      "condition": "C_real_incommensurate",
+      "observable": "H_eff",
+      "factor_solve_seconds": 3.452616113,
+      "evd_seconds": 4.2761675310000005,
+      "solve_seconds": 7.728783644
+    },
+    {
+      "q": 23,
+      "condition": "C_real_incommensurate",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 3.452616113,
+      "evd_seconds": 4.088201797,
+      "solve_seconds": 7.5408179099999995
+    },
+    {
+      "q": 23,
+      "condition": "D_chiral_incommensurate",
+      "observable": "H_eff",
+      "factor_solve_seconds": 8.329269636,
+      "evd_seconds": 9.767785036,
+      "solve_seconds": 18.097054672
+    },
+    {
+      "q": 23,
+      "condition": "D_chiral_incommensurate",
+      "observable": "Sigma_dR",
+      "factor_solve_seconds": 8.329269636,
+      "evd_seconds": 8.035171327,
+      "solve_seconds": 16.364440963
+    }
+  ]
+}

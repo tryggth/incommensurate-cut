@@ -147,6 +147,55 @@ theorem block_resolvent_restriction
   rw [hMinv_eq]
   rfl
 
+/-- **Schur Complement Nonsingularity Deduction (Proposition 3.2, Part 1)**:
+Invertibility of `H - E0 • 1` and `H_EE - E0 • 1` automatically implies invertibility of
+`H_eff(E0) - E0 • 1` (eliminating `IsUnit (H_eff - E0 • 1)` as a separate hypothesis). -/
+theorem isUnit_schurHeff_sub
+    (H_RR : Matrix R R ℂ) (H_RE : Matrix R E ℂ) (H_ER : Matrix E R ℂ) (H_EE : Matrix E E ℂ)
+    (E0 : ℂ)
+    (hD : IsUnit (H_EE - E0 • (1 : Matrix E E ℂ)))
+    (hH : IsUnit (Matrix.fromBlocks H_RR H_RE H_ER H_EE - E0 • (1 : Matrix (R ⊕ E) (R ⊕ E) ℂ))) :
+    IsUnit (schurHeff H_RR H_RE H_ER H_EE E0 - E0 • (1 : Matrix R R ℂ)) := by
+  let S : Matrix R R ℂ := schurHeff H_RR H_RE H_ER H_EE E0 - E0 • (1 : Matrix R R ℂ)
+  let M : Matrix (R ⊕ E) (R ⊕ E) ℂ :=
+    Matrix.fromBlocks H_RR H_RE H_ER H_EE - E0 • (1 : Matrix (R ⊕ E) (R ⊕ E) ℂ)
+  rw [← Matrix.mulVec_injective_iff_isUnit]
+  intro u₁ u₂ hu
+  have hsub : S.mulVec (u₁ - u₂) = 0 := by
+    rw [Matrix.mulVec_sub, hu, sub_self]
+  have hv : (schurHeff H_RR H_RE H_ER H_EE E0).mulVec (u₁ - u₂) = E0 • (u₁ - u₂) := by
+    have h1 : (schurHeff H_RR H_RE H_ER H_EE E0).mulVec (u₁ - u₂) - E0 • (u₁ - u₂) = 0 := by
+      simpa [S, Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] using hsub
+    exact sub_eq_zero.mp h1
+  let w : E → ℂ := -(((H_EE - E0 • (1 : Matrix E E ℂ))⁻¹ * H_ER).mulVec (u₁ - u₂))
+  have hlift := schur_eigenvector_lift H_RR H_RE H_ER H_EE E0 E0 (u₁ - u₂) hD hv
+  have hM0 : M.mulVec (Sum.elim (u₁ - u₂) w) = M.mulVec 0 := by
+    rw [Matrix.mulVec_zero]
+    have hzero : Sum.elim ((E0 - E0) • (u₁ - u₂)) (0 : E → ℂ) = 0 := by
+      ext x
+      cases x <;> simp
+    simpa [M, w, hzero] using hlift
+  have hinjM : Function.Injective M.mulVec := Matrix.mulVec_injective_iff_isUnit.mpr hH
+  have helim0 : Sum.elim (u₁ - u₂) w = 0 := hinjM hM0
+  funext r
+  have hr : (u₁ - u₂) r = 0 := by
+    have := congrFun helim0 (Sum.inl r)
+    simpa using this
+  exact sub_eq_zero.mp hr
+
+/-- **Unconditional Block Resolvent Restriction Identity**:
+Deduces `IsUnit (H_eff(E0) - E0 • 1)` automatically from `hD` and `hH` and equates the
+`R × R` upper-left block of `(H - E0 • 1)⁻¹` to `(H_eff(E0) - E0 • 1)⁻¹`. -/
+theorem block_resolvent_restriction_of_isUnit
+    (H_RR : Matrix R R ℂ) (H_RE : Matrix R E ℂ) (H_ER : Matrix E R ℂ) (H_EE : Matrix E E ℂ)
+    (E0 : ℂ)
+    (hD : IsUnit (H_EE - E0 • (1 : Matrix E E ℂ)))
+    (hH : IsUnit (Matrix.fromBlocks H_RR H_RE H_ER H_EE - E0 • (1 : Matrix (R ⊕ E) (R ⊕ E) ℂ))) :
+    ((Matrix.fromBlocks H_RR H_RE H_ER H_EE - E0 • (1 : Matrix (R ⊕ E) (R ⊕ E) ℂ))⁻¹).toBlocks₁₁ =
+      (schurHeff H_RR H_RE H_ER H_EE E0 - E0 • (1 : Matrix R R ℂ))⁻¹ :=
+  block_resolvent_restriction H_RR H_RE H_ER H_EE E0 hD hH
+    (isUnit_schurHeff_sub H_RR H_RE H_ER H_EE E0 hD hH)
+
 end SchurAlgebra
 
 section SpectralScarBound

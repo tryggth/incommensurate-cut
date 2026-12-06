@@ -1,39 +1,25 @@
-#![allow(dead_code)]
-#[path = "../round2/mod.rs"]
-mod round2;
-#[path = "../round3/mod.rs"]
-mod round3;
-#[path = "../round4/mod.rs"]
-mod round4;
-#[path = "../round5/mod.rs"]
-mod round5;
-#[path = "../round6/mod.rs"]
-mod round6;
-#[path = "../conj2/mod.rs"]
-mod conj2;
-#[path = "../conj2_r2/mod.rs"]
-mod conj2_r2;
-#[path = "../conj3/mod.rs"]
-mod conj3;
-
 use std::collections::HashMap;
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::time::Instant;
 
-use incommensurate_cut_experiment::group::WeightScheme;
-use serde::{Deserialize, Serialize};
-
-use conj2::propagator::CAYLEY_TAU;
-use conj2::weyl::{build_c3_uncut, build_c3_weyl, build_heis_weyl, InducedSparseGraph, WEYL_C};
-use conj2_r2::subriem::{build_c3_weyl_frac, build_p3_weyl_frac};
-use conj3::eth::{
+use incommensurate_cut_experiment::core::group::WeightScheme;
+use incommensurate_cut_experiment::core::io::{csv_escape, write_timing_json};
+use incommensurate_cut_experiment::part2_hydro::propagator::CAYLEY_TAU;
+use incommensurate_cut_experiment::part2_hydro::weyl::{
+    build_c3_uncut, build_c3_weyl, build_c3_weyl_frac, build_heis_weyl, build_p3_weyl_frac,
+    InducedSparseGraph, WEYL_C,
+};
+use incommensurate_cut_experiment::part3_eth::eth::{
     analyze_eth_observable, build_cell_fourier_diag_from_graph,
     build_normalized_cosine_obs_from_graph, build_psl_cut_gc, compute_verified_evd,
     normalize_real_obs, project_complex_diag_intensity_sq, project_real_diag_to_eig,
     EthObservableReport, DIAG_WINDOW_W, THOULESS_DPHI_PRIMARY,
 };
-use conj3::kubo::{analyze_kubo_mode, KuboModeReport, TrackAModeRef};
+use incommensurate_cut_experiment::part3_eth::kubo::{
+    analyze_kubo_mode, KuboModeReport, TrackAModeRef,
+};
+use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize)]
 struct Conj2MetricsPartial {
@@ -104,7 +90,6 @@ struct SystemEthReport {
     kubo_modes: Vec<KuboModeReport>,
     kubo_aniso_par_over_perp: Option<f64>,
     max_track_a_bridge_err: Option<f64>,
-    elapsed_seconds: f64,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -141,7 +126,6 @@ struct Conj3Metadata {
     thouless_dphi_primary: f64,
     weyl_composite_weights: [u64; 6],
     n_systems: usize,
-    total_wall_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -150,6 +134,13 @@ struct Conj3Output {
     systems: Vec<SystemEthReport>,
     scaling_fits: Vec<ScalingFitSummary>,
     thouless_thresholds: Vec<ThoulessThresholdRow>,
+}
+
+#[derive(Serialize)]
+struct Conj3Timings {
+    binary: String,
+    total_wall_seconds: f64,
+    system_seconds: Vec<(String, f64)>,
 }
 
 fn fit_power_law_decay(dims: &[usize], vals: &[f64]) -> (f64, f64) {
@@ -186,16 +177,16 @@ fn run_lattice_system(
     ell: u32,
     track_a_refs: &HashMap<(String, String, String), TrackAModeRef>,
     check_track_a_traj: bool,
-) -> SystemEthReport {
+) -> (SystemEthReport, f64) {
     let t0 = Instant::now();
     let evd = compute_verified_evd(graph);
     let dim = evd.dim();
     let phis = evd.phis();
     let bulk_lo = dim / 4;
     let bulk_hi = (3 * dim) / 4;
-    let bulk_mean_phase_spacing = (phis[bulk_hi - 1] - phis[bulk_lo]) / ((bulk_hi - bulk_lo - 1) as f64);
+    let bulk_mean_phase_spacing =
+        (phis[bulk_hi - 1] - phis[bulk_lo]) / ((bulk_hi - bulk_lo - 1) as f64);
 
-    // 1. ETH Diagnostics 1-3 on two normalized real Hermitian observables O_q.
     let eth_modes: Vec<(&str, [i32; 3])> = if graph.spatial_dim == 3 {
         vec![("O_q100", [1, 0, 0]), ("O_q111", [1, 1, 1])]
     } else {
@@ -211,7 +202,6 @@ fn run_lattice_system(
         eth_observables.push(rep);
     }
 
-    // 2. Diagnostic 4: Kubo / Poisson-Lorentzian bridge on all 4 complex cell-Fourier modes F_q.
     let kubo_specs: Vec<(&str, [i32; 3])> = if graph.spatial_dim == 3 {
         vec![
             ("q_100", [1, 0, 0]),
@@ -278,6 +268,7 @@ fn run_lattice_system(
         WeightScheme::Real => "Real",
     };
 
+    let elapsed = t0.elapsed().as_secs_f64();
     let report = SystemEthReport {
         run_id: run_id.to_string(),
         ladder: ladder.to_string(),
@@ -298,7 +289,6 @@ fn run_lattice_system(
         kubo_modes,
         kubo_aniso_par_over_perp,
         max_track_a_bridge_err: max_ta_err,
-        elapsed_seconds: t0.elapsed().as_secs_f64(),
     };
     drop(evd);
 
@@ -328,12 +318,12 @@ fn run_lattice_system(
         o0.sigma_eth_025_unbiased,
         aniso_str,
         ta_str,
-        report.elapsed_seconds
+        elapsed
     );
-    report
+    (report, elapsed)
 }
 
-fn run_psl17_control(run_id: &str, borel: bool, condition: &str) -> SystemEthReport {
+fn run_psl17_control(run_id: &str, borel: bool, condition: &str) -> (SystemEthReport, f64) {
     let t0 = Instant::now();
     let (graph, rhos, s_archs) = build_psl_cut_gc(17, borel, WeightScheme::Chiral);
     let evd = compute_verified_evd(&graph);
@@ -341,7 +331,8 @@ fn run_psl17_control(run_id: &str, borel: bool, condition: &str) -> SystemEthRep
     let phis = evd.phis();
     let bulk_lo = dim / 4;
     let bulk_hi = (3 * dim) / 4;
-    let bulk_mean_phase_spacing = (phis[bulk_hi - 1] - phis[bulk_lo]) / ((bulk_hi - bulk_lo - 1) as f64);
+    let bulk_mean_phase_spacing =
+        (phis[bulk_hi - 1] - phis[bulk_lo]) / ((bulk_hi - bulk_lo - 1) as f64);
 
     let raw_coset: Vec<f64> = rhos
         .iter()
@@ -361,6 +352,7 @@ fn run_psl17_control(run_id: &str, borel: bool, condition: &str) -> SystemEthRep
         eth_observables.push(rep);
     }
 
+    let elapsed = t0.elapsed().as_secs_f64();
     let report = SystemEthReport {
         run_id: run_id.to_string(),
         ladder: "PSL17_commensurate_control".to_string(),
@@ -381,7 +373,6 @@ fn run_psl17_control(run_id: &str, borel: bool, condition: &str) -> SystemEthRep
         kubo_modes: Vec::new(),
         kubo_aniso_par_over_perp: None,
         max_track_a_bridge_err: None,
-        elapsed_seconds: t0.elapsed().as_secs_f64(),
     };
     drop(evd);
 
@@ -400,10 +391,10 @@ fn run_psl17_control(run_id: &str, borel: bool, condition: &str) -> SystemEthRep
             o.ks_chi2_1,
             o.sigma_eth_025,
             o.sigma_eth_025_se_jack,
-            report.elapsed_seconds
+            elapsed
         );
     }
-    report
+    (report, elapsed)
 }
 
 fn write_summary_csv(path: &str, systems: &[SystemEthReport]) {
@@ -426,17 +417,17 @@ fn write_summary_csv(path: &str, systems: &[SystemEthReport]) {
             writeln!(
                 w,
                 "{},{},{},{},{},{},{},{},{},{:.6},{},{:.8e},{:.8e},{:.6},{:.8e},{:.8e},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.8e},{:.6},{:.6},{:.6},{:.6},{:.6},{},{},{}",
-                s.run_id,
-                s.ladder,
-                s.group_label,
-                s.cut_label,
-                s.condition,
-                s.scheme,
+                csv_escape(&s.run_id),
+                csv_escape(&s.ladder),
+                csv_escape(&s.group_label),
+                csv_escape(&s.cut_label),
+                csv_escape(&s.condition),
+                csv_escape(&s.scheme),
                 s.spatial_dim,
                 s.m,
                 s.dim_gc,
                 s.mean_degree,
-                o.obs_label,
+                csv_escape(&o.obs_label),
                 o.sigma_diag_sq,
                 o.sigma_diag_sq_unbiased,
                 o.max_diag_dev,
@@ -461,6 +452,7 @@ fn write_summary_csv(path: &str, systems: &[SystemEthReport]) {
             .unwrap();
         }
     }
+    w.flush().unwrap();
 }
 
 fn write_spectral_csv(path: &str, systems: &[SystemEthReport]) {
@@ -488,11 +480,11 @@ fn write_spectral_csv(path: &str, systems: &[SystemEthReport]) {
                 writeln!(
                     w,
                     "{},{},{},{},{},{},{:.6},{:.6},{:.6},{:.8e},{:.8e},{},{:.8},{},{:.6},{:.6},{}",
-                    s.run_id,
-                    s.group_label,
-                    s.condition,
-                    km.mode_label,
-                    b.grid_kind,
+                    csv_escape(&s.run_id),
+                    csv_escape(&s.group_label),
+                    csv_escape(&s.condition),
+                    csv_escape(&km.mode_label),
+                    csv_escape(&b.grid_kind),
                     b.bin_idx,
                     b.dphi_lo,
                     b.dphi_hi,
@@ -510,6 +502,7 @@ fn write_spectral_csv(path: &str, systems: &[SystemEthReport]) {
             }
         }
     }
+    w.flush().unwrap();
 }
 
 fn write_distributions_csv(path: &str, systems: &[SystemEthReport]) {
@@ -525,10 +518,10 @@ fn write_distributions_csv(path: &str, systems: &[SystemEthReport]) {
                 writeln!(
                     w,
                     "{},{},{},{},{},{:.4},{:.4},{:.4},{},{:.8e},{:.8e},{:.8e}",
-                    s.run_id,
-                    s.group_label,
-                    s.condition,
-                    o.obs_label,
+                    csv_escape(&s.run_id),
+                    csv_escape(&s.group_label),
+                    csv_escape(&s.condition),
+                    csv_escape(&o.obs_label),
                     b.bin_idx,
                     b.u_lo,
                     b.u_hi,
@@ -542,6 +535,7 @@ fn write_distributions_csv(path: &str, systems: &[SystemEthReport]) {
             }
         }
     }
+    w.flush().unwrap();
 }
 
 fn main() {
@@ -558,12 +552,18 @@ fn main() {
     println!("==========================================================================");
 
     let mut systems: Vec<SystemEthReport> = Vec::with_capacity(18);
+    let mut system_seconds: Vec<(String, f64)> = Vec::with_capacity(18);
+
+    let mut push_sys = |(r, t): (SystemEthReport, f64)| {
+        system_seconds.push((r.run_id.clone(), t));
+        systems.push(r);
+    };
 
     // 1. 3D Chiral Weyl Scaling Ladder (f_R = 3/4) + f_R = 5/8 + Heis_3(Z/16Z)
     println!("\n[1] 3D Chiral Weyl Scaling Ladder (f_R = 3/4), c3_12 (f_R = 5/8) & Heis_3(Z/16Z)");
     for m in [6u32, 8, 12] {
         let g = build_c3_weyl(m, WeightScheme::Chiral);
-        let rep = run_lattice_system(
+        push_sys(run_lattice_system(
             &format!("D_c3_{m}_weyl_f34_chiral"),
             "3d_chiral_weyl_f34",
             &g,
@@ -571,12 +571,11 @@ fn main() {
             2,
             &track_a_refs,
             m == 8 || m == 12,
-        );
-        systems.push(rep);
+        ));
     }
     {
         let g = build_c3_weyl_frac(12, 5, 8, WeightScheme::Chiral);
-        systems.push(run_lattice_system(
+        push_sys(run_lattice_system(
             "D_c3_12_weyl_f58_chiral",
             "3d_chiral_weyl_f58",
             &g,
@@ -588,7 +587,7 @@ fn main() {
     }
     {
         let g = build_heis_weyl(16, WeightScheme::Chiral);
-        systems.push(run_lattice_system(
+        push_sys(run_lattice_system(
             "D_heis16_weyl_f34_chiral",
             "heis3_chiral_weyl_f34",
             &g,
@@ -603,7 +602,7 @@ fn main() {
     println!("\n[2] 3D Real Weyl Scaling Ladder (GOE Control, f_R = 3/4)");
     for m in [6u32, 8, 12] {
         let g = build_c3_weyl(m, WeightScheme::Real);
-        let rep = run_lattice_system(
+        push_sys(run_lattice_system(
             &format!("C_c3_{m}_weyl_f34_real"),
             "3d_real_weyl_f34",
             &g,
@@ -611,15 +610,14 @@ fn main() {
             2,
             &track_a_refs,
             m == 8 || m == 12,
-        );
-        systems.push(rep);
+        ));
     }
 
     // 3. Uncut Crystal Controls (Bloch Conservation)
     println!("\n[3] Uncut Crystal Control (A_uncut_chiral)");
     for m in [8u32, 12] {
         let g = build_c3_uncut(m, WeightScheme::Chiral);
-        let rep = run_lattice_system(
+        push_sys(run_lattice_system(
             &format!("A_c3_{m}_uncut_chiral"),
             "3d_uncut_control",
             &g,
@@ -627,19 +625,31 @@ fn main() {
             2,
             &track_a_refs,
             true,
-        );
-        systems.push(rep);
+        ));
     }
 
     // 4. Commensurate Subgroup Control: PSL(2, F_17) Borel R_alg vs Incommensurate R_inc
     println!("\n[4] Commensurate Subgroup Control: PSL(2, F_17) Borel R_alg vs Incommensurate R_inc");
-    systems.push(run_psl17_control("B_psl17_borel_chiral", true, "B_borel_psl17"));
-    systems.push(run_psl17_control("D_psl17_inc_chiral", false, "D_inc_psl17"));
+    push_sys(run_psl17_control(
+        "B_psl17_borel_chiral",
+        true,
+        "B_borel_psl17",
+    ));
+    push_sys(run_psl17_control(
+        "D_psl17_inc_chiral",
+        false,
+        "D_inc_psl17",
+    ));
 
     // 5. 2D Localized Weyl Ladder (f_R = 5/8, ell = 2): p3_16, p3_24, p3_32 (Real & Chiral)
     println!("\n[5] 2D Localized Weyl Ladder (f_R = 5/8, ell = 2): p3_16, p3_24, p3_32");
     for (scheme, tag, cond, ladder) in [
-        (WeightScheme::Real, "real", "B_2d_weyl_f58_real", "2d_real_weyl_f58"),
+        (
+            WeightScheme::Real,
+            "real",
+            "B_2d_weyl_f58_real",
+            "2d_real_weyl_f58",
+        ),
         (
             WeightScheme::Chiral,
             "chiral",
@@ -649,7 +659,7 @@ fn main() {
     ] {
         for m in [16u32, 24, 32] {
             let g = build_p3_weyl_frac(m, 5, 8, scheme);
-            systems.push(run_lattice_system(
+            push_sys(run_lattice_system(
                 &format!("B_p3_{m}_weyl_f58_{tag}"),
                 ladder,
                 &g,
@@ -661,7 +671,7 @@ fn main() {
         }
     }
 
-    // Compute finite-size scaling exponents gamma_diag across all 4 ladders.
+    // Finite-size scaling exponents gamma_diag across all 4 ladders.
     let mut scaling_fits = Vec::new();
     let ladder_specs = [
         ("3d_chiral_weyl_f34", ["O_q100", "O_q111"]),
@@ -696,7 +706,7 @@ fn main() {
         }
     }
 
-    // Export Kubo Poisson-Lorentzian & Thouless threshold summary table (for Conjecture 4).
+    // Kubo Poisson-Lorentzian & Thouless threshold summary table.
     println!("\n[KUBO & THOULESS] Poisson-Lorentzian Bridge vs Track A & SO(3) Spectral Isotropy:");
     let mut thouless_thresholds = Vec::new();
     for s in &systems {
@@ -718,7 +728,10 @@ fn main() {
                 d_eth_eff: km.d_eth_eff,
                 r2_eth_fit: km.r2_eth_fit,
             });
-            if s.run_id.contains("c3_12") || s.run_id.contains("c3_8_weyl") || s.run_id.contains("heis16") {
+            if s.run_id.contains("c3_12")
+                || s.run_id.contains("c3_8_weyl")
+                || s.run_id.contains("heis16")
+            {
                 let ta_g = km
                     .track_a_gamma
                     .map(|v| format!("{v:.5}"))
@@ -751,14 +764,14 @@ fn main() {
     let total_wall = t_global.elapsed().as_secs_f64();
     let out = Conj3Output {
         metadata: Conj3Metadata {
-            experiment_name: "Conjecture 3 (Round 1): Deterministic ETH & Poisson-Lorentzian Bridge".to_string(),
+            experiment_name:
+                "Conjecture 3 (Round 1): Deterministic ETH & Poisson-Lorentzian Bridge".to_string(),
             cayley_tau: CAYLEY_TAU,
             cell_ell: 2,
             diag_window_w: DIAG_WINDOW_W,
             thouless_dphi_primary: THOULESS_DPHI_PRIMARY,
             weyl_composite_weights: WEYL_C,
             n_systems: systems.len(),
-            total_wall_seconds: total_wall,
         },
         systems,
         scaling_fits,
@@ -771,11 +784,21 @@ fn main() {
     write_spectral_csv("results/conj3_round1_spectral_functions.csv", &out.systems);
     write_distributions_csv("results/conj3_round1_distributions.csv", &out.systems);
 
+    write_timing_json(
+        "conj3_round1",
+        &Conj3Timings {
+            binary: "conj3_round1".to_string(),
+            total_wall_seconds: total_wall,
+            system_seconds,
+        },
+    );
+
     println!("\n==========================================================================");
     println!(
         "  CONJECTURE 3 (ROUND 1) COMPLETE: {} systems in {:.2} s",
         out.metadata.n_systems, total_wall
     );
     println!("  Saved results/conj3_round1_{{metrics.json,summary.csv,spectral_functions.csv,distributions.csv}}");
+    println!("  Saved logs/timings/conj3_round1.json");
     println!("==========================================================================");
 }

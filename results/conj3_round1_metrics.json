@@ -13,8 +13,7 @@
       77,
       91
     ],
-    "n_systems": 18,
-    "total_wall_seconds": 293.17128833
+    "n_systems": 18
   },
   "systems": [
     {
@@ -4646,8 +4645,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": 0.9326969291750881,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 0.230279622
+      "max_track_a_bridge_err": null
     },
     {
       "run_id": "D_c3_8_weyl_f34_chiral",
@@ -9278,8 +9276,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": 0.9340590147284098,
-      "max_track_a_bridge_err": 4.85722573273506e-16,
-      "elapsed_seconds": 1.057536212
+      "max_track_a_bridge_err": 4.85722573273506e-16
     },
     {
       "run_id": "D_c3_12_weyl_f34_chiral",
@@ -13910,8 +13907,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": 1.0987943259667046,
-      "max_track_a_bridge_err": 1.3322676295501878e-15,
-      "elapsed_seconds": 50.800668324
+      "max_track_a_bridge_err": 1.3322676295501878e-15
     },
     {
       "run_id": "D_c3_12_weyl_f58_chiral",
@@ -18542,8 +18538,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": 1.3285637540172253,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 32.246153502
+      "max_track_a_bridge_err": null
     },
     {
       "run_id": "D_heis16_weyl_f34_chiral",
@@ -23174,8 +23169,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": 3.0533577119625677,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 28.095435185
+      "max_track_a_bridge_err": null
     },
     {
       "run_id": "C_c3_6_weyl_f34_real",
@@ -27806,8 +27800,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": 1.0840237941892223,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 0.162828828
+      "max_track_a_bridge_err": null
     },
     {
       "run_id": "C_c3_8_weyl_f34_real",
@@ -32438,8 +32431,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": 1.128511366362611,
-      "max_track_a_bridge_err": 2.498001805406602e-16,
-      "elapsed_seconds": 1.06949757
+      "max_track_a_bridge_err": 2.498001805406602e-16
     },
     {
       "run_id": "C_c3_12_weyl_f34_real",
@@ -37070,8 +37062,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": 1.2688896624790045,
-      "max_track_a_bridge_err": 1.6653345369377348e-15,
-      "elapsed_seconds": 27.030885638
+      "max_track_a_bridge_err": 1.6653345369377348e-15
     },
     {
       "run_id": "A_c3_8_uncut_chiral",
@@ -41702,8 +41693,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": 0.6473945029003324,
-      "max_track_a_bridge_err": 3.615163723935666e-15,
-      "elapsed_seconds": 4.420375642
+      "max_track_a_bridge_err": 3.615163723935666e-15
     },
     {
       "run_id": "A_c3_12_uncut_chiral",
@@ -46334,8 +46324,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": 0.7000729084107699,
-      "max_track_a_bridge_err": 2.96637714392034e-15,
-      "elapsed_seconds": 134.001880488
+      "max_track_a_bridge_err": 2.96637714392034e-15
     },
     {
       "run_id": "B_psl17_borel_chiral",
@@ -47433,8 +47422,7 @@
       ],
       "kubo_modes": [],
       "kubo_aniso_par_over_perp": null,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 0.346309789
+      "max_track_a_bridge_err": null
     },
     {
       "run_id": "D_psl17_inc_chiral",
@@ -48532,8 +48520,7 @@
       ],
       "kubo_modes": [],
       "kubo_aniso_par_over_perp": null,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 1.721633642
+      "max_track_a_bridge_err": null
     },
     {
       "run_id": "B_p3_16_weyl_f58_real",
@@ -53164,8 +53151,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": null,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 0.138724987
+      "max_track_a_bridge_err": null
     },
     {
       "run_id": "B_p3_24_weyl_f58_real",
@@ -57796,8 +57782,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": null,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 0.656317663
+      "max_track_a_bridge_err": null
     },
     {
       "run_id": "B_p3_32_weyl_f58_real",
@@ -62428,8 +62413,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": null,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 2.916910858
+      "max_track_a_bridge_err": null
     },
     {
       "run_id": "B_p3_16_weyl_f58_chiral",
@@ -67060,8 +67044,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": null,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 0.18657962
+      "max_track_a_bridge_err": null
     },
     {
       "run_id": "B_p3_24_weyl_f58_chiral",
@@ -71692,8 +71675,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": null,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 1.354014828
+      "max_track_a_bridge_err": null
     },
     {
       "run_id": "B_p3_32_weyl_f58_chiral",
@@ -76324,8 +76306,7 @@
         }
       ],
       "kubo_aniso_par_over_perp": null,
-      "max_track_a_bridge_err": null,
-      "elapsed_seconds": 6.627127742
+      "max_track_a_bridge_err": null
     }
   ],
   "scaling_fits": [

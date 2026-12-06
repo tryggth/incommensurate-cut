@@ -1,44 +1,32 @@
-#[allow(dead_code)]
-#[path = "../round2/mod.rs"]
-mod round2;
-
-#[allow(dead_code)]
-#[path = "../round3/mod.rs"]
-mod round3;
-
-#[allow(dead_code)]
-#[path = "../round4/mod.rs"]
-mod round4;
-
-#[allow(dead_code)]
-#[path = "../round5/mod.rs"]
-mod round5;
-
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::time::Instant;
 
-use incommensurate_cut_experiment::group::{
-    algebraic_borel_cut, incommensurate_cut, CutPartition, GenId, PslGraph, WeightScheme,
+use incommensurate_cut_experiment::core::crystal::{heis_cut, p3_cut, Heis3Graph, P3Graph};
+use incommensurate_cut_experiment::core::group::{
+    algebraic_borel_cut, composite_cut_psl, composite_cut_ring, incommensurate_cut,
+    sl2_ring_label, CompositeRingGraph, GenId, PslGraph, WeightScheme,
 };
-use incommensurate_cut_experiment::schur::{E0_SHIFT, MAX_SOLVER_RESIDUAL};
-use incommensurate_cut_experiment::stats::{
+use incommensurate_cut_experiment::core::io::{csv_escape, write_timing_json};
+use incommensurate_cut_experiment::core::linalg::{
+    full_bulk_eigenvalues_neighbors, E0_SHIFT, MAX_SOLVER_RESIDUAL,
+};
+use incommensurate_cut_experiment::core::partition::CutPartition;
+use incommensurate_cut_experiment::core::stats::{
     compute_gap_ratio_stats, GapRatioStats, R_GOE, R_GUE, R_POISSON, SIGMA2_SLOPE_GOE,
     SIGMA2_SLOPE_GUE,
 };
-use round2::composite::{composite_cut_psl, composite_cut_ring, CompositeRingGraph};
-use round2::long_range::{
+use incommensurate_cut_experiment::part1_spectral::dirichlet::{
+    audit_cut_topology, run_dirichlet_subgraph, CutTopologyAudit, DirichletOperatorReport,
+};
+use incommensurate_cut_experiment::part1_spectral::eigen_stats::EigenVectorStats;
+use incommensurate_cut_experiment::part1_spectral::fold_r5::{
+    run_round5_schur_fold, Round5FoldTimings, Round5OperatorReport, Round5SchurFoldReport,
+};
+use incommensurate_cut_experiment::part1_spectral::long_range::{
     rk_benchmarks, w_benchmarks, LongRangeStats, RkBenchmarkPoint, WBenchmarkPoint, W_FIT_K_MAX,
     W_FIT_K_MIN, W_K_MAX,
 };
-use round3::eigen_stats::EigenVectorStats;
-use round5::amenable::{
-    full_bulk_eigenvalues_from_neighbors, heis_cut, p3_cut, Heis3Graph, P3Graph,
-};
-use round5::dirichlet::{
-    audit_cut_topology, run_dirichlet_subgraph, CutTopologyAudit, DirichletOperatorReport,
-};
-use round5::fold_r5::{run_round5_schur_fold, Round5OperatorReport, Round5SchurFoldReport};
 use serde::Serialize;
 
 #[derive(Serialize)]
@@ -60,7 +48,6 @@ struct Round5Metadata {
     slope_w_gue: f64,
     w_benchmarks: Vec<WBenchmarkPoint>,
     rk_benchmarks: Vec<RkBenchmarkPoint>,
-    total_wall_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -71,7 +58,6 @@ struct ClosedBulkEntry {
     condition: String,
     n: usize,
     gap_stats: GapRatioStats,
-    elapsed_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -95,6 +81,23 @@ struct Round5Output {
     entries: Vec<Round5Entry>,
 }
 
+#[derive(Serialize)]
+struct Round5EntryTiming {
+    group_label: String,
+    condition: String,
+    dirichlet_gc_seconds: f64,
+    dirichlet_2core_seconds: Option<f64>,
+    schur_fold: Option<Round5FoldTimings>,
+}
+
+#[derive(Serialize)]
+struct Round5Timings {
+    binary: String,
+    total_wall_seconds: f64,
+    closed_bulk_seconds: Vec<(String, String, f64)>,
+    entries: Vec<Round5EntryTiming>,
+}
+
 fn fmt_lr_short(lr_opt: &Option<LongRangeStats>) -> String {
     if let Some(lr) = lr_opt {
         let w10 = &lr.w_points[9];
@@ -102,19 +105,26 @@ fn fmt_lr_short(lr_opt: &Option<LongRangeStats>) -> String {
         let r8 = lr.rk_points[7].mean_r_theta;
         format!(
             "W10={:.3}±{:.3} sl={:.4}±{:.4} (raw={:.4}, R2={:.3}) r(4,8)=({:.4},{:.4})",
-            w10.w_theta, w10.se_jack_w_theta, lr.slope_w, lr.se_jack_slope_w, lr.slope_w_raw, lr.r2_w, r4, r8
+            w10.w_theta,
+            w10.se_jack_w_theta,
+            lr.slope_w,
+            lr.se_jack_slope_w,
+            lr.slope_w_raw,
+            lr.r2_w,
+            r4,
+            r8
         )
     } else {
         "long_range=N/A".to_string()
     }
 }
 
-fn print_dirichlet_line(group: &str, cond: &str, rep: &DirichletOperatorReport) {
+fn print_dirichlet_line(group: &str, cond: &str, rep: &DirichletOperatorReport, elapsed_s: f64) {
     let gs = &rep.gap_stats;
     let ngs = &rep.nonnull_gap_stats;
     let es = &rep.eigen_stats;
     println!(
-        "  {:17} | {:12} | {:10} | D={:4} null={:3} deg={:.4} | <r>={:.5}±{:.5} (nn={:.5}) | {} | I2={:.4}±{:.4} I3={:6.2} dS={:.4} KS(U/O)=({:.4}/{:.4}) Q_T={:.5} | evd=({:.1e},{:.1e}) | t={:.2}s",
+        "  {:18} | {:12} | {:10} | D={:4} null={:3} deg={:.4} | <r>={:.5}±{:.5} (nn={:.5}) | {} | I2={:.4}±{:.4} I3={:6.2} dS={:.4} KS(U/O)=({:.4}/{:.4}) Q_T={:.5} | evd=({:.1e},{:.1e}) | t={:.2}s",
         group,
         cond,
         rep.operator_name,
@@ -134,11 +144,11 @@ fn print_dirichlet_line(group: &str, cond: &str, rep: &DirichletOperatorReport) 
         es.q_t_mean,
         rep.evd_recon_res,
         rep.evd_ortho_err,
-        rep.evd_and_analysis_seconds,
+        elapsed_s,
     );
 }
 
-fn print_schur_op_line(group: &str, cond: &str, rep: &Round5OperatorReport) {
+fn print_schur_op_line(group: &str, cond: &str, rep: &Round5OperatorReport, elapsed_s: f64) {
     let gs = &rep.gap_stats;
     let es = &rep.eigen_stats;
     let gdeg_str = rep
@@ -147,7 +157,7 @@ fn print_schur_op_line(group: &str, cond: &str, rep: &Round5OperatorReport) {
         .map(|d| format!("G_deg={:.4}", d.g_deg))
         .unwrap_or_else(|| "G_deg=N/A  ".to_string());
     println!(
-        "  {:17} | {:12} | {:10} | D={:4} null={:3} deg={:.4} | <r>={:.5}±{:.5}             | {} | I2={:.4}±{:.4} I3={:6.2} dS={:.4} KS(U/O)=({:.4}/{:.4}) Q_T={:.5} {} | evd=({:.1e},{:.1e}) | t={:.2}s",
+        "  {:18} | {:12} | {:10} | D={:4} null={:3} deg={:.4} | <r>={:.5}±{:.5}             | {} | I2={:.4}±{:.4} I3={:6.2} dS={:.4} KS(U/O)=({:.4}/{:.4}) Q_T={:.5} {} | evd=({:.1e},{:.1e}) | t={:.2}s",
         group,
         cond,
         rep.operator_name,
@@ -167,10 +177,11 @@ fn print_schur_op_line(group: &str, cond: &str, rep: &Round5OperatorReport) {
         gdeg_str,
         rep.evd_recon_res,
         rep.evd_ortho_err,
-        rep.evd_and_analysis_seconds,
+        elapsed_s,
     );
 }
 
+#[allow(clippy::too_many_arguments)]
 fn run_entry(
     track: &str,
     group_label: &str,
@@ -184,7 +195,7 @@ fn run_entry(
     run_2core: bool,
     run_schur: bool,
     rk_bench: &[RkBenchmarkPoint],
-) -> Round5Entry {
+) -> (Round5Entry, Round5EntryTiming) {
     let topo = audit_cut_topology(neighbors, cut);
     println!(
         "  [{} | {:12}] M={:4}, M_gc={:4}, M_2core={:4}, comps={:3}, deg0={:3}, deg1={:3}",
@@ -198,7 +209,7 @@ fn run_entry(
         topo.deg1_leaf_count
     );
 
-    let dirichlet_gc = run_dirichlet_subgraph(
+    let (dirichlet_gc, t_gc) = run_dirichlet_subgraph(
         "H_RR_gc",
         neighbors,
         cut,
@@ -207,10 +218,10 @@ fn run_entry(
         compute_long_range,
         rk_bench,
     );
-    print_dirichlet_line(group_label, condition, &dirichlet_gc);
+    print_dirichlet_line(group_label, condition, &dirichlet_gc, t_gc);
 
-    let dirichlet_2core = if run_2core {
-        let rep2 = run_dirichlet_subgraph(
+    let (dirichlet_2core, t_2core) = if run_2core {
+        let (rep2, t2) = run_dirichlet_subgraph(
             "H_RR_2core",
             neighbors,
             cut,
@@ -219,27 +230,27 @@ fn run_entry(
             compute_long_range,
             rk_bench,
         );
-        print_dirichlet_line(group_label, condition, &rep2);
-        Some(rep2)
+        print_dirichlet_line(group_label, condition, &rep2, t2);
+        (Some(rep2), Some(t2))
     } else {
-        None
+        (None, None)
     };
 
-    let schur_fold = if run_schur {
-        let sf = run_round5_schur_fold(neighbors, cut, scheme, compute_long_range, rk_bench);
+    let (schur_fold, sf_timing) = if run_schur {
+        let (sf, st) = run_round5_schur_fold(neighbors, cut, scheme, compute_long_range, rk_bench);
         println!(
             "    Schur fold: B={:4}, cut_edges={:5}, d_cut={:?}, solver_res={:.2e} (factor/solve {:.2}s)",
-            sf.boundary_dr, sf.cut_edges, sf.d_cut_counts, sf.solver_rel_residual, sf.factor_solve_seconds
+            sf.boundary_dr, sf.cut_edges, sf.d_cut_counts, sf.solver_rel_residual, st.factor_solve_seconds
         );
-        print_schur_op_line(group_label, condition, &sf.sigma_raw);
-        print_schur_op_line(group_label, condition, &sf.sigma_diag);
-        print_schur_op_line(group_label, condition, &sf.h_eff);
-        Some(sf)
+        print_schur_op_line(group_label, condition, &sf.sigma_raw, st.sigma_raw_seconds);
+        print_schur_op_line(group_label, condition, &sf.sigma_diag, st.sigma_diag_seconds);
+        print_schur_op_line(group_label, condition, &sf.h_eff, st.h_eff_seconds);
+        (Some(sf), Some(st))
     } else {
-        None
+        (None, None)
     };
 
-    Round5Entry {
+    let entry = Round5Entry {
         track: track.to_string(),
         group_label: group_label.to_string(),
         modulus,
@@ -250,9 +261,18 @@ fn run_entry(
         dirichlet_gc,
         dirichlet_2core,
         schur_fold,
-    }
+    };
+    let timing = Round5EntryTiming {
+        group_label: group_label.to_string(),
+        condition: condition.to_string(),
+        dirichlet_gc_seconds: t_gc,
+        dirichlet_2core_seconds: t_2core,
+        schur_fold: sf_timing,
+    };
+    (entry, timing)
 }
 
+#[allow(clippy::too_many_arguments)]
 fn write_summary_op_row(
     w: &mut BufWriter<File>,
     e: &Round5Entry,
@@ -269,7 +289,8 @@ fn write_summary_op_row(
 ) {
     let sres = solver_res.map(|v| format!("{v:.6e}")).unwrap_or_default();
     let gdeg = g_deg_opt.map(|v| format!("{v:.6}")).unwrap_or_default();
-    let (w2, w6, w10, w10_se, sl, sl_se, r2w, sl_raw, sl_raw_se, r4, r8) = if let Some(lr) = lr_opt {
+    let (w2, w6, w10, w10_se, sl, sl_se, r2w, sl_raw, sl_raw_se, r4, r8) = if let Some(lr) = lr_opt
+    {
         (
             format!("{:.6}", lr.w_points[1].w_theta),
             format!("{:.6}", lr.w_points[5].w_theta),
@@ -306,11 +327,11 @@ fn write_summary_op_row(
     writeln!(
         w,
         "{},{},{},{},{},{},{},{},{},{},{},{},{},{},{:.6e},{:.6e},{},{},{},{:.6},{:.8},{:.8},{:.8},{},{},{},{},{},{},{},{},{},{},{},{:.6},{:.6},{},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{}",
-        e.track,
-        e.group_label,
+        csv_escape(&e.track),
+        csv_escape(&e.group_label),
         e.modulus,
-        e.condition,
-        op_name,
+        csv_escape(&e.condition),
+        csv_escape(op_name),
         e.n,
         e.m,
         e.topology.m_gc,
@@ -372,11 +393,11 @@ fn write_w_curve_rows(
             writeln!(
                 w,
                 "{},{},{},{},{},{},{},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8}",
-                e.track,
-                e.group_label,
+                csv_escape(&e.track),
+                csv_escape(&e.group_label),
                 e.modulus,
-                e.condition,
-                op_name,
+                csv_escape(&e.condition),
+                csv_escape(op_name),
                 pt.k,
                 pt.n_stencils,
                 pt.w_theta,
@@ -475,7 +496,6 @@ fn export_csvs(entries: &[Round5Entry], w_bench: &[WBenchmarkPoint]) {
 fn main() {
     let t_wall = Instant::now();
     fs::create_dir_all("results").expect("Failed to create results/");
-    fs::create_dir_all("logs").expect("Failed to create logs/");
 
     let w_bench = w_benchmarks();
     let rk_bench = rk_benchmarks();
@@ -489,11 +509,16 @@ fn main() {
     println!("==========================================================================================================================================");
 
     let mut closed_bulk: Vec<ClosedBulkEntry> = Vec::new();
+    let mut closed_bulk_timings: Vec<(String, String, f64)> = Vec::new();
     let mut entries: Vec<Round5Entry> = Vec::new();
+    let mut entry_timings: Vec<Round5EntryTiming> = Vec::new();
 
-    // =========================================================================
-    // BLOCK 1: CONTROL E — BARE DIRICHLET H_RR_gc (& H_RR_2core) ON TRACK 1
-    // =========================================================================
+    let mut push_entry = |(e, t): (Round5Entry, Round5EntryTiming)| {
+        entries.push(e);
+        entry_timings.push(t);
+    };
+
+    // BLOCK 1: CONTROL E ON TRACK 1
     println!("\n=== BLOCK 1: Control E — Bare Dirichlet H_RR_gc on Track 1 PSL(2, F_q) ===");
     let primes = [13u32, 17, 19, 23];
     for &q in &primes {
@@ -503,7 +528,7 @@ fn main() {
         println!("\n--- Prime q = {q} (N = {n}, M = {}) ---", n / 2);
 
         let cut_alg = algebraic_borel_cut(&g);
-        entries.push(run_entry(
+        push_entry(run_entry(
             "control_e_track1",
             &label,
             q,
@@ -520,7 +545,7 @@ fn main() {
 
         let cut_inc = incommensurate_cut(&g);
         let do_2core = q == 23;
-        entries.push(run_entry(
+        push_entry(run_entry(
             "control_e_track1",
             &label,
             q,
@@ -534,7 +559,7 @@ fn main() {
             false,
             &rk_bench,
         ));
-        entries.push(run_entry(
+        push_entry(run_entry(
             "control_e_track1",
             &label,
             q,
@@ -551,7 +576,7 @@ fn main() {
 
         if q == 23 {
             let cut_comp = composite_cut_psl(&g);
-            entries.push(run_entry(
+            push_entry(run_entry(
                 "control_e_track1_comp_key",
                 &label,
                 q,
@@ -565,7 +590,7 @@ fn main() {
                 false,
                 &rk_bench,
             ));
-            entries.push(run_entry(
+            push_entry(run_entry(
                 "control_e_track1_comp_key",
                 &label,
                 q,
@@ -582,15 +607,13 @@ fn main() {
         }
     }
 
-    // =========================================================================
-    // BLOCK 2: CONTROL E ON TRACK 2 (m=16,20,24) + FULL SCALING EXTENSION AT m=28
-    // =========================================================================
+    // BLOCK 2: CONTROL E ON TRACK 2 + FULL SCALING EXTENSION AT m=28
     println!("\n=== BLOCK 2: Track 2 SL(2, Z/mZ)/{{+-I}} — Control E (m=16..28) & Full Schur Extension (m=28) ===");
     let track2_moduli = [16u32, 20, 24, 28];
     for &m_mod in &track2_moduli {
         let g = CompositeRingGraph::new(m_mod);
         let n = g.n();
-        let label = format!("SL(2,Z/{m_mod}Z)/{{+-I}}");
+        let label = sl2_ring_label(m_mod);
         let cut = composite_cut_ring(&g);
         let do_2core = m_mod == 24 || m_mod == 28;
         let do_schur = m_mod == 28;
@@ -600,11 +623,11 @@ fn main() {
             "control_e_track2"
         };
         println!(
-            "\n--- Composite Modulus m = {m_mod} (N = {n}, M = {}, schur={do_schur}, 2core={do_2core}) ---",
+            "\n--- Composite Modulus m = {m_mod} ({label}, N = {n}, M = {}, schur={do_schur}, 2core={do_2core}) ---",
             n / 2
         );
 
-        entries.push(run_entry(
+        push_entry(run_entry(
             track_name,
             &label,
             m_mod,
@@ -618,7 +641,7 @@ fn main() {
             do_schur,
             &rk_bench,
         ));
-        entries.push(run_entry(
+        push_entry(run_entry(
             track_name,
             &label,
             m_mod,
@@ -634,9 +657,7 @@ fn main() {
         ));
     }
 
-    // =========================================================================
-    // BLOCK 3A: CONTROL F — AMENABLE 2D WALLPAPER GROUP p3_m (m in {20,28,36,44})
-    // =========================================================================
+    // BLOCK 3A: CONTROL F — 2D p3_m
     println!("\n=== BLOCK 3A: Control F — Amenable 2D Wallpaper Group p3_m = (Z/mZ)^2 x| C_3 ===");
     let p3_moduli = [20u32, 28, 36, 44];
     for &m_mod in &p3_moduli {
@@ -647,12 +668,13 @@ fn main() {
         println!("\n--- Amenable p3_{m_mod} (N = {n}, M = {}) ---", n / 2);
 
         if m_mod <= 36 {
-            let bulk = full_bulk_eigenvalues_from_neighbors(&g.neighbors, WeightScheme::Chiral);
+            let bulk = full_bulk_eigenvalues_neighbors(&g.neighbors, WeightScheme::Chiral);
             let (gs, _) = compute_gap_ratio_stats(&bulk.eigenvalues, false);
             println!(
-                "  {:17} | {:12} | Closed H   | N={:4} null={:3} deg={:.4} | <r>={:.5}±{:.5} | t={:.2}s",
+                "  {:18} | {:12} | Closed H   | N={:4} null={:3} deg={:.4} | <r>={:.5}±{:.5} | t={:.2}s",
                 label, "A_p3", n, gs.null_kernel_count, gs.degeneracy_fraction, gs.mean_r, gs.se_jack, bulk.solve_seconds
             );
+            closed_bulk_timings.push((label.clone(), "A_p3".to_string(), bulk.solve_seconds));
             closed_bulk.push(ClosedBulkEntry {
                 track: "control_f_p3".to_string(),
                 group_label: label.clone(),
@@ -660,11 +682,10 @@ fn main() {
                 condition: "A_p3".to_string(),
                 n,
                 gap_stats: gs,
-                elapsed_seconds: bulk.solve_seconds,
             });
         }
 
-        entries.push(run_entry(
+        push_entry(run_entry(
             "control_f_p3",
             &label,
             m_mod,
@@ -678,7 +699,7 @@ fn main() {
             true,
             &rk_bench,
         ));
-        entries.push(run_entry(
+        push_entry(run_entry(
             "control_f_p3",
             &label,
             m_mod,
@@ -694,9 +715,7 @@ fn main() {
         ));
     }
 
-    // =========================================================================
-    // BLOCK 3B: CONTROL F — AMENABLE 3D NILPOTENT Heis_3(Z/mZ) (m in {12, 16})
-    // =========================================================================
+    // BLOCK 3B: CONTROL F — 3D NILPOTENT Heis_3(Z/mZ)
     println!("\n=== BLOCK 3B: Control F — Amenable 3D Nilpotent Heisenberg Group Heis_3(Z/mZ) ===");
     let heis_moduli = [12u32, 16];
     for &m_mod in &heis_moduli {
@@ -707,12 +726,13 @@ fn main() {
         println!("\n--- Amenable {label} (N = {n}, M = {}) ---", n / 2);
 
         if m_mod == 12 {
-            let bulk = full_bulk_eigenvalues_from_neighbors(&g.neighbors, WeightScheme::Chiral);
+            let bulk = full_bulk_eigenvalues_neighbors(&g.neighbors, WeightScheme::Chiral);
             let (gs, _) = compute_gap_ratio_stats(&bulk.eigenvalues, false);
             println!(
-                "  {:17} | {:12} | Closed H   | N={:4} null={:3} deg={:.4} | <r>={:.5}±{:.5} | t={:.2}s",
+                "  {:18} | {:12} | Closed H   | N={:4} null={:3} deg={:.4} | <r>={:.5}±{:.5} | t={:.2}s",
                 label, "A_heis", n, gs.null_kernel_count, gs.degeneracy_fraction, gs.mean_r, gs.se_jack, bulk.solve_seconds
             );
+            closed_bulk_timings.push((label.clone(), "A_heis".to_string(), bulk.solve_seconds));
             closed_bulk.push(ClosedBulkEntry {
                 track: "control_f_heis".to_string(),
                 group_label: label.clone(),
@@ -720,11 +740,10 @@ fn main() {
                 condition: "A_heis".to_string(),
                 n,
                 gap_stats: gs,
-                elapsed_seconds: bulk.solve_seconds,
             });
         }
 
-        entries.push(run_entry(
+        push_entry(run_entry(
             "control_f_heis",
             &label,
             m_mod,
@@ -738,7 +757,7 @@ fn main() {
             true,
             &rk_bench,
         ));
-        entries.push(run_entry(
+        push_entry(run_entry(
             "control_f_heis",
             &label,
             m_mod,
@@ -759,7 +778,9 @@ fn main() {
 
     let output = Round5Output {
         metadata: Round5Metadata {
-            experiment_name: "Incommensurate-Cut Conjecture (Conjecture 1) — Round 5 Peer-Review Controls & Scaling Extension".to_string(),
+            experiment_name:
+                "Incommensurate-Cut Conjecture (Conjecture 1) — Round 5 Peer-Review Controls & Scaling Extension"
+                    .to_string(),
             control_e_primes: primes.to_vec(),
             track2_moduli: track2_moduli.to_vec(),
             p3_moduli: p3_moduli.to_vec(),
@@ -776,7 +797,6 @@ fn main() {
             slope_w_gue: SIGMA2_SLOPE_GUE,
             w_benchmarks: w_bench,
             rk_benchmarks: rk_bench,
-            total_wall_seconds,
         },
         closed_bulk,
         entries,
@@ -785,10 +805,21 @@ fn main() {
     let json_file = File::create("results/round5_metrics.json").unwrap();
     serde_json::to_writer_pretty(BufWriter::new(json_file), &output).unwrap();
 
+    write_timing_json(
+        "round5",
+        &Round5Timings {
+            binary: "round5".to_string(),
+            total_wall_seconds,
+            closed_bulk_seconds: closed_bulk_timings,
+            entries: entry_timings,
+        },
+    );
+
     println!("\n==========================================================================================================================================");
     println!("Round 5 complete in {:.2}s.", total_wall_seconds);
     println!("Saved: results/round5_metrics.json");
     println!("Saved: results/round5_summary.csv");
     println!("Saved: results/round5_W_curves.csv");
+    println!("Saved: logs/timings/round5.json");
     println!("==========================================================================================================================================");
 }

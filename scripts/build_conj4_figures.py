@@ -28,7 +28,7 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import numpy as np
 
-ROOT = Path("/home/tryggth2009/prob-graph")
+ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 FIGS = ROOT / "figures"
 FIGS.mkdir(parents=True, exist_ok=True)

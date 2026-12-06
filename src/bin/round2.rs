@@ -1,25 +1,24 @@
-#[allow(dead_code)]
-#[path = "../round2/mod.rs"]
-mod round2;
-
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::path::Path;
 use std::time::Instant;
 
-use incommensurate_cut_experiment::group::{incommensurate_cut, PslGraph, WeightScheme};
-use incommensurate_cut_experiment::schur::{
-    schur_fold_and_eigenvalues, E0_SHIFT, MAX_SOLVER_RESIDUAL,
+use incommensurate_cut_experiment::core::group::{
+    composite_cut_psl, composite_cut_ring, incommensurate_cut, sl2_ring_label, CompositeRingGraph,
+    PslGraph, WeightScheme,
 };
-use incommensurate_cut_experiment::stats::{
+use incommensurate_cut_experiment::core::io::{
+    csv_escape, fmt_opt_f64, fmt_opt_sci, write_timing_json,
+};
+use incommensurate_cut_experiment::core::linalg::{
+    full_bulk_eigenvalues_neighbors, schur_fold_eigenvalues_neighbors, SchurFoldResult, E0_SHIFT,
+    MAX_SOLVER_RESIDUAL,
+};
+use incommensurate_cut_experiment::core::stats::{
     compute_gap_ratio_stats, GapRatioStats, R_GOE, R_GUE, R_POISSON, SIGMA2_SLOPE_GOE,
     SIGMA2_SLOPE_GUE,
 };
-use round2::composite::{
-    composite_cut_psl, composite_cut_ring, full_bulk_eigenvalues_ring,
-    schur_fold_ring_and_eigenvalues, CompositeRingGraph,
-};
-use round2::long_range::{
+use incommensurate_cut_experiment::part1_spectral::long_range::{
     compute_long_range_stats, rk_benchmarks, w_benchmarks, LongRangeStats, RkBenchmarkPoint,
     WBenchmarkPoint, W_FIT_K_MAX, W_FIT_K_MIN, W_K_MAX,
 };
@@ -45,7 +44,6 @@ struct Round2Metadata {
     slope_w_gue: f64,
     w_benchmarks: Vec<WBenchmarkPoint>,
     rk_benchmarks: Vec<RkBenchmarkPoint>,
-    total_wall_seconds: f64,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -64,9 +62,6 @@ struct Round2Record {
     gap_stats_raw: GapRatioStats,
     unfiltered_gap_stats_raw: Option<GapRatioStats>,
     long_range: Option<LongRangeStats>,
-    factor_solve_seconds: f64,
-    evd_seconds: f64,
-    solve_seconds: f64,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -75,21 +70,24 @@ struct Round2Output {
     records: Vec<Round2Record>,
 }
 
-fn fmt_opt(val: Option<f64>, prec: usize) -> String {
-    match val {
-        Some(v) if v.is_finite() => format!("{v:.prec$}"),
-        _ => String::new(),
-    }
+#[derive(Clone, Debug, Serialize)]
+struct Round2RecordTiming {
+    group_label: String,
+    condition: String,
+    observable: String,
+    factor_solve_seconds: f64,
+    evd_seconds: f64,
+    solve_seconds: f64,
 }
 
-fn fmt_opt_sci(val: Option<f64>) -> String {
-    match val {
-        Some(v) if v.is_finite() => format!("{v:.3e}"),
-        _ => String::new(),
-    }
+#[derive(Clone, Debug, Serialize)]
+struct Round2Timings {
+    binary: String,
+    total_wall_seconds: f64,
+    records: Vec<Round2RecordTiming>,
 }
 
-fn print_record(rec: &Round2Record) {
+fn print_record(rec: &Round2Record, solve_seconds: f64) {
     let gs = &rec.gap_stats_raw;
     let res_s = rec
         .solver_rel_residual
@@ -102,10 +100,10 @@ fn print_record(rec: &Round2Record) {
         let r1_th = lr.rk_points[0].mean_r_theta;
         let r4_th = lr.rk_points[3].mean_r_theta;
         let r8_th = lr.rk_points[7].mean_r_theta;
-        let z_sg = fmt_opt(lr.z_slope_goe, 2);
-        let z_su = fmt_opt(lr.z_slope_gue, 2);
+        let z_sg = fmt_opt_f64(lr.z_slope_goe, 2);
+        let z_su = fmt_opt_f64(lr.z_slope_gue, 2);
         println!(
-            "  {:<12} | {:<18} | {:<8} | N={:>4} M={:>4} |dR|={:>4} null={:>3} degen={:.4} | <r>_raw={:.5}±{:.5} <r>_th={:.5} | W(2,6,10)=({:.3},{:.3},{:.3}) | slope_W={:.4}±{:.4} (zG={:>6}, zU={:>6}, raw={:.3}) | r(4,8)=({:.4},{:.4}) | {} | t={:.2}s",
+            "  {:<18} | {:<18} | {:<8} | N={:>4} M={:>4} |dR|={:>4} null={:>3} degen={:.4} | <r>_raw={:.5}±{:.5} <r>_th={:.5} | W(2,6,10)=({:.3},{:.3},{:.3}) | slope_W={:.4}±{:.4} (zG={:>6}, zU={:>6}, raw={:.3}) | r(4,8)=({:.4},{:.4}) | {} | t={:.2}s",
             rec.group_label,
             rec.condition,
             rec.observable,
@@ -128,11 +126,11 @@ fn print_record(rec: &Round2Record) {
             r4_th,
             r8_th,
             res_s,
-            rec.solve_seconds
+            solve_seconds
         );
     } else {
         println!(
-            "  {:<12} | {:<18} | {:<8} | N={:>4} M={:>4} |dR|={:>4} null={:>3} degen={:.4} | <r>_raw={:.5}±{:.5} (z_GOE={}, z_GUE={}) | long_range=N/A (degenerate closed bulk) | {} | t={:.2}s",
+            "  {:<18} | {:<18} | {:<8} | N={:>4} M={:>4} |dR|={:>4} null={:>3} degen={:.4} | <r>_raw={:.5}±{:.5} (z_GOE={}, z_GUE={}) | long_range=N/A (degenerate closed bulk) | {} | t={:.2}s",
             rec.group_label,
             rec.condition,
             rec.observable,
@@ -143,22 +141,24 @@ fn print_record(rec: &Round2Record) {
             gs.degeneracy_fraction,
             gs.mean_r,
             gs.se_jack,
-            fmt_opt(gs.z_goe, 2),
-            fmt_opt(gs.z_gue, 2),
+            fmt_opt_f64(gs.z_goe, 2),
+            fmt_opt_f64(gs.z_gue, 2),
             res_s,
-            rec.solve_seconds
+            solve_seconds
         );
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn push_schur_pair(
     records: &mut Vec<Round2Record>,
+    timings: &mut Vec<Round2RecordTiming>,
     track: &str,
     group_label: &str,
     modulus: u32,
     condition: &str,
     n: usize,
-    fold: incommensurate_cut_experiment::schur::SchurFoldResult,
+    fold: SchurFoldResult,
     rk_bench: &[RkBenchmarkPoint],
 ) {
     let (heff_gap, _) = compute_gap_ratio_stats(&fold.h_eff_eigenvalues, false);
@@ -168,6 +168,7 @@ fn push_schur_pair(
     let (sig_gap_unfilt, _) = compute_gap_ratio_stats(&fold.sigma_dr_eigenvalues, false);
     let sig_lr = compute_long_range_stats(&fold.sigma_dr_eigenvalues, true, rk_bench);
 
+    let t_heff = fold.factor_solve_seconds + fold.h_eff_evd_seconds;
     let rec_heff = Round2Record {
         track: track.to_string(),
         group_label: group_label.to_string(),
@@ -183,13 +184,19 @@ fn push_schur_pair(
         gap_stats_raw: heff_gap,
         unfiltered_gap_stats_raw: None,
         long_range: Some(heff_lr),
+    };
+    print_record(&rec_heff, t_heff);
+    timings.push(Round2RecordTiming {
+        group_label: rec_heff.group_label.clone(),
+        condition: rec_heff.condition.clone(),
+        observable: rec_heff.observable.clone(),
         factor_solve_seconds: fold.factor_solve_seconds,
         evd_seconds: fold.h_eff_evd_seconds,
-        solve_seconds: fold.factor_solve_seconds + fold.h_eff_evd_seconds,
-    };
-    print_record(&rec_heff);
+        solve_seconds: t_heff,
+    });
     records.push(rec_heff);
 
+    let t_sig = fold.factor_solve_seconds + fold.sigma_dr_evd_seconds;
     let rec_sig = Round2Record {
         track: track.to_string(),
         group_label: group_label.to_string(),
@@ -205,11 +212,16 @@ fn push_schur_pair(
         gap_stats_raw: sig_gap,
         unfiltered_gap_stats_raw: Some(sig_gap_unfilt),
         long_range: Some(sig_lr),
+    };
+    print_record(&rec_sig, t_sig);
+    timings.push(Round2RecordTiming {
+        group_label: rec_sig.group_label.clone(),
+        condition: rec_sig.condition.clone(),
+        observable: rec_sig.observable.clone(),
         factor_solve_seconds: fold.factor_solve_seconds,
         evd_seconds: fold.sigma_dr_evd_seconds,
-        solve_seconds: fold.factor_solve_seconds + fold.sigma_dr_evd_seconds,
-    };
-    print_record(&rec_sig);
+        solve_seconds: t_sig,
+    });
     records.push(rec_sig);
 }
 
@@ -220,14 +232,25 @@ fn main() {
 
     println!("==============================================================================================================");
     println!("Incommensurate-Cut Conjecture (Conjecture 1) — Round 2 Pre-Registered Falsification Experiment");
-    println!("  Track 1: PSL(2, F_q), q in {:?} (C & D on R_inc) + Composite Cut-Key (4,6,8,9) Control at q = 23", TRACK1_PRIMES);
-    println!("  Track 2: Prime-Free Composite Ring Ladder PSL(2, Z/mZ), m in {:?} (A, C, D on R_comp)", TRACK2_MODULI);
-    println!("  Unfolding-Free Cayley Phase Map: theta_j = 2 * atan(lambda_j); W_theta(k) fit k in {W_FIT_K_MIN}..={W_FIT_K_MAX}; E_0 = {E0_SHIFT}");
-    println!("  Benchmarks: slope_W GOE={SIGMA2_SLOPE_GOE:.5}, GUE={SIGMA2_SLOPE_GUE:.5}; W_Poi(10)={:.4}, W_GOE(10)={:.4}, W_GUE(10)={:.4}",
-        w_bench[9].w_poi, w_bench[9].w_goe_asymp, w_bench[9].w_gue_asymp);
+    println!(
+        "  Track 1: PSL(2, F_q), q in {:?} (C & D on R_inc) + Composite Cut-Key (4,6,8,9) Control at q = 23",
+        TRACK1_PRIMES
+    );
+    println!(
+        "  Track 2: Prime-Free Composite Ring Ladder SL(2, Z/mZ)/{{+-I}}, m in {:?} (A, C, D on R_comp)",
+        TRACK2_MODULI
+    );
+    println!(
+        "  Unfolding-Free Cayley Phase Map: theta_j = 2 * atan(lambda_j); W_theta(k) fit k in {W_FIT_K_MIN}..={W_FIT_K_MAX}; E_0 = {E0_SHIFT}"
+    );
+    println!(
+        "  Benchmarks: slope_W GOE={SIGMA2_SLOPE_GOE:.5}, GUE={SIGMA2_SLOPE_GUE:.5}; W_Poi(10)={:.4}, W_GOE(10)={:.4}, W_GUE(10)={:.4}",
+        w_bench[9].w_poi, w_bench[9].w_goe_asymp, w_bench[9].w_gue_asymp
+    );
     println!("==============================================================================================================");
 
     let mut records: Vec<Round2Record> = Vec::new();
+    let mut timings: Vec<Round2RecordTiming> = Vec::new();
 
     // =========================================================================
     // TRACK 1: PSL(2, F_q) Long-Range Hyperuniformity + q = 23 Composite-Key Control
@@ -239,38 +262,76 @@ fn main() {
         let label = format!("PSL(2,F_{q})");
         let cut_inc = incommensurate_cut(&g);
 
-        // Condition C (Real, R_inc)
-        let fold_c = schur_fold_and_eigenvalues(&g, &cut_inc, WeightScheme::Real);
-        push_schur_pair(&mut records, "track1_prime_field", &label, q, "C_real_inc", n, fold_c, &rk_bench);
+        let fold_c = schur_fold_eigenvalues_neighbors(&g.neighbors, &cut_inc, WeightScheme::Real);
+        push_schur_pair(
+            &mut records,
+            &mut timings,
+            "track1_prime_field",
+            &label,
+            q,
+            "C_real_inc",
+            n,
+            fold_c,
+            &rk_bench,
+        );
 
-        // Condition D (Chiral, R_inc)
-        let fold_d = schur_fold_and_eigenvalues(&g, &cut_inc, WeightScheme::Chiral);
-        push_schur_pair(&mut records, "track1_prime_field", &label, q, "D_chiral_inc", n, fold_d, &rk_bench);
+        let fold_d = schur_fold_eigenvalues_neighbors(&g.neighbors, &cut_inc, WeightScheme::Chiral);
+        push_schur_pair(
+            &mut records,
+            &mut timings,
+            "track1_prime_field",
+            &label,
+            q,
+            "D_chiral_inc",
+            n,
+            fold_d,
+            &rk_bench,
+        );
 
-        // Composite Cut-Key Control at q = 23: S_comp(x) = 4a + 6b + 8c + 9d
         if q == 23 {
             println!("  --- q = 23 Composite Cut-Key Control S_comp(x) = 4a + 6b + 8c + 9d ---");
             let cut_comp = composite_cut_psl(&g);
-            let fold_cc = schur_fold_and_eigenvalues(&g, &cut_comp, WeightScheme::Real);
-            push_schur_pair(&mut records, "track1_comp_key", &label, q, "C_comp_key", n, fold_cc, &rk_bench);
+            let fold_cc =
+                schur_fold_eigenvalues_neighbors(&g.neighbors, &cut_comp, WeightScheme::Real);
+            push_schur_pair(
+                &mut records,
+                &mut timings,
+                "track1_comp_key",
+                &label,
+                q,
+                "C_comp_key",
+                n,
+                fold_cc,
+                &rk_bench,
+            );
 
-            let fold_dc = schur_fold_and_eigenvalues(&g, &cut_comp, WeightScheme::Chiral);
-            push_schur_pair(&mut records, "track1_comp_key", &label, q, "D_comp_key", n, fold_dc, &rk_bench);
+            let fold_dc =
+                schur_fold_eigenvalues_neighbors(&g.neighbors, &cut_comp, WeightScheme::Chiral);
+            push_schur_pair(
+                &mut records,
+                &mut timings,
+                "track1_comp_key",
+                &label,
+                q,
+                "D_comp_key",
+                n,
+                fold_dc,
+                &rk_bench,
+            );
         }
     }
 
     // =========================================================================
-    // TRACK 2: 100% Prime-Free Composite Ring Ladder PSL(2, Z / mZ)
+    // TRACK 2: 100% Prime-Free Composite Ring Ladder SL(2, Z / mZ) / {+-I}
     // =========================================================================
-    println!("\n=== TRACK 2: 100% Prime-Free Composite Ring Ladder PSL(2, Z / mZ) (m in [16, 20, 24]) ===");
+    println!("\n=== TRACK 2: 100% Prime-Free Composite Ring Ladder SL(2, Z / mZ) / {{+-I}} (m in [16, 20, 24]) ===");
     for &m in &TRACK2_MODULI {
         let g = CompositeRingGraph::new(m);
         let n = g.n();
-        let label = format!("PSL(2,Z/{m}Z)");
-        println!("\n--- Composite Modulus m = {m} (N = {n}, M = {}) ---", n / 2);
+        let label = sl2_ring_label(m);
+        println!("\n--- Composite Modulus m = {m} ({label}, N = {n}, M = {}) ---", n / 2);
 
-        // Control A (Closed Bulk H, Chiral)
-        let full_res = full_bulk_eigenvalues_ring(&g, WeightScheme::Chiral);
+        let full_res = full_bulk_eigenvalues_neighbors(&g.neighbors, WeightScheme::Chiral);
         let (a_gap, _) = compute_gap_ratio_stats(&full_res.eigenvalues, false);
         let rec_a = Round2Record {
             track: "track2_comp_ring".to_string(),
@@ -287,29 +348,53 @@ fn main() {
             gap_stats_raw: a_gap,
             unfiltered_gap_stats_raw: None,
             long_range: None,
+        };
+        print_record(&rec_a, full_res.solve_seconds);
+        timings.push(Round2RecordTiming {
+            group_label: rec_a.group_label.clone(),
+            condition: rec_a.condition.clone(),
+            observable: rec_a.observable.clone(),
             factor_solve_seconds: 0.0,
             evd_seconds: full_res.solve_seconds,
             solve_seconds: full_res.solve_seconds,
-        };
-        print_record(&rec_a);
+        });
         records.push(rec_a);
 
-        // Cut R_comp: S_comp(x) = 4a + 6b + 8c + 9d
         let cut_comp = composite_cut_ring(&g);
 
-        // Control C (Real, R_comp)
-        let fold_c = schur_fold_ring_and_eigenvalues(&g, &cut_comp, WeightScheme::Real);
-        push_schur_pair(&mut records, "track2_comp_ring", &label, m, "C_comp_ring", n, fold_c, &rk_bench);
+        let fold_c = schur_fold_eigenvalues_neighbors(&g.neighbors, &cut_comp, WeightScheme::Real);
+        push_schur_pair(
+            &mut records,
+            &mut timings,
+            "track2_comp_ring",
+            &label,
+            m,
+            "C_comp_ring",
+            n,
+            fold_c,
+            &rk_bench,
+        );
 
-        // Test D (Chiral, R_comp)
-        let fold_d = schur_fold_ring_and_eigenvalues(&g, &cut_comp, WeightScheme::Chiral);
-        push_schur_pair(&mut records, "track2_comp_ring", &label, m, "D_comp_ring", n, fold_d, &rk_bench);
+        let fold_d = schur_fold_eigenvalues_neighbors(&g.neighbors, &cut_comp, WeightScheme::Chiral);
+        push_schur_pair(
+            &mut records,
+            &mut timings,
+            "track2_comp_ring",
+            &label,
+            m,
+            "D_comp_ring",
+            n,
+            fold_d,
+            &rk_bench,
+        );
     }
 
     let total_wall_seconds = total_t0.elapsed().as_secs_f64();
     let output = Round2Output {
         metadata: Round2Metadata {
-            experiment_name: "Incommensurate-Cut Conjecture (Conjecture 1) — Round 2 Pre-Registered Experiment".to_string(),
+            experiment_name:
+                "Incommensurate-Cut Conjecture (Conjecture 1) — Round 2 Pre-Registered Experiment"
+                    .to_string(),
             track1_primes: TRACK1_PRIMES.to_vec(),
             track2_composite_moduli: TRACK2_MODULI.to_vec(),
             e0_shift: E0_SHIFT,
@@ -324,12 +409,10 @@ fn main() {
             slope_w_gue: SIGMA2_SLOPE_GUE,
             w_benchmarks: w_bench.clone(),
             rk_benchmarks: rk_bench.clone(),
-            total_wall_seconds,
         },
         records,
     };
 
-    // Export all four structured Round 2 result files.
     let results_dir = Path::new("results");
     fs::create_dir_all(results_dir).expect("Failed to ensure results/");
 
@@ -338,14 +421,14 @@ fn main() {
     fs::write(results_dir.join("round2_metrics.json"), json_str)
         .expect("Failed to write results/round2_metrics.json");
 
-    // 2. results/round2_summary.csv
+    // 2. results/round2_summary.csv (deterministic, timing-free, RFC-4180 escaped)
     let mut sum_w = BufWriter::new(
         File::create(results_dir.join("round2_summary.csv"))
             .expect("Failed to create results/round2_summary.csv"),
     );
     writeln!(
         sum_w,
-        "track,group_label,modulus,condition,observable,N,M,boundary_dR,cut_edges,solver_rel_residual,null_kernel_count,degeneracy_fraction,D_active,K_ratios_raw,mean_r_raw,se_jack_r_raw,z_Poi_raw,z_GOE_raw,z_GUE_raw,unfiltered_mean_r_raw,mean_r_theta,se_jack_r_theta,W_theta_2,W_theta_6,W_theta_10,se_jack_W10,slope_W,se_jack_slope_W,z_slope_GOE,z_slope_GUE,r2_W,slope_W_raw,se_jack_slope_W_raw,solve_seconds"
+        "track,group_label,modulus,condition,observable,N,M,boundary_dR,cut_edges,solver_rel_residual,null_kernel_count,degeneracy_fraction,D_active,K_ratios_raw,mean_r_raw,se_jack_r_raw,z_Poi_raw,z_GOE_raw,z_GUE_raw,unfiltered_mean_r_raw,mean_r_theta,se_jack_r_theta,W_theta_2,W_theta_6,W_theta_10,se_jack_W10,slope_W,se_jack_slope_W,z_slope_GOE,z_slope_GUE,r2_W,slope_W_raw,se_jack_slope_W_raw"
     )
     .unwrap();
     for rec in &output.records {
@@ -354,12 +437,12 @@ fn main() {
         let lr = rec.long_range.as_ref();
         writeln!(
             sum_w,
-            "{},{},{},{},{},{},{},{},{},{},{},{:.8},{},{},{:.8},{:.8},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{:.4}",
-            rec.track,
-            rec.group_label,
+            "{},{},{},{},{},{},{},{},{},{},{},{:.8},{},{},{:.8},{:.8},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}",
+            csv_escape(&rec.track),
+            csv_escape(&rec.group_label),
             rec.modulus,
-            rec.condition,
-            rec.observable,
+            csv_escape(&rec.condition),
+            csv_escape(&rec.observable),
             rec.n,
             rec.m,
             rec.boundary_dr,
@@ -371,24 +454,23 @@ fn main() {
             gs.k_ratios,
             gs.mean_r,
             gs.se_jack,
-            fmt_opt(gs.z_poi, 4),
-            fmt_opt(gs.z_goe, 4),
-            fmt_opt(gs.z_gue, 4),
-            fmt_opt(unfilt_r, 8),
-            fmt_opt(lr.map(|x| x.rk_points[0].mean_r_theta), 8),
-            fmt_opt(lr.map(|x| x.rk_points[0].se_jack_r_theta), 8),
-            fmt_opt(lr.map(|x| x.w_points[1].w_theta), 8),
-            fmt_opt(lr.map(|x| x.w_points[5].w_theta), 8),
-            fmt_opt(lr.map(|x| x.w_points[9].w_theta), 8),
-            fmt_opt(lr.map(|x| x.w_points[9].se_jack_w_theta), 8),
-            fmt_opt(lr.map(|x| x.slope_w), 8),
-            fmt_opt(lr.map(|x| x.se_jack_slope_w), 8),
-            fmt_opt(lr.and_then(|x| x.z_slope_goe), 4),
-            fmt_opt(lr.and_then(|x| x.z_slope_gue), 4),
-            fmt_opt(lr.map(|x| x.r2_w), 6),
-            fmt_opt(lr.map(|x| x.slope_w_raw), 8),
-            fmt_opt(lr.map(|x| x.se_jack_slope_w_raw), 8),
-            rec.solve_seconds
+            fmt_opt_f64(gs.z_poi, 4),
+            fmt_opt_f64(gs.z_goe, 4),
+            fmt_opt_f64(gs.z_gue, 4),
+            fmt_opt_f64(unfilt_r, 8),
+            fmt_opt_f64(lr.map(|x| x.rk_points[0].mean_r_theta), 8),
+            fmt_opt_f64(lr.map(|x| x.rk_points[0].se_jack_r_theta), 8),
+            fmt_opt_f64(lr.map(|x| x.w_points[1].w_theta), 8),
+            fmt_opt_f64(lr.map(|x| x.w_points[5].w_theta), 8),
+            fmt_opt_f64(lr.map(|x| x.w_points[9].w_theta), 8),
+            fmt_opt_f64(lr.map(|x| x.w_points[9].se_jack_w_theta), 8),
+            fmt_opt_f64(lr.map(|x| x.slope_w), 8),
+            fmt_opt_f64(lr.map(|x| x.se_jack_slope_w), 8),
+            fmt_opt_f64(lr.and_then(|x| x.z_slope_goe), 4),
+            fmt_opt_f64(lr.and_then(|x| x.z_slope_gue), 4),
+            fmt_opt_f64(lr.map(|x| x.r2_w), 6),
+            fmt_opt_f64(lr.map(|x| x.slope_w_raw), 8),
+            fmt_opt_f64(lr.map(|x| x.se_jack_slope_w_raw), 8)
         )
         .unwrap();
     }
@@ -411,11 +493,11 @@ fn main() {
                 writeln!(
                     w_csv,
                     "{},{},{},{},{},{},{:.8},{},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8}",
-                    rec.track,
-                    rec.group_label,
+                    csv_escape(&rec.track),
+                    csv_escape(&rec.group_label),
                     rec.modulus,
-                    rec.condition,
-                    rec.observable,
+                    csv_escape(&rec.condition),
+                    csv_escape(&rec.observable),
                     pt.k,
                     (pt.k as f64).ln(),
                     pt.n_stencils,
@@ -450,18 +532,18 @@ fn main() {
                 writeln!(
                     rk_csv,
                     "{},{},{},{},{},{},{},{:.8},{:.8},{},{},{},{:.8},{:.8},{:.8}",
-                    rec.track,
-                    rec.group_label,
+                    csv_escape(&rec.track),
+                    csv_escape(&rec.group_label),
                     rec.modulus,
-                    rec.condition,
-                    rec.observable,
+                    csv_escape(&rec.condition),
+                    csv_escape(&rec.observable),
                     pt.k,
                     pt.n_stencils,
                     pt.mean_r_theta,
                     pt.se_jack_r_theta,
-                    fmt_opt(pt.z_poi, 4),
-                    fmt_opt(pt.z_goe, 4),
-                    fmt_opt(pt.z_gue, 4),
+                    fmt_opt_f64(pt.z_poi, 4),
+                    fmt_opt_f64(pt.z_goe, 4),
+                    fmt_opt_f64(pt.z_gue, 4),
                     rb.r_poi,
                     rb.r_tekur_goe,
                     rb.r_tekur_gue
@@ -472,11 +554,21 @@ fn main() {
     }
     rk_csv.flush().unwrap();
 
+    write_timing_json(
+        "round2",
+        &Round2Timings {
+            binary: "round2".to_string(),
+            total_wall_seconds,
+            records: timings,
+        },
+    );
+
     println!("\n==============================================================================================================");
     println!("Round 2 complete in {:.2}s.", total_wall_seconds);
     println!("Saved: results/round2_metrics.json");
     println!("Saved: results/round2_summary.csv");
     println!("Saved: results/round2_W_curves.csv");
     println!("Saved: results/round2_rk_curves.csv");
+    println!("Saved: logs/timings/round2.json");
     println!("==============================================================================================================");
 }

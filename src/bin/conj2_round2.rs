@@ -1,36 +1,22 @@
-#![allow(dead_code)]
-#[path = "../round2/mod.rs"]
-mod round2;
-#[path = "../round3/mod.rs"]
-mod round3;
-#[path = "../round4/mod.rs"]
-mod round4;
-#[path = "../round5/mod.rs"]
-mod round5;
-#[path = "../round6/mod.rs"]
-mod round6;
-#[path = "../conj2/mod.rs"]
-mod conj2;
-#[path = "../conj2_r2/mod.rs"]
-mod conj2_r2;
-
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::time::Instant;
 
-use incommensurate_cut_experiment::group::WeightScheme;
-use serde::Serialize;
-
-use conj2::propagator::CAYLEY_TAU;
-use conj2::weyl::{build_c3_uncut, build_c3_weyl, build_heis_weyl, WEYL_C};
-use conj2_r2::shock::{
+use incommensurate_cut_experiment::core::group::WeightScheme;
+use incommensurate_cut_experiment::core::io::{csv_escape, write_timing_json};
+use incommensurate_cut_experiment::part2_hydro::propagator::CAYLEY_TAU;
+use incommensurate_cut_experiment::part2_hydro::shock::{
     run_riemann_shock_dense, run_riemann_shock_uncut_c3_exact, run_track1b_focusing_c3_24,
     FocusComparisonSummary, FocusReport, ShockReport,
 };
-use conj2_r2::subriem::{
-    build_c3_weyl_frac, build_heis_uncut, build_p3_weyl_frac, run_subriemannian_heis,
-    run_track3_disorder, SubRiemReport, Track3DisorderReport,
+use incommensurate_cut_experiment::part2_hydro::subriem::{
+    run_subriemannian_heis, run_track3_disorder, SubRiemReport, Track3DisorderReport,
 };
+use incommensurate_cut_experiment::part2_hydro::weyl::{
+    build_c3_uncut, build_c3_weyl, build_c3_weyl_frac, build_heis_uncut, build_heis_weyl,
+    build_p3_weyl_frac, InducedSparseGraph, WEYL_C,
+};
+use serde::Serialize;
 
 #[derive(Serialize)]
 struct Conj2Round2Metadata {
@@ -39,7 +25,6 @@ struct Conj2Round2Metadata {
     weyl_composite_weights: [u64; 6],
     track1_retention_fraction: f64,
     track3_retention_fraction: f64,
-    total_wall_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -51,6 +36,16 @@ struct Conj2Round2Output {
     track3_disorder_f58: Vec<Track3DisorderReport>,
 }
 
+#[derive(Serialize)]
+struct Conj2Round2Timings {
+    binary: String,
+    total_wall_seconds: f64,
+    track1a_seconds: Vec<(String, f64)>,
+    track1b_seconds: f64,
+    track2_seconds: Vec<(String, f64)>,
+    track3_seconds: Vec<(String, f64)>,
+}
+
 fn main() {
     let t_global = Instant::now();
     fs::create_dir_all("results").expect("Failed to create results/");
@@ -60,11 +55,10 @@ fn main() {
     println!("  tau = {CAYLEY_TAU}, composite Weyl weights = {:?}", WEYL_C);
     println!("==========================================================================");
 
-    // -------------------------------------------------------------------------
     // TRACK 1A: Exact Many-Fermion Riemann Step Shock, Pauli Ceiling & Fick's Law
-    // -------------------------------------------------------------------------
     println!("\n[TRACK 1A] Many-Fermion Riemann Step Shock (Delta rho = 1.0, n = 0..60)");
     let mut track1a_shocks = Vec::new();
+    let mut track1a_seconds = Vec::new();
 
     let g_c3_8_uncut = build_c3_uncut(8, WeightScheme::Chiral);
     let g_c3_8_real = build_c3_weyl(8, WeightScheme::Real);
@@ -73,26 +67,21 @@ fn main() {
     let g_c3_12_real = build_c3_weyl(12, WeightScheme::Real);
     let g_c3_12_chiral = build_c3_weyl(12, WeightScheme::Chiral);
 
-    let r_s8_a = run_riemann_shock_dense(&g_c3_8_uncut, "Shock_c3_8_A_uncut", "A_uncut_chiral", 60);
-    let r_s8_c = run_riemann_shock_dense(&g_c3_8_real, "Shock_c3_8_C_real", "C_real_weyl_3d", 60);
-    let r_s8_d =
-        run_riemann_shock_dense(&g_c3_8_chiral, "Shock_c3_8_D_chiral", "D_chiral_weyl_3d", 60);
-    let r_s12_a = run_riemann_shock_uncut_c3_exact(
-        &g_c3_12_uncut,
-        "Shock_c3_12_A_uncut",
-        "A_uncut_chiral",
-        60,
-    );
-    let r_s12_c =
-        run_riemann_shock_dense(&g_c3_12_real, "Shock_c3_12_C_real", "C_real_weyl_3d", 60);
-    let r_s12_d = run_riemann_shock_dense(
-        &g_c3_12_chiral,
-        "Shock_c3_12_D_chiral",
-        "D_chiral_weyl_3d",
-        60,
-    );
+    let shock_results = [
+        run_riemann_shock_dense(&g_c3_8_uncut, "Shock_c3_8_A_uncut", "A_uncut_chiral", 60),
+        run_riemann_shock_dense(&g_c3_8_real, "Shock_c3_8_C_real", "C_real_weyl_3d", 60),
+        run_riemann_shock_dense(&g_c3_8_chiral, "Shock_c3_8_D_chiral", "D_chiral_weyl_3d", 60),
+        run_riemann_shock_uncut_c3_exact(
+            &g_c3_12_uncut,
+            "Shock_c3_12_A_uncut",
+            "A_uncut_chiral",
+            60,
+        ),
+        run_riemann_shock_dense(&g_c3_12_real, "Shock_c3_12_C_real", "C_real_weyl_3d", 60),
+        run_riemann_shock_dense(&g_c3_12_chiral, "Shock_c3_12_D_chiral", "D_chiral_weyl_3d", 60),
+    ];
 
-    for r in [r_s8_a, r_s8_c, r_s8_d, r_s12_a, r_s12_c, r_s12_d] {
+    for (r, elapsed) in shock_results {
         println!(
             "  {:22} dim={:4} K={:4} | cont_err={:.2e} | peak_util(slab/L)={:.4}/{:.4} | kappa_Fick={:.4} (R2_prop={:.4}, R2_ols={:.4}, pts={:2}) | uphill(4..40/all)={:2}/{:2} | {:.2}s",
             r.run_id,
@@ -107,18 +96,24 @@ fn main() {
             r.fick_fit_points,
             r.uphill_reversals_4_40,
             r.uphill_reversals_0_59,
-            r.elapsed_seconds,
+            elapsed,
         );
+        track1a_seconds.push((r.run_id.clone(), elapsed));
         track1a_shocks.push(r);
     }
 
-    // -------------------------------------------------------------------------
+    drop(g_c3_8_uncut);
+    drop(g_c3_8_real);
+    drop(g_c3_8_chiral);
+    drop(g_c3_12_uncut);
+    drop(g_c3_12_real);
+    drop(g_c3_12_chiral);
+
     // TRACK 1B: 3D Coherent Phase-Focused Wavepacket Implosion (c3_24)
-    // -------------------------------------------------------------------------
     println!("\n[TRACK 1B] 3D Coherent Phase-Focused Wavepacket Implosion (c3_24, n_focus = 12)");
-    let track1b_focusing = run_track1b_focusing_c3_24();
+    let (track1b_focusing, track1b_seconds) = run_track1b_focusing_c3_24();
     println!(
-        "  Shell (Uncut back-12): p_core={:.5}, msd={:.2} | Suppression p_core(Chiral/Real)={:.2}x/{:.2}x | Suppression max_site(Chiral/Real)={:.2}x/{:.2}x",
+        "  Chiral Shell (back-12): p_core={:.5}, msd={:.2} | Suppression p_core(Chiral/Real-cross)={:.2}x/{:.2}x | max_site={:.2}x/{:.2}x",
         track1b_focusing.shell_p_core_uncut,
         track1b_focusing.shell_msd_uncut,
         track1b_focusing.suppression_p_core_chiral,
@@ -126,9 +121,17 @@ fn main() {
         track1b_focusing.suppression_max_site_chiral,
         track1b_focusing.suppression_max_site_real,
     );
+    println!(
+        "  Real   Shell (back-12): p_core={:.5}, msd={:.2} | Matched Real Suppression: p_core={:.2}x, max_site={:.2}x | total {:.2}s",
+        track1b_focusing.shell_p_core_uncut_real,
+        track1b_focusing.shell_msd_uncut_real,
+        track1b_focusing.suppression_p_core_real_matched,
+        track1b_focusing.suppression_max_site_real_matched,
+        track1b_seconds,
+    );
     for r in &track1b_focusing.runs {
         println!(
-            "  {:24} dim={:5} | p_core(0/12/peak)={:.4}/{:.5}/{:.5}@n={:2} | max_site(12)={:.6} | msd(0/12/30)={:.1}/{:.1}/{:.1} | max_flux_util={:.4} | cont_err={:.2e} | {:.2}s",
+            "  {:28} dim={:5} | p_core(0/12/peak)={:.4}/{:.5}/{:.5}@n={:2} | max_site(12)={:.6} | msd(0/12/30)={:.1}/{:.1}/{:.1} | max_flux_util={:.4} | cont_err={:.2e}",
             r.run_id,
             r.dim_gc,
             r.p_core_0,
@@ -141,16 +144,14 @@ fn main() {
             r.msd_end,
             r.max_core_flux_utilization,
             r.max_continuity_err,
-            r.elapsed_seconds,
         );
     }
 
-    // -------------------------------------------------------------------------
     // TRACK 2: Intrinsic Sub-Riemannian Carnot-Caratheodory Diffusion on Heis_3(Z/mZ)
-    // -------------------------------------------------------------------------
     println!("\n[TRACK 2] Intrinsic Sub-Riemannian Carnot-Caratheodory Diffusion on Heis_3(Z/mZ)");
     let mut track2_subriemannian = Vec::new();
-    let heis_jobs: Vec<(&str, &str, conj2::weyl::InducedSparseGraph)> = vec![
+    let mut track2_seconds = Vec::new();
+    let heis_jobs: Vec<(&str, &str, InducedSparseGraph)> = vec![
         (
             "Heis_32_uncut_chiral",
             "A_uncut_chiral",
@@ -187,8 +188,8 @@ fn main() {
             build_heis_weyl(48, WeightScheme::Chiral),
         ),
     ];
-    for (rid, cond, g) in &heis_jobs {
-        let r = run_subriemannian_heis(g, rid, cond, 60);
+    for (rid, cond, g) in heis_jobs {
+        let (r, elapsed) = run_subriemannian_heis(&g, rid, cond, 60);
         println!(
             "  {:22} dim={:5} ({:.1}%) | a_horiz(10..40)={:.3} (D_h={:.4}, R2={:.4}) | a_varz(5..25)={:.3} | a_absz(5..25)={:.3} | a_cc(10..40)={:.3} (R2={:.4}) | seam_xy/z(40/25)={:.4}/{:.4} | S2(0/60)={:.2}/{:.2} (dr={}) | {:.2}s",
             r.run_id,
@@ -206,17 +207,18 @@ fn main() {
             r.s_ell2_0,
             r.s_ell2_60,
             r.n_entropy_drops_ell2_1_60,
-            r.elapsed_seconds,
+            elapsed,
         );
+        track2_seconds.push((r.run_id.clone(), elapsed));
         track2_subriemannian.push(r);
+        drop(g);
     }
 
-    // -------------------------------------------------------------------------
     // TRACK 3: 2D Class A Stronger-Disorder Localization vs 3D Metallicity (f_R = 5/8)
-    // -------------------------------------------------------------------------
     println!("\n[TRACK 3] Stronger-Disorder Localization Closure (f_R = 5/8 = 0.625)");
     let mut track3_disorder_f58 = Vec::new();
-    let t3_jobs: Vec<(&str, &str, usize, conj2::weyl::InducedSparseGraph)> = vec![
+    let mut track3_seconds = Vec::new();
+    let t3_jobs: Vec<(&str, &str, usize, InducedSparseGraph)> = vec![
         (
             "T3_p3_48_f58_real",
             "B_real_weyl_2d_f58",
@@ -254,8 +256,8 @@ fn main() {
             build_c3_weyl_frac(24, 5, 8, WeightScheme::Chiral),
         ),
     ];
-    for (rid, cond, steps, g) in &t3_jobs {
-        let r = run_track3_disorder(g, rid, cond, *steps);
+    for (rid, cond, steps, g) in t3_jobs {
+        let (r, elapsed) = run_track3_disorder(&g, rid, cond, steps);
         let a_late = r
             .alpha_80_240
             .map(|v| format!("{v:.4}"))
@@ -281,14 +283,13 @@ fn main() {
             r.hydro.seam_weight_n60,
             r.hydro.seam_weight_end,
             r.hydro.n_entropy_drops_ell2_1_60,
-            r.hydro.elapsed_seconds,
+            elapsed,
         );
+        track3_seconds.push((r.hydro.run_id.clone(), elapsed));
         track3_disorder_f58.push(r);
+        drop(g);
     }
 
-    // -------------------------------------------------------------------------
-    // WRITE JSON + 3 CSV DELIVERABLES
-    // -------------------------------------------------------------------------
     let total_wall_seconds = t_global.elapsed().as_secs_f64();
     let out = Conj2Round2Output {
         metadata: Conj2Round2Metadata {
@@ -299,7 +300,6 @@ fn main() {
             weyl_composite_weights: WEYL_C,
             track1_retention_fraction: 0.75,
             track3_retention_fraction: 0.625,
-            total_wall_seconds,
         },
         track1a_shocks,
         track1b_focusing,
@@ -322,8 +322,21 @@ fn main() {
         &out.track3_disorder_f58,
     );
 
+    write_timing_json(
+        "conj2_round2",
+        &Conj2Round2Timings {
+            binary: "conj2_round2".to_string(),
+            total_wall_seconds,
+            track1a_seconds,
+            track1b_seconds,
+            track2_seconds,
+            track3_seconds,
+        },
+    );
+
     println!("\n==========================================================================");
     println!("  CONJECTURE 2 (ROUND 2) COMPLETED in {total_wall_seconds:.2} s");
+    println!("  Saved: logs/timings/conj2_round2.json");
     println!("==========================================================================");
 }
 
@@ -339,9 +352,9 @@ fn write_shocks_csv(path: &str, reports: &[ShockReport]) {
             writeln!(
                 w,
                 "{},{},{},{},{},{},{:.6},{:.6},{},{:.10},{:.10},{:.10},{:.6e},{:.8},{:.10},{:.8},{:.10},{:.10},{:.10},{:.10}",
-                r.run_id,
-                r.group_label,
-                r.condition,
+                csv_escape(&r.run_id),
+                csv_escape(&r.group_label),
+                csv_escape(&r.condition),
                 r.m,
                 r.dim_gc,
                 r.k_occ,
@@ -390,9 +403,9 @@ fn write_focusing_csv(path: &str, reports: &[FocusReport]) {
             writeln!(
                 w,
                 "{},{},{},{},{},{},{:.6},{},{:.10},{:.10},{:.10},{},{},{},{},{:.6e},{:.6e}",
-                r.run_id,
-                r.group_label,
-                r.condition,
+                csv_escape(&r.run_id),
+                csv_escape(&r.group_label),
+                csv_escape(&r.condition),
                 r.m,
                 r.dim_gc,
                 r.n_core_active,
@@ -430,10 +443,10 @@ fn write_subriem_and_2d_csv(
             writeln!(
                 w,
                 "track2_subriem,{},{},{},{},{},{},{},{:.10},{:.10},{:.10},{:.10},{:.8},{:.8},{:.10},{},{:.6e},{:.6e}",
-                r.run_id,
-                r.group_label,
-                r.cut_label,
-                r.condition,
+                csv_escape(&r.run_id),
+                csv_escape(&r.group_label),
+                csv_escape(&r.cut_label),
+                csv_escape(&r.condition),
                 r.m,
                 r.dim_gc,
                 p.step,
@@ -457,10 +470,10 @@ fn write_subriem_and_2d_csv(
             writeln!(
                 w,
                 "track3_f58,{},{},{},{},{},{},{},{:.10},{:.10},{:.10},{:.10},{:.8},{:.8},{:.10},{},{:.6e},{:.6e}",
-                h.run_id,
-                h.group_label,
-                h.cut_label,
-                h.condition,
+                csv_escape(&h.run_id),
+                csv_escape(&h.group_label),
+                csv_escape(&h.cut_label),
+                csv_escape(&h.condition),
                 h.m,
                 h.dim_gc,
                 p.step,

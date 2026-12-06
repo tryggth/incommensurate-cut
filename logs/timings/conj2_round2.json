@@ -1,0 +1,87 @@
+{
+  "binary": "conj2_round2",
+  "total_wall_seconds": 333.780467159,
+  "track1a_seconds": [
+    [
+      "Shock_c3_8_A_uncut",
+      9.746513768
+    ],
+    [
+      "Shock_c3_8_C_real",
+      4.091301048
+    ],
+    [
+      "Shock_c3_8_D_chiral",
+      4.05021688
+    ],
+    [
+      "Shock_c3_12_A_uncut",
+      1.6868430760000002
+    ],
+    [
+      "Shock_c3_12_C_real",
+      137.880384936
+    ],
+    [
+      "Shock_c3_12_D_chiral",
+      136.382551366
+    ]
+  ],
+  "track1b_seconds": 7.044578884,
+  "track2_seconds": [
+    [
+      "Heis_32_uncut_chiral",
+      2.29726607
+    ],
+    [
+      "Heis_24_weyl_real",
+      0.757205409
+    ],
+    [
+      "Heis_24_weyl_chiral",
+      0.64305295
+    ],
+    [
+      "Heis_32_weyl_real",
+      1.517385493
+    ],
+    [
+      "Heis_32_weyl_chiral",
+      1.344880605
+    ],
+    [
+      "Heis_48_weyl_real",
+      5.514143492
+    ],
+    [
+      "Heis_48_weyl_chiral",
+      5.913464155
+    ]
+  ],
+  "track3_seconds": [
+    [
+      "T3_p3_48_f58_real",
+      3.290371697
+    ],
+    [
+      "T3_p3_48_f58_chiral",
+      2.18126274
+    ],
+    [
+      "T3_p3_64_f58_real",
+      2.347131362
+    ],
+    [
+      "T3_p3_64_f58_chiral",
+      2.11295198
+    ],
+    [
+      "T3_c3_24_f58_real",
+      2.406701436
+    ],
+    [
+      "T3_c3_24_f58_chiral",
+      2.320077397
+    ]
+  ]
+}

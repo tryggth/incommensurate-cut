@@ -1,7 +1,7 @@
 name = "incommensurate_cut"
-version = "0.1.0"
+version = "4.0.0"
 keywords = ["math"]
-defaultTargets = ["IncommensurateCut", "Main"]
+defaultTargets = ["IncommensurateCut", "verify_theorems"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -17,5 +17,6 @@ rev = "v4.33.1"
 [[lean_lib]]
 name = "IncommensurateCut"
 
-[[lean_lib]]
-name = "Main"
+[[lean_exe]]
+name = "verify_theorems"
+root = "Main"

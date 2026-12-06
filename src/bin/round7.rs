@@ -1,38 +1,34 @@
-#[allow(dead_code)]
-#[path = "../round2/mod.rs"]
-mod round2;
-
-#[allow(dead_code)]
-#[path = "../round3/mod.rs"]
-mod round3;
-
-#[allow(dead_code)]
-#[path = "../round7/mod.rs"]
-mod round7;
-
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::time::Instant;
 
 use faer::Side;
-use incommensurate_cut_experiment::group::{
-    incommensurate_cut, CutPartition, GenId, PslGraph, WeightScheme,
+use incommensurate_cut_experiment::core::group::{
+    composite_cut_ring, incommensurate_cut, sl2_ring_label, CompositeRingGraph, GenId, PslGraph,
+    WeightScheme,
 };
-use incommensurate_cut_experiment::schur::{E0_SHIFT, MAX_SOLVER_RESIDUAL};
-use incommensurate_cut_experiment::stats::{
+use incommensurate_cut_experiment::core::io::{csv_escape, write_timing_json};
+use incommensurate_cut_experiment::core::linalg::{
+    full_bulk_eigenvalues_neighbors, schur_fold_matrices_c64, schur_fold_matrices_f64,
+    verify_evd_c64, verify_evd_f64, E0_SHIFT, MAX_SOLVER_RESIDUAL,
+};
+use incommensurate_cut_experiment::core::partition::CutPartition;
+use incommensurate_cut_experiment::core::stats::{
     compute_gap_ratio_stats, GapRatioStats, R_GOE, R_GUE, R_POISSON, SIGMA2_SLOPE_GOE,
     SIGMA2_SLOPE_GUE,
 };
-use round2::composite::{composite_cut_ring, CompositeRingGraph};
-use round2::long_range::{
+use incommensurate_cut_experiment::part1_spectral::eigen_stats::{
+    compute_eigenvector_stats_c64, compute_eigenvector_stats_f64,
+};
+use incommensurate_cut_experiment::part1_spectral::long_range::{
     compute_long_range_stats, rk_benchmarks, w_benchmarks, LongRangeStats, RkBenchmarkPoint,
     WBenchmarkPoint, W_FIT_K_MAX, W_FIT_K_MIN, W_K_MAX,
 };
-use round3::eigen_stats::{compute_eigenvector_stats_c64, compute_eigenvector_stats_f64};
-use round7::diagnostics::{
-    build_heff_matrix_c64, build_heff_matrix_f64, compute_combined_split_w_stats,
-    compute_subband_w_stats, full_bulk_eigenvalues_neighbors, min_dist_to_e0, schur_fold_at_e0,
-    split_heff_bulk_at_e0, CombinedSplitWStats, SubBandWStats,
+use incommensurate_cut_experiment::part1_spectral::scar::{
+    compute_combined_split_w_stats, compute_halo_free_subband_stats, compute_scar_spacing_summary,
+    compute_subband_w_stats, min_dist_to_e0, schur_fold_at_e0, split_heff_bulk_at_e0,
+    CombinedSplitWStats, HaloFreeSubBandStats, ScarSpacingSummary, SubBandWStats,
+    HALO_FREE_THRESHOLD,
 };
 use serde::Serialize;
 
@@ -42,6 +38,7 @@ struct Round7Metadata {
     track1_moduli: Vec<u32>,
     track2_moduli: Vec<u32>,
     e0_shifts: Vec<(String, f64)>,
+    halo_free_threshold: f64,
     max_solver_residual_threshold: f64,
     w_k_max: usize,
     w_fit_k_min: usize,
@@ -53,7 +50,6 @@ struct Round7Metadata {
     slope_w_gue: f64,
     w_benchmarks: Vec<WBenchmarkPoint>,
     rk_benchmarks: Vec<RkBenchmarkPoint>,
-    total_wall_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -76,10 +72,10 @@ struct SplitBandEntry {
     heff_lower_subband: SubBandWStats,
     heff_upper_subband: SubBandWStats,
     heff_combined_split: CombinedSplitWStats,
+    heff_halo_free_subband: Option<HaloFreeSubBandStats>,
+    scar_spacing_summary: ScarSpacingSummary,
     sigma_dr_gap_stats: GapRatioStats,
     sigma_dr_lr: LongRangeStats,
-    bulk_evd_seconds: f64,
-    fold_and_evd_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -108,8 +104,6 @@ struct ShiftSweepEntry {
     solver_rel_residual: f64,
     sigma_dr: ShiftOperatorSummary,
     sigma_diag: ShiftOperatorSummary,
-    factor_solve_seconds: f64,
-    evd_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -117,6 +111,15 @@ struct Round7Output {
     metadata: Round7Metadata,
     split_band_entries: Vec<SplitBandEntry>,
     e0_sweep_entries: Vec<ShiftSweepEntry>,
+}
+
+#[derive(Serialize)]
+struct Round7Timings {
+    binary: String,
+    total_wall_seconds: f64,
+    split_band_seconds: Vec<(String, String, f64, f64)>,
+    e0_sweep_seconds: Vec<(String, String, String, f64, f64)>,
+    heff_pt_hist_seconds: f64,
 }
 
 fn export_scar_profile_csv(
@@ -153,7 +156,14 @@ fn export_scar_profile_csv(
             writeln!(
                 w,
                 "{},{},{},{:.15e},{:.15e},{:.12},{:.15e},{:.15e}",
-                label, idx, total, lam, theta, stair, delta, sp
+                csv_escape(label),
+                idx,
+                total,
+                lam,
+                theta,
+                stair,
+                delta,
+                sp
             )
             .unwrap();
         }
@@ -161,6 +171,7 @@ fn export_scar_profile_csv(
     w.flush().unwrap();
 }
 
+#[allow(clippy::too_many_arguments)]
 fn run_split_band_case(
     track: &str,
     group_label: &str,
@@ -171,14 +182,17 @@ fn run_split_band_case(
     scheme: WeightScheme,
     rk_bench: &[RkBenchmarkPoint],
     export_q23_profile: bool,
-) -> SplitBandEntry {
+) -> (SplitBandEntry, f64, f64) {
     let n = neighbors.len();
     let m = cut.m();
 
-    let (h_evals, bulk_evd_seconds) = full_bulk_eigenvalues_neighbors(neighbors, scheme);
+    let bulk_res = full_bulk_eigenvalues_neighbors(neighbors, scheme);
+    let h_evals = bulk_res.eigenvalues;
+    let bulk_evd_seconds = bulk_res.solve_seconds;
     let delta_h = min_dist_to_e0(&h_evals, E0_SHIFT);
 
-    let fold = schur_fold_at_e0(neighbors, cut, scheme, E0_SHIFT, true);
+    // Part 1 only needs H_eff and Sigma_dR (skip Sigma_diag EVD to avoid 14 discarded EVDs).
+    let fold = schur_fold_at_e0(neighbors, cut, scheme, E0_SHIFT, true, false);
     let heff_evals = fold.h_eff_eigenvalues.as_ref().unwrap();
     let delta_heff = min_dist_to_e0(heff_evals, E0_SHIFT);
     let scar_bound_holds = delta_heff + 1e-12 >= delta_h;
@@ -188,7 +202,6 @@ fn run_split_band_case(
         group_label, condition, delta_heff, delta_h
     );
 
-    // Exact gap across 0.5 in H_eff: smallest eigenvalue > 0.5 minus largest eigenvalue < 0.5.
     let lam_below = heff_evals
         .iter()
         .copied()
@@ -218,35 +231,47 @@ fn run_split_band_case(
     let heff_lower_subband = compute_subband_w_stats(&lower_lam);
     let heff_upper_subband = compute_subband_w_stats(&upper_lam);
     let heff_combined_split = compute_combined_split_w_stats(&lower_lam, &upper_lam);
+    let heff_halo_free_subband =
+        compute_halo_free_subband_stats(heff_evals, HALO_FREE_THRESHOLD);
+    let scar_spacing_summary =
+        compute_scar_spacing_summary(heff_evals, &fold.sigma_dr_eigenvalues);
 
     let (sigma_dr_gap_stats, _) = compute_gap_ratio_stats(&fold.sigma_dr_eigenvalues, true);
     let sigma_dr_lr = compute_long_range_stats(&fold.sigma_dr_eigenvalues, true, rk_bench);
 
+    let hf_str = heff_halo_free_subband
+        .as_ref()
+        .map(|hf| {
+            format!(
+                "HF(n={:4})=<r>{:.4}±{:.4} W10={:.3}±{:.3} sl={:.4}±{:.4}",
+                hf.n_levels,
+                hf.mean_r,
+                hf.se_jack_r,
+                hf.w_stats.w_points[9].w_theta,
+                hf.w_stats.w_points[9].se_jack_w_theta,
+                hf.w_stats.slope_w,
+                hf.w_stats.se_jack_slope_w
+            )
+        })
+        .unwrap_or_else(|| "HF=N/A".to_string());
+
     println!(
-        "  {:<18} {:<12} | dH={:.5} dHeff={:.5} gap={:.5} | H_eff glob sl={:.4}±{:.4} | lo({:4})={:.4}±{:.4} hi({:4})={:.4}±{:.4} | SPLIT={:.4}±{:.4} (R2={:.3}, W10={:.3}±{:.3}) | Sig={:.4}±{:.4}",
+        "  {:<18} {:<12} | dH={:.5} dHeff={:.5} gap={:.5} | max_dth/med={:.2}x (Sig={:.2}x) | SPLIT={:.4}±{:.4} | {} | Sig={:.4}±{:.4}",
         group_label,
         condition,
         delta_h,
         delta_heff,
         scar_gap_width_heff,
-        heff_global_lr.slope_w,
-        heff_global_lr.se_jack_slope_w,
-        heff_lower_subband.k_ev,
-        heff_lower_subband.slope_w,
-        heff_lower_subband.se_jack_slope_w,
-        heff_upper_subband.k_ev,
-        heff_upper_subband.slope_w,
-        heff_upper_subband.se_jack_slope_w,
+        scar_spacing_summary.heff_max_d_theta_over_median,
+        scar_spacing_summary.sigma_dr_max_d_theta_over_median,
         heff_combined_split.slope_w,
         heff_combined_split.se_jack_slope_w,
-        heff_combined_split.r2_w,
-        heff_combined_split.w_points[9].w_theta,
-        heff_combined_split.w_points[9].se_jack_w_theta,
+        hf_str,
         sigma_dr_lr.slope_w,
         sigma_dr_lr.se_jack_slope_w,
     );
 
-    SplitBandEntry {
+    let entry = SplitBandEntry {
         track: track.to_string(),
         group_label: group_label.to_string(),
         modulus,
@@ -265,13 +290,19 @@ fn run_split_band_case(
         heff_lower_subband,
         heff_upper_subband,
         heff_combined_split,
+        heff_halo_free_subband,
+        scar_spacing_summary,
         sigma_dr_gap_stats,
         sigma_dr_lr,
+    };
+    (
+        entry,
         bulk_evd_seconds,
-        fold_and_evd_seconds: fold.factor_solve_seconds + fold.evd_seconds,
-    }
+        fold.factor_solve_seconds + fold.evd_seconds,
+    )
 }
 
+#[allow(clippy::too_many_arguments)]
 fn run_e0_shift_case(
     track: &str,
     group_label: &str,
@@ -283,16 +314,18 @@ fn run_e0_shift_case(
     cut: &CutPartition,
     scheme: WeightScheme,
     rk_bench: &[RkBenchmarkPoint],
-) -> ShiftSweepEntry {
+) -> (ShiftSweepEntry, f64, f64) {
     let n = neighbors.len();
     let m = cut.m();
-    let fold = schur_fold_at_e0(neighbors, cut, scheme, e0, false);
+    let fold = schur_fold_at_e0(neighbors, cut, scheme, e0, false, true);
+    let sigma_diag_evals = fold.sigma_diag_eigenvalues.as_ref().unwrap();
+    let sigma_diag_asym = fold.sigma_diag_pre_sym_max_asym.unwrap();
 
     let (sig_gap, _) = compute_gap_ratio_stats(&fold.sigma_dr_eigenvalues, true);
     let sig_lr = compute_long_range_stats(&fold.sigma_dr_eigenvalues, true, rk_bench);
 
-    let (diag_gap, _) = compute_gap_ratio_stats(&fold.sigma_diag_eigenvalues, true);
-    let diag_lr = compute_long_range_stats(&fold.sigma_diag_eigenvalues, true, rk_bench);
+    let (diag_gap, _) = compute_gap_ratio_stats(sigma_diag_evals, true);
+    let diag_lr = compute_long_range_stats(sigma_diag_evals, true, rk_bench);
 
     println!(
         "  {:<18} {:<12} E0={:<5} res={:.2e} | Sig_dR(D={:4}): <r>={:.5}±{:.5} W10={:.3}±{:.3} sl={:.4}±{:.4} r4/8=({:.4},{:.4}) | Sig_diag: <r>={:.5}±{:.5} W10={:.3}±{:.3} sl={:.4}±{:.4}",
@@ -317,7 +350,7 @@ fn run_e0_shift_case(
         diag_lr.se_jack_slope_w,
     );
 
-    ShiftSweepEntry {
+    let entry = ShiftSweepEntry {
         track: track.to_string(),
         group_label: group_label.to_string(),
         modulus,
@@ -343,13 +376,12 @@ fn run_e0_shift_case(
             dim_b: fold.boundary_dr,
             d_active: diag_gap.d_active,
             null_kernel_count: diag_gap.null_kernel_count,
-            pre_sym_max_asym: fold.sigma_diag_pre_sym_max_asym,
+            pre_sym_max_asym: sigma_diag_asym,
             gap_stats_raw: diag_gap,
             long_range: diag_lr,
         },
-        factor_solve_seconds: fold.factor_solve_seconds,
-        evd_seconds: fold.evd_seconds,
-    }
+    };
+    (entry, fold.factor_solve_seconds, fold.evd_seconds)
 }
 
 fn write_e0_sweep_csv(path: &str, entries: &[ShiftSweepEntry]) {
@@ -371,13 +403,13 @@ fn write_e0_sweep_csv(path: &str, entries: &[ShiftSweepEntry]) {
             writeln!(
                 w,
                 "{},{},{},{},{},{:.12},{},{},{},{},{:.6e},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8}",
-                e.track,
-                e.group_label,
+                csv_escape(&e.track),
+                csv_escape(&e.group_label),
                 e.modulus,
-                e.condition,
-                e.e0_label,
+                csv_escape(&e.condition),
+                csv_escape(&e.e0_label),
                 e.e0,
-                op.operator_name,
+                csv_escape(&op.operator_name),
                 op.dim_b,
                 op.d_active,
                 op.null_kernel_count,
@@ -402,7 +434,7 @@ fn write_e0_sweep_csv(path: &str, entries: &[ShiftSweepEntry]) {
     w.flush().unwrap();
 }
 
-fn export_heff_pt_q23_csv(path: &str) {
+fn export_heff_pt_q23_csv(path: &str) -> f64 {
     let t0 = Instant::now();
     let g23 = PslGraph::new(23);
     let cut23 = incommensurate_cut(&g23);
@@ -415,23 +447,26 @@ fn export_heff_pt_q23_csv(path: &str) {
     )
     .unwrap();
 
-    // Real C_real_inc
+    // Real C_real_inc via unified iteratively refined Schur solver + EVD verification.
     {
-        let (h_eff, _) = build_heff_matrix_f64(&g23.neighbors, &cut23, E0_SHIFT);
+        let fold = schur_fold_matrices_f64(&g23.neighbors, &cut23, E0_SHIFT, true, None);
+        let h_eff = fold.h_eff.expect("H_eff missing");
         let evd = h_eff
             .self_adjoint_eigen(Side::Lower)
             .expect("Real H_eff EVD failed for q=23 histogram");
         let evals: Vec<f64> = evd.S().column_vector().iter().copied().collect();
+        let (recon, ortho) = verify_evd_f64(h_eff.as_ref(), evd.U(), &evals);
         let es = compute_eigenvector_stats_f64(&evals, evd.U(), false, true, true);
         let hist = es.histogram.as_ref().expect("Missing H_eff Real histogram");
         println!(
-            "  q=23 C_real_inc   H_eff PT hist: <I2>={:.4}, KS_GOE={:.4}, f_nodal={:.4}",
-            es.i2_tilde_mean, es.ks_goe, es.f_nodal
+            "  q=23 C_real_inc   H_eff PT hist: <I2>={:.4}, KS_GOE={:.4}, f_nodal={:.4}, evd=({:.1e},{:.1e})",
+            es.i2_tilde_mean, es.ks_goe, es.f_nodal, recon, ortho
         );
         for b in hist {
             writeln!(
                 w,
-                "\"PSL(2,F_23)\",23,C_real_inc,H_eff,{},{},{:.2},{:.2},{:.3},{},{:.8},{:.8},{:.8}",
+                "{},23,C_real_inc,H_eff,{},{},{:.2},{:.2},{:.3},{},{:.8},{:.8},{:.8}",
+                csv_escape("PSL(2,F_23)"),
                 es.d_active,
                 b.bin_idx,
                 b.x_lo,
@@ -446,23 +481,33 @@ fn export_heff_pt_q23_csv(path: &str) {
         }
     }
 
-    // Chiral D_chiral_inc
+    // Chiral D_chiral_inc via unified iteratively refined Schur solver + EVD verification.
     {
-        let (h_eff, _) = build_heff_matrix_c64(&g23.neighbors, &cut23, WeightScheme::Chiral, E0_SHIFT);
+        let fold = schur_fold_matrices_c64(
+            &g23.neighbors,
+            &cut23,
+            WeightScheme::Chiral,
+            E0_SHIFT,
+            true,
+            None,
+        );
+        let h_eff = fold.h_eff.expect("H_eff missing");
         let evd = h_eff
             .self_adjoint_eigen(Side::Lower)
             .expect("Chiral H_eff EVD failed for q=23 histogram");
         let evals: Vec<f64> = evd.S().column_vector().iter().map(|z| z.re).collect();
+        let (recon, ortho) = verify_evd_c64(h_eff.as_ref(), evd.U(), &evals);
         let es = compute_eigenvector_stats_c64(&evals, evd.U(), false, true, true);
         let hist = es.histogram.as_ref().expect("Missing H_eff Chiral histogram");
         println!(
-            "  q=23 D_chiral_inc H_eff PT hist: <I2>={:.4}, KS_GUE={:.4}, f_nodal={:.4}",
-            es.i2_tilde_mean, es.ks_gue, es.f_nodal
+            "  q=23 D_chiral_inc H_eff PT hist: <I2>={:.4}, KS_GUE={:.4}, f_nodal={:.4}, evd=({:.1e},{:.1e})",
+            es.i2_tilde_mean, es.ks_gue, es.f_nodal, recon, ortho
         );
         for b in hist {
             writeln!(
                 w,
-                "\"PSL(2,F_23)\",23,D_chiral_inc,H_eff,{},{},{:.2},{:.2},{:.3},{},{:.8},{:.8},{:.8}",
+                "{},23,D_chiral_inc,H_eff,{},{},{:.2},{:.2},{:.3},{},{:.8},{:.8},{:.8}",
+                csv_escape("PSL(2,F_23)"),
                 es.d_active,
                 b.bin_idx,
                 b.x_lo,
@@ -478,11 +523,9 @@ fn export_heff_pt_q23_csv(path: &str) {
     }
 
     w.flush().unwrap();
-    println!(
-        "Saved {} in {:.2}s.",
-        path,
-        t0.elapsed().as_secs_f64()
-    );
+    let elapsed = t0.elapsed().as_secs_f64();
+    println!("Saved {path} in {elapsed:.2}s.");
+    elapsed
 }
 
 fn main() {
@@ -491,7 +534,7 @@ fn main() {
 
     let args: Vec<String> = std::env::args().collect();
     if args.iter().any(|a| a == "--heff-hist-only") {
-        export_heff_pt_q23_csv("results/round7_heff_pt_q23.csv");
+        let _ = export_heff_pt_q23_csv("results/round7_heff_pt_q23.csv");
         return;
     }
 
@@ -502,11 +545,9 @@ fn main() {
     println!("ROUND 7 DIAGNOSTIC SWEEP — SPLIT-BAND H_eff SCAR ANATOMY & RATIONAL E_0 SHIFT ROBUSTNESS");
     println!("==========================================================================================================================================");
 
-    // =========================================================================
-    // PART 1: Quantitative Split-Band Scar Anatomy on H_eff(E_0 = 0.5)
-    // =========================================================================
     println!("\n[PART 1] Quantitative Split-Band Scar Anatomy on H_eff(E_0 = 0.5):");
     let mut split_band_entries: Vec<SplitBandEntry> = Vec::new();
+    let mut split_band_seconds: Vec<(String, String, f64, f64)> = Vec::new();
 
     let track1_moduli = vec![13u32, 17, 19, 23];
     for &q in &track1_moduli {
@@ -518,7 +559,7 @@ fn main() {
             ("D_chiral_inc", WeightScheme::Chiral),
         ] {
             let export = q == 23 && cond == "D_chiral_inc";
-            split_band_entries.push(run_split_band_case(
+            let (entry, t_bulk, t_fold) = run_split_band_case(
                 "Track1_PSL2_Fq",
                 &label,
                 q,
@@ -528,7 +569,9 @@ fn main() {
                 scheme,
                 &rk_bench,
                 export,
-            ));
+            );
+            split_band_seconds.push((label.clone(), cond.to_string(), t_bulk, t_fold));
+            split_band_entries.push(entry);
         }
     }
 
@@ -536,12 +579,12 @@ fn main() {
     for &m in &track2_moduli {
         let g = CompositeRingGraph::new(m);
         let cut = composite_cut_ring(&g);
-        let label = format!("SL(2,Z/{m}Z)/{{+-I}}");
+        let label = sl2_ring_label(m);
         for (cond, scheme) in [
             ("C_comp_ring", WeightScheme::Real),
             ("D_comp_ring", WeightScheme::Chiral),
         ] {
-            split_band_entries.push(run_split_band_case(
+            let (entry, t_bulk, t_fold) = run_split_band_case(
                 "Track2_SL2_ZmZ",
                 &label,
                 m,
@@ -551,13 +594,12 @@ fn main() {
                 scheme,
                 &rk_bench,
                 false,
-            ));
+            );
+            split_band_seconds.push((label.clone(), cond.to_string(), t_bulk, t_fold));
+            split_band_entries.push(entry);
         }
     }
 
-    // =========================================================================
-    // PART 2: Non-Integer Rational Shift Robustness Sweep E_0 in {-1/3, +1/3, +1/2, +3/2}
-    // =========================================================================
     println!("\n[PART 2] Non-Integer Rational Shift Robustness Sweep (E_0 in {{-1/3, +1/3, +1/2, +3/2}}):");
     let e0_shifts: Vec<(String, f64)> = vec![
         ("-1/3".to_string(), -1.0 / 3.0),
@@ -567,6 +609,7 @@ fn main() {
     ];
 
     let mut e0_sweep_entries: Vec<ShiftSweepEntry> = Vec::new();
+    let mut e0_sweep_seconds: Vec<(String, String, String, f64, f64)> = Vec::new();
 
     {
         let g23 = PslGraph::new(23);
@@ -576,7 +619,7 @@ fn main() {
             ("D_chiral_inc", WeightScheme::Chiral),
         ] {
             for (e0_label, e0) in &e0_shifts {
-                e0_sweep_entries.push(run_e0_shift_case(
+                let (entry, t_fs, t_evd) = run_e0_shift_case(
                     "Track1_PSL2_Fq",
                     "PSL(2,F_23)",
                     23,
@@ -587,7 +630,15 @@ fn main() {
                     &cut23,
                     scheme,
                     &rk_bench,
+                );
+                e0_sweep_seconds.push((
+                    "PSL(2,F_23)".to_string(),
+                    cond.to_string(),
+                    e0_label.clone(),
+                    t_fs,
+                    t_evd,
                 ));
+                e0_sweep_entries.push(entry);
             }
         }
     }
@@ -595,14 +646,15 @@ fn main() {
     {
         let g24 = CompositeRingGraph::new(24);
         let cut24 = composite_cut_ring(&g24);
+        let label24 = sl2_ring_label(24);
         for (cond, scheme) in [
             ("C_comp_ring", WeightScheme::Real),
             ("D_comp_ring", WeightScheme::Chiral),
         ] {
             for (e0_label, e0) in &e0_shifts {
-                e0_sweep_entries.push(run_e0_shift_case(
+                let (entry, t_fs, t_evd) = run_e0_shift_case(
                     "Track2_SL2_ZmZ",
-                    "SL(2,Z/24Z)/{+-I}",
+                    &label24,
                     24,
                     cond,
                     e0_label,
@@ -611,21 +663,32 @@ fn main() {
                     &cut24,
                     scheme,
                     &rk_bench,
+                );
+                e0_sweep_seconds.push((
+                    label24.clone(),
+                    cond.to_string(),
+                    e0_label.clone(),
+                    t_fs,
+                    t_evd,
                 ));
+                e0_sweep_entries.push(entry);
             }
         }
     }
 
     write_e0_sweep_csv("results/round7_e0_sweep.csv", &e0_sweep_entries);
-    export_heff_pt_q23_csv("results/round7_heff_pt_q23.csv");
+    let heff_pt_hist_seconds = export_heff_pt_q23_csv("results/round7_heff_pt_q23.csv");
 
     let total_wall_seconds = t_all.elapsed().as_secs_f64();
     let output = Round7Output {
         metadata: Round7Metadata {
-            experiment_name: "Conjecture 1 Round 7: Split-Band H_eff Scar Anatomy & Rational E_0 Shift Robustness".to_string(),
+            experiment_name:
+                "Conjecture 1 Round 7: Split-Band H_eff Scar Anatomy & Rational E_0 Shift Robustness"
+                    .to_string(),
             track1_moduli,
             track2_moduli,
             e0_shifts,
+            halo_free_threshold: HALO_FREE_THRESHOLD,
             max_solver_residual_threshold: MAX_SOLVER_RESIDUAL,
             w_k_max: W_K_MAX,
             w_fit_k_min: W_FIT_K_MIN,
@@ -637,20 +700,33 @@ fn main() {
             slope_w_gue: SIGMA2_SLOPE_GUE,
             w_benchmarks: w_bench,
             rk_benchmarks: rk_bench,
-            total_wall_seconds,
         },
         split_band_entries,
         e0_sweep_entries,
     };
 
-    let f_json = File::create("results/round7_metrics.json").expect("Failed to create round7_metrics.json");
+    let f_json = File::create("results/round7_metrics.json")
+        .expect("Failed to create round7_metrics.json");
     serde_json::to_writer_pretty(BufWriter::new(f_json), &output)
         .expect("Failed to serialize round7_metrics.json");
+
+    write_timing_json(
+        "round7",
+        &Round7Timings {
+            binary: "round7".to_string(),
+            total_wall_seconds,
+            split_band_seconds,
+            e0_sweep_seconds,
+            heff_pt_hist_seconds,
+        },
+    );
 
     println!("\n==========================================================================================================================================");
     println!("Round 7 complete in {:.2}s.", total_wall_seconds);
     println!("Saved: results/round7_metrics.json");
     println!("Saved: results/round7_e0_sweep.csv");
     println!("Saved: results/round7_scar_profile_q23.csv");
+    println!("Saved: results/round7_heff_pt_q23.csv");
+    println!("Saved: logs/timings/round7.json");
     println!("==========================================================================================================================================");
 }

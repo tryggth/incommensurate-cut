@@ -1,8 +1,11 @@
 [package]
 name = "incommensurate-cut-experiment"
-version = "0.1.0"
+version = "4.0.0"
 edition = "2021"
-description = "Pre-registered mathematical physics falsification experiment for Conjecture 1 (Incommensurate-Cut Conjecture on PSL(2, F_q))"
+authors = ["Jim Walters"]
+license = "MIT"
+repository = "https://github.com/tryggth/incommensurate-cut"
+description = "Deterministic spectral, hydrodynamic, ETH, and Cech-Wilson Hodge verification suite for incommensurate cuts on finite Cayley graphs"
 
 [dependencies]
 faer = { version = "0.24", default-features = false, features = ["std", "rayon"] }

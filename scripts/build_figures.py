@@ -20,7 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path("/home/tryggth2009/prob-graph")
+ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 FIGS = ROOT / "figures"
 FIGS.mkdir(parents=True, exist_ok=True)
@@ -275,22 +275,11 @@ def build_fig2(r2, r7):
     w_gue = np.array([p["w_gue_asymp"] for p in w_bench], dtype=float)
     w_goe = np.array([p["w_goe_asymp"] for p in w_bench], dtype=float)
 
-    # Compute exact far-lower H_eff (lam < -0.2 inside middle 70% bulk) for quantitative comparison
-    i0, i1 = int(np.floor(0.15 * len(he_lam))), int(np.ceil(0.85 * len(he_lam)))
-    bulk_he = he_lam[i0:i1 + 1]
-    far_lo = bulk_he[bulk_he < -0.2]
-    th_far = 2.0 * np.arctan(far_lo)
-    ws_far = []
-    for k in range(1, 13):
-        s1 = th_far[k:-2 * k] - th_far[:-3 * k]
-        s2 = th_far[2 * k:-k] - th_far[k:-2 * k]
-        s3 = th_far[3 * k:] - th_far[2 * k:-k]
-        sm = s1 + s2 + s3
-        eta = np.where(sm < 1e-15, 0.0, (s3 - 2 * s2 + s1) / (sm / 3.0))
-        ws_far.append((k * k / 10.0) * np.mean(eta * eta))
-    ws_far = np.array(ws_far)
-    x_fit = np.log(np.arange(2, 11, dtype=float))
-    sl_far = np.cov(x_fit, ws_far[1:10], ddof=0)[0, 1] / np.var(x_fit)
+    # Read verified halo-free lower sub-band (lam < -0.2, 904 levels) + jackknife SE from round7_metrics.json
+    hf_w = q23_d["heff_halo_free_subband"]["w_stats"]
+    ks_hf, ws_hf, ses_hf = w_curve_from_lr(hf_w)
+    sl_far = hf_w["slope_w"]
+    sl_far_se = hf_w["se_jack_slope_w"]
 
     ks_g, ws_g, ses_g = w_curve_from_lr(q23_d["heff_global_lr"])
     ks_s, ws_s, ses_s = w_curve_from_lr(q23_d["heff_combined_split"])
@@ -306,8 +295,9 @@ def build_fig2(r2, r7):
                  ms=3.6, label=rf"Split at $0.5$ pooled ($\mathrm{{sl}}={q23_d['heff_combined_split']['slope_w']:.2f}$)")
     ax2.errorbar(np.log(ks_hi) - 0.015, ws_hi, yerr=ses_hi, fmt="^-", color=C_PURPLE, capsize=2.0, elinewidth=0.8,
                  ms=3.8, label=rf"$H_{{\mathrm{{eff}}}}$ upper $\lambda>0.5$ ($\mathrm{{sl}}={q23_d['heff_upper_subband']['slope_w']:.2f}$)")
-    ax2.plot(np.log(ks_b), ws_far, "v-", color=C_BLUE, ms=3.8, lw=1.35,
-             label=rf"$H_{{\mathrm{{eff}}}}$ far-lower $\lambda<-0.2$ ($\mathrm{{sl}}={sl_far:.3f}$)")
+    ax2.errorbar(np.log(ks_hf), ws_hf, yerr=ses_hf, fmt="v-", color=C_BLUE, capsize=2.0, elinewidth=0.85,
+                 ms=3.8, lw=1.35,
+                 label=rf"$H_{{\mathrm{{eff}}}}$ halo-free $\lambda<-0.2$ ($\mathrm{{sl}}={sl_far:.4f}\pm{sl_far_se:.4f}$)")
     ax2.errorbar(np.log(ks_sg), ws_sg, yerr=ses_sg, fmt="o-", color=C_TEAL, capsize=2.0, elinewidth=0.85,
                  ms=4.0, label=rf"Boundary $\Sigma_{{\partial R}}$ ($\mathrm{{sl}}={q23_d['sigma_dr_lr']['slope_w']:.3f}$)")
 
@@ -334,15 +324,8 @@ def build_fig3(r3, r4):
 
     # Panel (a): Load Round 3 Sigma_dR histograms + Round 7 H_eff histograms at q = 23
     h3 = {}
-    with open(RES / "round3_pt_histograms.csv") as f:
-        header = f.readline().strip().split(",")
-        assert len(header) == 14
-        for raw_line in f:
-            parts = raw_line.strip().split(",")
-            if len(parts) == 15:
-                parts = [parts[0], parts[1] + "," + parts[2]] + parts[3:]
-            assert len(parts) == 14
-            row = dict(zip(header, parts))
+    with open(RES / "round3_pt_histograms.csv", newline="") as f:
+        for row in csv.DictReader(f):
             if row["group_label"] == "PSL(2,F_23)":
                 key = (row["condition"], row["observable"])
                 h3.setdefault(key, []).append((float(row["x_mid"]), float(row["pdf_emp"])))
@@ -483,7 +466,7 @@ def build_fig4(r2, r5, r6, r7):
 
     t2_d_act, t2_sl_d, t2_se_d, t2_sl_c, t2_se_c = [], [], [], [], []
     for m in [16, 20, 24]:
-        g = f"PSL(2,Z/{m}Z)"
+        g = f"SL(2,Z/{m}Z)/{{+-I}}"
         lrd = r2_sig[(g, "D_comp_ring")]
         lrc = r2_sig[(g, "C_comp_ring")]
         t2_d_act.append(lrd["d_active"])

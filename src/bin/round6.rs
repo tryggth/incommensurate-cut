@@ -1,48 +1,34 @@
-#[allow(dead_code)]
-#[path = "../round2/mod.rs"]
-mod round2;
-
-#[allow(dead_code)]
-#[path = "../round3/mod.rs"]
-mod round3;
-
-#[allow(dead_code)]
-#[path = "../round4/mod.rs"]
-mod round4;
-
-#[allow(dead_code)]
-#[path = "../round5/mod.rs"]
-mod round5;
-
-#[allow(dead_code)]
-#[path = "../round6/mod.rs"]
-mod round6;
-
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::time::Instant;
 
-use incommensurate_cut_experiment::group::{CutPartition, GenId, PslGraph, WeightScheme};
-use incommensurate_cut_experiment::schur::{E0_SHIFT, MAX_SOLVER_RESIDUAL};
-use incommensurate_cut_experiment::stats::{
+use incommensurate_cut_experiment::core::crystal::{
+    c3_planar_cut, c3_shear_cut, p3_cut, p3_shear_cut, C3Graph, Heis3Graph, P3Graph,
+};
+use incommensurate_cut_experiment::core::group::{
+    sl2_ring_label, CompositeRingGraph, GenId, PslGraph, WeightScheme,
+};
+use incommensurate_cut_experiment::core::io::{csv_escape, write_timing_json};
+use incommensurate_cut_experiment::core::linalg::{
+    full_bulk_eigenvalues_neighbors, E0_SHIFT, MAX_SOLVER_RESIDUAL,
+};
+use incommensurate_cut_experiment::core::partition::CutPartition;
+use incommensurate_cut_experiment::core::stats::{
     compute_gap_ratio_stats, GapRatioStats, R_GOE, R_GUE, R_POISSON, SIGMA2_SLOPE_GOE,
     SIGMA2_SLOPE_GUE,
 };
-use round2::composite::CompositeRingGraph;
-use round2::long_range::{
+use incommensurate_cut_experiment::part1_spectral::dirichlet::{
+    audit_both_sides, run_dirichlet_subgraph, BothSideTopologyAudit, DirichletOperatorReport,
+};
+use incommensurate_cut_experiment::part1_spectral::eigen_stats::EigenVectorStats;
+use incommensurate_cut_experiment::part1_spectral::fold_r5::{
+    run_round5_schur_fold, Round5FoldTimings, Round5OperatorReport, Round5SchurFoldReport,
+};
+use incommensurate_cut_experiment::part1_spectral::long_range::{
     rk_benchmarks, w_benchmarks, LongRangeStats, RkBenchmarkPoint, WBenchmarkPoint, W_FIT_K_MAX,
     W_FIT_K_MIN, W_K_MAX,
 };
-use round3::eigen_stats::EigenVectorStats;
-use round5::amenable::{
-    full_bulk_eigenvalues_from_neighbors, p3_cut, Heis3Graph, P3Graph,
-};
-use round5::dirichlet::{run_dirichlet_subgraph, DirichletOperatorReport};
-use round5::fold_r5::{run_round5_schur_fold, Round5OperatorReport, Round5SchurFoldReport};
-use round6::crystal3d::{
-    audit_both_sides, c3_planar_cut, c3_shear_cut, p3_shear_cut, BothSideTopologyAudit, C3Graph,
-};
-use round6::odd_trace::OddTraceAuditRow;
+use incommensurate_cut_experiment::part1_spectral::odd_trace::OddTraceAuditRow;
 use serde::Serialize;
 
 #[derive(Serialize)]
@@ -62,7 +48,6 @@ struct Round6Metadata {
     slope_w_gue: f64,
     w_benchmarks: Vec<WBenchmarkPoint>,
     rk_benchmarks: Vec<RkBenchmarkPoint>,
-    total_wall_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -73,7 +58,6 @@ struct ClosedBulkEntry {
     condition: String,
     n: usize,
     gap_stats: GapRatioStats,
-    elapsed_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -110,6 +94,24 @@ struct Round6Output {
     entries: Vec<Round6Entry>,
 }
 
+#[derive(Serialize)]
+struct Round6EntryTiming {
+    quadrant: String,
+    group_label: String,
+    condition: String,
+    dirichlet_gc_seconds: f64,
+    dirichlet_2core_seconds: Option<f64>,
+    schur_fold: Round5FoldTimings,
+}
+
+#[derive(Serialize)]
+struct Round6Timings {
+    binary: String,
+    total_wall_seconds: f64,
+    closed_bulk_seconds: Vec<(String, String, f64)>,
+    entries: Vec<Round6EntryTiming>,
+}
+
 fn fmt_lr_short(lr_opt: &Option<LongRangeStats>) -> String {
     if let Some(lr) = lr_opt {
         let w10 = &lr.w_points[9];
@@ -131,7 +133,7 @@ fn fmt_lr_short(lr_opt: &Option<LongRangeStats>) -> String {
     }
 }
 
-fn print_dirichlet_line(group: &str, cond: &str, rep: &DirichletOperatorReport) {
+fn print_dirichlet_line(group: &str, cond: &str, rep: &DirichletOperatorReport, elapsed_s: f64) {
     let gs = &rep.gap_stats;
     let ngs = &rep.nonnull_gap_stats;
     let es = &rep.eigen_stats;
@@ -156,11 +158,11 @@ fn print_dirichlet_line(group: &str, cond: &str, rep: &DirichletOperatorReport) 
         es.q_t_mean,
         rep.evd_recon_res,
         rep.evd_ortho_err,
-        rep.evd_and_analysis_seconds,
+        elapsed_s,
     );
 }
 
-fn print_schur_op_line(group: &str, cond: &str, rep: &Round5OperatorReport) {
+fn print_schur_op_line(group: &str, cond: &str, rep: &Round5OperatorReport, elapsed_s: f64) {
     let gs = &rep.gap_stats;
     let es = &rep.eigen_stats;
     let gdeg_str = rep
@@ -189,10 +191,11 @@ fn print_schur_op_line(group: &str, cond: &str, rep: &Round5OperatorReport) {
         gdeg_str,
         rep.evd_recon_res,
         rep.evd_ortho_err,
-        rep.evd_and_analysis_seconds,
+        elapsed_s,
     );
 }
 
+#[allow(clippy::too_many_arguments)]
 fn run_factorial_entry(
     quadrant: &str,
     dimension: u32,
@@ -205,7 +208,7 @@ fn run_factorial_entry(
     scheme: WeightScheme,
     run_2core: bool,
     rk_bench: &[RkBenchmarkPoint],
-) -> Round6Entry {
+) -> (Round6Entry, Round6EntryTiming) {
     let topo = audit_both_sides(neighbors, cut);
     println!(
         "  [{} | {:8} | {:12}] M={:4}, B={:4} (B/M={:5.1}%), R(gc={:4}, 2c={:4}, comps={:2}, d0={:2}, d1={:2}), E(gc={:4}, 2c={:4}, comps={:2}, d0={:2}, d1={:2})",
@@ -227,7 +230,7 @@ fn run_factorial_entry(
         topo.e_side.deg1_leaf_count,
     );
 
-    let dirichlet_gc = run_dirichlet_subgraph(
+    let (dirichlet_gc, t_gc) = run_dirichlet_subgraph(
         "H_RR_gc",
         neighbors,
         cut,
@@ -236,10 +239,10 @@ fn run_factorial_entry(
         true,
         rk_bench,
     );
-    print_dirichlet_line(group_label, condition, &dirichlet_gc);
+    print_dirichlet_line(group_label, condition, &dirichlet_gc, t_gc);
 
-    let dirichlet_2core = if run_2core && topo.r_side.m_2core >= 80 {
-        let rep2 = run_dirichlet_subgraph(
+    let (dirichlet_2core, t_2core) = if run_2core && topo.r_side.m_2core >= 80 {
+        let (rep2, t2) = run_dirichlet_subgraph(
             "H_RR_2core",
             neighbors,
             cut,
@@ -248,26 +251,41 @@ fn run_factorial_entry(
             true,
             rk_bench,
         );
-        print_dirichlet_line(group_label, condition, &rep2);
-        Some(rep2)
+        print_dirichlet_line(group_label, condition, &rep2, t2);
+        (Some(rep2), Some(t2))
     } else {
-        None
+        (None, None)
     };
 
-    let schur_fold = run_round5_schur_fold(neighbors, cut, scheme, true, rk_bench);
+    let (schur_fold, sf_timing) = run_round5_schur_fold(neighbors, cut, scheme, true, rk_bench);
     println!(
         "    Schur fold: B={:4}, cut_edges={:5}, d_cut={:?}, solver_res={:.2e} (factor/solve {:.2}s)",
         schur_fold.boundary_dr,
         schur_fold.cut_edges,
         schur_fold.d_cut_counts,
         schur_fold.solver_rel_residual,
-        schur_fold.factor_solve_seconds
+        sf_timing.factor_solve_seconds
     );
-    print_schur_op_line(group_label, condition, &schur_fold.sigma_raw);
-    print_schur_op_line(group_label, condition, &schur_fold.sigma_diag);
-    print_schur_op_line(group_label, condition, &schur_fold.h_eff);
+    print_schur_op_line(
+        group_label,
+        condition,
+        &schur_fold.sigma_raw,
+        sf_timing.sigma_raw_seconds,
+    );
+    print_schur_op_line(
+        group_label,
+        condition,
+        &schur_fold.sigma_diag,
+        sf_timing.sigma_diag_seconds,
+    );
+    print_schur_op_line(
+        group_label,
+        condition,
+        &schur_fold.h_eff,
+        sf_timing.h_eff_seconds,
+    );
 
-    Round6Entry {
+    let entry = Round6Entry {
         quadrant: quadrant.to_string(),
         dimension,
         cut_type: cut_type.to_string(),
@@ -280,9 +298,19 @@ fn run_factorial_entry(
         dirichlet_gc,
         dirichlet_2core,
         schur_fold,
-    }
+    };
+    let timing = Round6EntryTiming {
+        quadrant: quadrant.to_string(),
+        group_label: group_label.to_string(),
+        condition: condition.to_string(),
+        dirichlet_gc_seconds: t_gc,
+        dirichlet_2core_seconds: t_2core,
+        schur_fold: sf_timing,
+    };
+    (entry, timing)
 }
 
+#[allow(clippy::too_many_arguments)]
 fn write_summary_op_row(
     w: &mut BufWriter<File>,
     e: &Round6Entry,
@@ -299,36 +327,36 @@ fn write_summary_op_row(
 ) {
     let sres = solver_res.map(|v| format!("{v:.6e}")).unwrap_or_default();
     let gdeg = g_deg_opt.map(|v| format!("{v:.6}")).unwrap_or_default();
-    let (w2, w6, w10, w10_se, sl, sl_se, r2w, sl_raw, sl_raw_se, r4, r8) =
-        if let Some(lr) = lr_opt {
-            (
-                format!("{:.6}", lr.w_points[1].w_theta),
-                format!("{:.6}", lr.w_points[5].w_theta),
-                format!("{:.6}", lr.w_points[9].w_theta),
-                format!("{:.6}", lr.w_points[9].se_jack_w_theta),
-                format!("{:.6}", lr.slope_w),
-                format!("{:.6}", lr.se_jack_slope_w),
-                format!("{:.6}", lr.r2_w),
-                format!("{:.6}", lr.slope_w_raw),
-                format!("{:.6}", lr.se_jack_slope_w_raw),
-                format!("{:.6}", lr.rk_points[3].mean_r_theta),
-                format!("{:.6}", lr.rk_points[7].mean_r_theta),
-            )
-        } else {
-            (
-                String::new(),
-                String::new(),
-                String::new(),
-                String::new(),
-                String::new(),
-                String::new(),
-                String::new(),
-                String::new(),
-                String::new(),
-                String::new(),
-                String::new(),
-            )
-        };
+    let (w2, w6, w10, w10_se, sl, sl_se, r2w, sl_raw, sl_raw_se, r4, r8) = if let Some(lr) = lr_opt
+    {
+        (
+            format!("{:.6}", lr.w_points[1].w_theta),
+            format!("{:.6}", lr.w_points[5].w_theta),
+            format!("{:.6}", lr.w_points[9].w_theta),
+            format!("{:.6}", lr.w_points[9].se_jack_w_theta),
+            format!("{:.6}", lr.slope_w),
+            format!("{:.6}", lr.se_jack_slope_w),
+            format!("{:.6}", lr.r2_w),
+            format!("{:.6}", lr.slope_w_raw),
+            format!("{:.6}", lr.se_jack_slope_w_raw),
+            format!("{:.6}", lr.rk_points[3].mean_r_theta),
+            format!("{:.6}", lr.rk_points[7].mean_r_theta),
+        )
+    } else {
+        (
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+        )
+    };
     let i2_ib = es
         .i2_tilde_inband_mean
         .map(|v| format!("{v:.6}"))
@@ -337,13 +365,13 @@ fn write_summary_op_row(
     writeln!(
         w,
         "{},{},{},{},{},{},{},{},{},{},{:.6},{},{},{},{},{},{},{},{},{},{},{},{},{:.6e},{:.6e},{},{},{},{:.6},{:.8},{:.8},{:.8},{},{},{},{},{},{},{},{},{},{},{},{:.6},{:.6},{},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{}",
-        e.quadrant,
+        csv_escape(&e.quadrant),
         e.dimension,
-        e.cut_type,
-        e.group_label,
+        csv_escape(&e.cut_type),
+        csv_escape(&e.group_label),
         e.modulus,
-        e.condition,
-        op_name,
+        csv_escape(&e.condition),
+        csv_escape(op_name),
         e.n,
         e.m,
         e.topology.boundary_dr,
@@ -411,12 +439,12 @@ fn write_w_curve_rows(
             assert_eq!(pt.k, wb.k);
             writeln!(
                 w,
-                "{},{},{},{},{},{},{},{},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8}",
-                e.quadrant,
-                e.group_label,
+                "{},{},{},{},{},{},{},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8},{:.8}",
+                csv_escape(&e.quadrant),
+                csv_escape(&e.group_label),
                 e.modulus,
-                e.condition,
-                op_name,
+                csv_escape(&e.condition),
+                csv_escape(op_name),
                 pt.k,
                 pt.n_stencils,
                 pt.w_theta,
@@ -463,7 +491,13 @@ fn export_csvs(entries: &[Round6Entry], w_bench: &[WBenchmarkPoint]) {
             &e.dirichlet_gc.eigen_stats,
             None,
         );
-        write_w_curve_rows(&mut ww, e, &e.dirichlet_gc.operator_name, &e.dirichlet_gc.long_range, w_bench);
+        write_w_curve_rows(
+            &mut ww,
+            e,
+            &e.dirichlet_gc.operator_name,
+            &e.dirichlet_gc.long_range,
+            w_bench,
+        );
 
         if let Some(ref d2) = e.dirichlet_2core {
             write_summary_op_row(
@@ -512,7 +546,6 @@ fn export_csvs(entries: &[Round6Entry], w_bench: &[WBenchmarkPoint]) {
 fn main() {
     let t_wall = Instant::now();
     fs::create_dir_all("results").expect("Failed to create results/");
-    fs::create_dir_all("logs").expect("Failed to create logs/");
 
     let w_bench = w_benchmarks();
     let rk_bench = rk_benchmarks();
@@ -532,11 +565,16 @@ fn main() {
 
     let mut q1_p3_planar_topologies = Vec::new();
     let mut closed_bulk = Vec::new();
+    let mut closed_bulk_timings = Vec::new();
     let mut entries = Vec::new();
+    let mut entry_timings = Vec::new();
 
-    // =========================================================================
-    // QUADRANT 1 (Topology Audit Only) & QUADRANT 2: 2D p3_m Sheared Cut
-    // =========================================================================
+    let mut push_entry = |(e, t): (Round6Entry, Round6EntryTiming)| {
+        entries.push(e);
+        entry_timings.push(t);
+    };
+
+    // QUADRANTS 1 & 2: 2D p3_m
     println!("\n=== QUADRANTS 1 & 2: 2D Virtually-Abelian Crystal p3_m = (Z/mZ)^2 x| C_3 ===");
     for &m_mod in &p3_moduli {
         let g = P3Graph::new(m_mod);
@@ -570,7 +608,7 @@ fn main() {
         });
 
         let cut_shear = p3_shear_cut(&g);
-        entries.push(run_factorial_entry(
+        push_entry(run_factorial_entry(
             "Q2_2D_shear",
             2,
             "quadratic_shear",
@@ -583,7 +621,7 @@ fn main() {
             true,
             &rk_bench,
         ));
-        entries.push(run_factorial_entry(
+        push_entry(run_factorial_entry(
             "Q2_2D_shear",
             2,
             "quadratic_shear",
@@ -598,9 +636,7 @@ fn main() {
         ));
     }
 
-    // =========================================================================
-    // QUADRANTS 3 & 4: 3D Virtually-Abelian Crystal c3_m = (Z/mZ)^3 x| C_3
-    // =========================================================================
+    // QUADRANTS 3 & 4: 3D c3_m
     println!("\n=== QUADRANTS 3 & 4: 3D Virtually-Abelian Crystal c3_m = (Z/mZ)^3 x| C_3 ===");
     for &m_mod in &c3_moduli {
         let g = C3Graph::new(m_mod);
@@ -609,12 +645,13 @@ fn main() {
         println!("\n--- 3D c3_{m_mod} (N = {n}, M = {}) ---", n / 2);
 
         if m_mod <= 10 {
-            let bulk = full_bulk_eigenvalues_from_neighbors(&g.neighbors, WeightScheme::Chiral);
+            let bulk = full_bulk_eigenvalues_neighbors(&g.neighbors, WeightScheme::Chiral);
             let (gs, _) = compute_gap_ratio_stats(&bulk.eigenvalues, false);
             println!(
                 "  {:8} | {:12} | Closed H   | N={:4} null={:3} deg={:.4} | <r>={:.5}±{:.5} | t={:.2}s",
                 label, "A_c3", n, gs.null_kernel_count, gs.degeneracy_fraction, gs.mean_r, gs.se_jack, bulk.solve_seconds
             );
+            closed_bulk_timings.push((label.clone(), "A_c3".to_string(), bulk.solve_seconds));
             closed_bulk.push(ClosedBulkEntry {
                 quadrant: "Q3_3D_planar".to_string(),
                 group_label: label.clone(),
@@ -622,13 +659,11 @@ fn main() {
                 condition: "A_c3".to_string(),
                 n,
                 gap_stats: gs,
-                elapsed_seconds: bulk.solve_seconds,
             });
         }
 
-        // Quadrant 3: Planar Folner Cut
         let cut_planar = c3_planar_cut(&g);
-        entries.push(run_factorial_entry(
+        push_entry(run_factorial_entry(
             "Q3_3D_planar",
             3,
             "planar_folner",
@@ -641,7 +676,7 @@ fn main() {
             false,
             &rk_bench,
         ));
-        entries.push(run_factorial_entry(
+        push_entry(run_factorial_entry(
             "Q3_3D_planar",
             3,
             "planar_folner",
@@ -655,10 +690,9 @@ fn main() {
             &rk_bench,
         ));
 
-        // Quadrant 4: Quadratic Sheared Non-Folner Cut
         let cut_shear = c3_shear_cut(&g);
         let do_2core = m_mod == 12;
-        entries.push(run_factorial_entry(
+        push_entry(run_factorial_entry(
             "Q4_3D_shear",
             3,
             "quadratic_shear",
@@ -671,7 +705,7 @@ fn main() {
             do_2core,
             &rk_bench,
         ));
-        entries.push(run_factorial_entry(
+        push_entry(run_factorial_entry(
             "Q4_3D_shear",
             3,
             "quadratic_shear",
@@ -686,9 +720,7 @@ fn main() {
         ));
     }
 
-    // =========================================================================
     // GLOBAL ODD-TRACE PARTICLE-HOLE OBSTRUCTION AUDIT (EXACT GAUSSIAN INTEGERS)
-    // =========================================================================
     println!("\n=== GLOBAL ODD-TRACE PARTICLE-HOLE OBSTRUCTION AUDIT (EXACT i64 Z[i]) ===");
     let mut odd_traces = Vec::new();
     for q in [13u32, 17, 19, 23] {
@@ -697,7 +729,7 @@ fn main() {
         for k in [3usize, 5, 7] {
             let row = OddTraceAuditRow::compute(&lbl, q, &g.neighbors, k, WeightScheme::Chiral);
             println!(
-                "  {:17} | k={:1} | (H^{k})_{{0,0}} = {:10} + {:2}i | Tr(H^{k}) = {:14} | obstructed={}",
+                "  {:18} | k={:1} | (H^{k})_{{0,0}} = {:10} + {:2}i | Tr(H^{k}) = {:14} | obstructed={}",
                 row.group_label, row.power_k, row.diag_re, row.diag_im, row.trace_re, row.particle_hole_obstructed
             );
             odd_traces.push(row);
@@ -705,10 +737,10 @@ fn main() {
     }
     for m_mod in [16u32, 20, 24, 28] {
         let g = CompositeRingGraph::new(m_mod);
-        let lbl = format!("SL(2,Z/{m_mod}Z)/{{+-I}}");
+        let lbl = sl2_ring_label(m_mod);
         let row = OddTraceAuditRow::compute(&lbl, m_mod, &g.neighbors, 3, WeightScheme::Chiral);
         println!(
-            "  {:17} | k=3 | (H^3)_{{0,0}} = {:10} + {:2}i | Tr(H^3) = {:14} | obstructed={}",
+            "  {:18} | k=3 | (H^3)_{{0,0}} = {:10} + {:2}i | Tr(H^3) = {:14} | obstructed={}",
             row.group_label, row.diag_re, row.diag_im, row.trace_re, row.particle_hole_obstructed
         );
         odd_traces.push(row);
@@ -718,7 +750,7 @@ fn main() {
         let lbl = format!("p3_{m_mod}");
         let row = OddTraceAuditRow::compute(&lbl, m_mod, &g.neighbors, 3, WeightScheme::Chiral);
         println!(
-            "  {:17} | k=3 | (H^3)_{{0,0}} = {:10} + {:2}i | Tr(H^3) = {:14} | obstructed={}",
+            "  {:18} | k=3 | (H^3)_{{0,0}} = {:10} + {:2}i | Tr(H^3) = {:14} | obstructed={}",
             row.group_label, row.diag_re, row.diag_im, row.trace_re, row.particle_hole_obstructed
         );
         odd_traces.push(row);
@@ -728,7 +760,7 @@ fn main() {
         let lbl = format!("c3_{m_mod}");
         let row = OddTraceAuditRow::compute(&lbl, m_mod, &g.neighbors, 3, WeightScheme::Chiral);
         println!(
-            "  {:17} | k=3 | (H^3)_{{0,0}} = {:10} + {:2}i | Tr(H^3) = {:14} | obstructed={}",
+            "  {:18} | k=3 | (H^3)_{{0,0}} = {:10} + {:2}i | Tr(H^3) = {:14} | obstructed={}",
             row.group_label, row.diag_re, row.diag_im, row.trace_re, row.particle_hole_obstructed
         );
         odd_traces.push(row);
@@ -739,7 +771,7 @@ fn main() {
         for k in [3usize, 5, 7] {
             let row = OddTraceAuditRow::compute(lbl, 12, &g.neighbors, k, WeightScheme::Chiral);
             println!(
-                "  {:17} | k={:1} | (H^{k})_{{0,0}} = {:10} + {:2}i | Tr(H^{k}) = {:14} | obstructed={}",
+                "  {:18} | k={:1} | (H^{k})_{{0,0}} = {:10} + {:2}i | Tr(H^{k}) = {:14} | obstructed={}",
                 row.group_label, row.power_k, row.diag_re, row.diag_im, row.trace_re, row.particle_hole_obstructed
             );
             odd_traces.push(row);
@@ -751,7 +783,9 @@ fn main() {
 
     let output = Round6Output {
         metadata: Round6Metadata {
-            experiment_name: "Incommensurate-Cut Conjecture (Conjecture 1) — Round 6 2x2 Amenable Dimension x Cut-Shear Factorial + Odd-Trace Audit".to_string(),
+            experiment_name:
+                "Incommensurate-Cut Conjecture (Conjecture 1) — Round 6 2x2 Amenable Dimension x Cut-Shear Factorial + Odd-Trace Audit"
+                    .to_string(),
             p3_moduli: p3_moduli.to_vec(),
             c3_moduli: c3_moduli.to_vec(),
             e0_shift: E0_SHIFT,
@@ -766,7 +800,6 @@ fn main() {
             slope_w_gue: SIGMA2_SLOPE_GUE,
             w_benchmarks: w_bench,
             rk_benchmarks: rk_bench,
-            total_wall_seconds,
         },
         q1_p3_planar_topologies,
         closed_bulk,
@@ -777,10 +810,21 @@ fn main() {
     let json_file = File::create("results/round6_metrics.json").unwrap();
     serde_json::to_writer_pretty(BufWriter::new(json_file), &output).unwrap();
 
+    write_timing_json(
+        "round6",
+        &Round6Timings {
+            binary: "round6".to_string(),
+            total_wall_seconds,
+            closed_bulk_seconds: closed_bulk_timings,
+            entries: entry_timings,
+        },
+    );
+
     println!("\n==========================================================================================================================================");
     println!("Round 6 complete in {:.2}s.", total_wall_seconds);
     println!("Saved: results/round6_metrics.json");
     println!("Saved: results/round6_summary.csv");
     println!("Saved: results/round6_W_curves.csv");
+    println!("Saved: logs/timings/round6.json");
     println!("==========================================================================================================================================");
 }

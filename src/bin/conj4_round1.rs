@@ -1,40 +1,27 @@
-#![allow(dead_code)]
-#[path = "../round2/mod.rs"]
-mod round2;
-#[path = "../round3/mod.rs"]
-mod round3;
-#[path = "../round4/mod.rs"]
-mod round4;
-#[path = "../round5/mod.rs"]
-mod round5;
-#[path = "../round6/mod.rs"]
-mod round6;
-#[path = "../conj2/mod.rs"]
-mod conj2;
-#[path = "../conj2_r2/mod.rs"]
-mod conj2_r2;
-#[path = "../conj4/mod.rs"]
-mod conj4;
-
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::time::Instant;
 
-use incommensurate_cut_experiment::group::{PslGraph, WeightScheme};
-use serde::Serialize;
-
-use conj2::weyl::{build_c3_uncut, build_c3_weyl, build_heis_weyl, build_p3_weyl, InducedSparseGraph};
-use conj2_r2::subriem::{build_c3_weyl_frac, build_heis_uncut, build_p3_weyl_frac};
-use conj4::covers::{
-    build_2d_torus_2cycle, build_3d_torus_2cycle, build_leray_cover_2d, build_leray_cover_3d,
-    build_p3_uncut, build_psl_4fold_borel_cover, build_psl_4fold_inc_cover, dot_f64,
+use incommensurate_cut_experiment::core::group::{PslGraph, WeightScheme};
+use incommensurate_cut_experiment::core::io::{csv_escape, write_timing_json};
+use incommensurate_cut_experiment::part2_hydro::weyl::{
+    build_c3_uncut, build_c3_weyl, build_c3_weyl_frac, build_heis_uncut, build_heis_weyl,
+    build_p3_uncut, build_p3_weyl, build_p3_weyl_frac, InducedSparseGraph,
 };
-use conj4::hodge::{HodgeCache, HodgeDecompositionReport, SimplicialNerve};
-use conj4::wilson::{
+use incommensurate_cut_experiment::part4_cech_hodge::covers::{
+    build_2d_torus_2cycle, build_3d_torus_2cycle, build_leray_cover_2d, build_leray_cover_3d,
+    build_psl_4fold_borel_cover, build_psl_4fold_conj_borel_cover, build_psl_4fold_inc_cover,
+    dot_f64,
+};
+use incommensurate_cut_experiment::part4_cech_hodge::hodge::{
+    HodgeCache, HodgeDecompositionReport, SimplicialNerve,
+};
+use incommensurate_cut_experiment::part4_cech_hodge::wilson::{
     audit_nonabelian_gauge_invariance, compute_cech_flux_block_exact, compute_cech_flux_direct,
     compute_resolvent_induced, compute_resolvent_psl, verify_uniform_cover_divergence,
     BareResolvent, GaugeInvarianceTriangleReport,
 };
+use serde::Serialize;
 
 #[derive(Serialize)]
 struct Track1SystemReport {
@@ -61,7 +48,6 @@ struct Track1SystemReport {
     slice_periods_yz: Vec<f64>,
     slice_periods_zx: Vec<f64>,
     slice_periods_xy: Vec<f64>,
-    elapsed_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -80,7 +66,6 @@ struct Track2SystemReport {
     complete_hodge: HodgeDecompositionReport,
     uniform_cover_div_max_err: f64,
     uniform_cover_div_max_rhs: f64,
-    elapsed_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -91,7 +76,6 @@ struct Conj4Metadata {
     n_track1_systems: usize,
     n_track2_systems: usize,
     n_gauge_triangles: usize,
-    total_wall_seconds: f64,
 }
 
 #[derive(Serialize)]
@@ -100,6 +84,14 @@ struct Conj4MetricsPayload {
     track1_systems: Vec<Track1SystemReport>,
     track2_systems: Vec<Track2SystemReport>,
     gauge_invariance_audit: Vec<GaugeInvarianceTriangleReport>,
+}
+
+#[derive(Serialize)]
+struct Conj4Timings {
+    binary: String,
+    total_wall_seconds: f64,
+    track1_seconds: Vec<(String, f64)>,
+    track2_seconds: Vec<(String, f64)>,
 }
 
 fn scheme_str(s: WeightScheme) -> &'static str {
@@ -119,7 +111,7 @@ fn run_track1_system(
     cache: &mut HodgeCache,
     dump_cochains: bool,
     cochain_writer: &mut BufWriter<File>,
-) -> Track1SystemReport {
+) -> (Track1SystemReport, f64) {
     let t0 = Instant::now();
     let res = compute_resolvent_induced(graph, e0);
 
@@ -164,7 +156,6 @@ fn run_track1_system(
         );
     }
 
-    // Compute slice-invariant fundamental 2-torus harmonic periods.
     let (
         c_yz,
         c_zx,
@@ -236,8 +227,12 @@ fn run_track1_system(
         for (idx, &[a, b, c]) in engine.nerve.s2.iter().enumerate() {
             writeln!(
                 cochain_writer,
-                "{run_id},{idx},{a},{b},{c},{:.10e},{:.10e},{:.10e},{:.10e}",
-                phi[idx], hv.phi_exact[idx], hv.phi_coexact[idx], hv.phi_harm[idx]
+                "{},{idx},{a},{b},{c},{:.10e},{:.10e},{:.10e},{:.10e}",
+                csv_escape(run_id),
+                phi[idx],
+                hv.phi_exact[idx],
+                hv.phi_coexact[idx],
+                hv.phi_harm[idx]
             )
             .unwrap();
         }
@@ -265,7 +260,7 @@ fn run_track1_system(
         elapsed
     );
 
-    Track1SystemReport {
+    let report = Track1SystemReport {
         run_id: run_id.to_string(),
         group_label: graph.group_label.clone(),
         cut_label: graph.cut_label.clone(),
@@ -289,8 +284,8 @@ fn run_track1_system(
         slice_periods_yz,
         slice_periods_zx,
         slice_periods_xy,
-        elapsed_seconds: elapsed,
-    }
+    };
+    (report, elapsed)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -306,7 +301,7 @@ fn run_track2_system(
     cache: &mut HodgeCache,
     dump_cochains: bool,
     cochain_writer: &mut BufWriter<File>,
-) -> Track2SystemReport {
+) -> (Track2SystemReport, f64) {
     let t0 = Instant::now();
     let n = graph.n();
 
@@ -323,7 +318,8 @@ fn run_track2_system(
         for (idx, &[a, b, c]) in cech_engine.nerve.s2.iter().enumerate() {
             writeln!(
                 cochain_writer,
-                "{run_id},{idx},{a},{b},{c},{:.10e},{:.10e},{:.10e},{:.10e}",
+                "{},{idx},{a},{b},{c},{:.10e},{:.10e},{:.10e},{:.10e}",
+                csv_escape(run_id),
                 phi_cech[idx],
                 hv_cech.phi_exact[idx],
                 hv_cech.phi_coexact[idx],
@@ -354,7 +350,7 @@ fn run_track2_system(
 
     let elapsed = t0.elapsed().as_secs_f64();
     println!(
-        "[T2] {:22} | q={:2} N={:4} | Cech N=({},{},{},{}) b={:?} ||Phi||={:.4e} f=({:.4}, {:.4}, {:.4}) B_rel={:.4} | K8 f=({:.4}, {:.4}, {:.4}) div_id_err={:.2e} | {:.2}s",
+        "[T2] {:26} | q={:2} N={:4} | Cech N=({},{},{},{}) b={:?} ||Phi||={:.4e} f=({:.4}, {:.4}, {:.4}) B_rel={:.4} | K8 f=({:.4}, {:.4}, {:.4}) div_id_err={:.2e} | {:.2}s",
         run_id,
         graph.q,
         n,
@@ -375,7 +371,7 @@ fn run_track2_system(
         elapsed
     );
 
-    Track2SystemReport {
+    let report = Track2SystemReport {
         run_id: run_id.to_string(),
         group_label: format!("PSL(2,F_{})", graph.q),
         cut_label: cut_label.to_string(),
@@ -390,8 +386,8 @@ fn run_track2_system(
         complete_hodge: hv_comp.report,
         uniform_cover_div_max_err: div_max_err,
         uniform_cover_div_max_rhs: div_max_rhs,
-        elapsed_seconds: elapsed,
-    }
+    };
+    (report, elapsed)
 }
 
 fn main() {
@@ -414,13 +410,19 @@ fn main() {
     println!("==========================================================================================");
 
     let mut track1 = Vec::new();
+    let mut track1_seconds = Vec::new();
+    let mut push_t1 = |(r, t): (Track1SystemReport, f64)| {
+        track1_seconds.push((r.run_id.clone(), t));
+        track1.push(r);
+    };
+
     let e0_half = 0.5f64;
     let e0_m13 = -1.0 / 3.0;
     let e0_p13 = 1.0 / 3.0;
 
-    // --- 1. 3D Chiral Weyl (f_R = 3/4, L = 4) ---
+    // 1. 3D Chiral Weyl (f_R = 3/4, L = 4)
     let g_c3_8_d34 = build_c3_weyl(8, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "D_c3_8_weyl_f34_L4_e05",
         "D_chiral_weyl_3d",
         &g_c3_8_d34,
@@ -432,7 +434,7 @@ fn main() {
     ));
 
     let g_c3_12_d34 = build_c3_weyl(12, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "D_c3_12_weyl_f34_L4_e05",
         "D_chiral_weyl_3d",
         &g_c3_12_d34,
@@ -443,9 +445,9 @@ fn main() {
         &mut cochain_writer,
     ));
 
-    // --- 2. 3D Stronger-Vacancy Chiral Weyl (f_R = 5/8, L = 4) ---
+    // 2. 3D Stronger-Vacancy Chiral Weyl (f_R = 5/8, L = 4)
     let g_c3_8_d58 = build_c3_weyl_frac(8, 5, 8, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "D_c3_8_weyl_f58_L4_e05",
         "D_chiral_weyl_3d_f58",
         &g_c3_8_d58,
@@ -457,7 +459,7 @@ fn main() {
     ));
 
     let g_c3_12_d58 = build_c3_weyl_frac(12, 5, 8, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "D_c3_12_weyl_f58_L4_e05",
         "D_chiral_weyl_3d_f58",
         &g_c3_12_d58,
@@ -468,8 +470,8 @@ fn main() {
         &mut cochain_writer,
     ));
 
-    // --- 3. Cover-Refinement (L=3 on c3_12) & Rational Shift Sweep (E_0 in {-1/3, +1/3, +1/2}) ---
-    track1.push(run_track1_system(
+    // 3. Cover-Refinement (L=3 on c3_12) & Rational Shift Sweep
+    push_t1(run_track1_system(
         "D_c3_12_weyl_f34_L3_e05",
         "D_chiral_weyl_3d_L3",
         &g_c3_12_d34,
@@ -479,7 +481,7 @@ fn main() {
         false,
         &mut cochain_writer,
     ));
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "D_c3_8_weyl_f34_L4_em13",
         "D_chiral_weyl_3d_shift",
         &g_c3_8_d34,
@@ -489,7 +491,7 @@ fn main() {
         false,
         &mut cochain_writer,
     ));
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "D_c3_8_weyl_f34_L4_ep13",
         "D_chiral_weyl_3d_shift",
         &g_c3_8_d34,
@@ -499,7 +501,7 @@ fn main() {
         false,
         &mut cochain_writer,
     ));
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "D_c3_12_weyl_f34_L3_em13",
         "D_chiral_weyl_3d_L3_shift",
         &g_c3_12_d34,
@@ -509,7 +511,7 @@ fn main() {
         false,
         &mut cochain_writer,
     ));
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "D_c3_12_weyl_f34_L3_ep13",
         "D_chiral_weyl_3d_L3_shift",
         &g_c3_12_d34,
@@ -520,9 +522,9 @@ fn main() {
         &mut cochain_writer,
     ));
 
-    // --- 4. 3D Uncut Chiral Controls (L = 4) ---
+    // 4. 3D Uncut Chiral Controls (L = 4)
     let g_c3_8_unc = build_c3_uncut(8, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "A_c3_8_uncut_L4_e05",
         "A_uncut_chiral_3d",
         &g_c3_8_unc,
@@ -533,7 +535,7 @@ fn main() {
         &mut cochain_writer,
     ));
     let g_c3_12_unc = build_c3_uncut(12, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "A_c3_12_uncut_L4_e05",
         "A_uncut_chiral_3d",
         &g_c3_12_unc,
@@ -544,9 +546,9 @@ fn main() {
         &mut cochain_writer,
     ));
 
-    // --- 5. 3D Real +1 T-Symmetric Flatness Controls (L = 4) ---
+    // 5. 3D Real +1 T-Symmetric Flatness Controls (L = 4)
     let g_c3_8_c34 = build_c3_weyl(8, WeightScheme::Real);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "C_c3_8_weyl_f34_L4_e05",
         "C_real_weyl_3d",
         &g_c3_8_c34,
@@ -557,7 +559,7 @@ fn main() {
         &mut cochain_writer,
     ));
     let g_c3_12_c34 = build_c3_weyl(12, WeightScheme::Real);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "C_c3_12_weyl_f34_L4_e05",
         "C_real_weyl_3d",
         &g_c3_12_c34,
@@ -568,9 +570,9 @@ fn main() {
         &mut cochain_writer,
     ));
 
-    // --- 6. 3D Nilpotent Sub-Riemannian Heis_3(Z/mZ) (L = 4, Chiral) ---
+    // 6. 3D Nilpotent Sub-Riemannian Heis_3(Z/mZ) (L = 4, Chiral)
     let g_heis12_d34 = build_heis_weyl(12, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "D_heis12_weyl_f34_L4_e05",
         "D_heis_chiral_weyl",
         &g_heis12_d34,
@@ -581,7 +583,7 @@ fn main() {
         &mut cochain_writer,
     ));
     let g_heis16_d34 = build_heis_weyl(16, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "D_heis16_weyl_f34_L4_e05",
         "D_heis_chiral_weyl",
         &g_heis16_d34,
@@ -592,7 +594,7 @@ fn main() {
         &mut cochain_writer,
     ));
     let g_heis12_unc = build_heis_uncut(12, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "A_heis12_uncut_L4_e05",
         "A_heis_uncut_chiral",
         &g_heis12_unc,
@@ -603,9 +605,9 @@ fn main() {
         &mut cochain_writer,
     ));
 
-    // --- 7. 2D Crystal Controls (L = 4, 16 patches, b = (1, 2, 1, 0)) ---
+    // 7. 2D Crystal Controls (L = 4, 16 patches, b = (1, 2, 1, 0))
     let g_p3_16_d34 = build_p3_weyl(16, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "B_p3_16_weyl_f34_L4_e05",
         "B_2d_weyl_f34_chiral",
         &g_p3_16_d34,
@@ -616,7 +618,7 @@ fn main() {
         &mut cochain_writer,
     ));
     let g_p3_16_d58 = build_p3_weyl_frac(16, 5, 8, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "B_p3_16_weyl_f58_L4_e05",
         "B_2d_weyl_f58_chiral",
         &g_p3_16_d58,
@@ -627,7 +629,7 @@ fn main() {
         &mut cochain_writer,
     ));
     let g_p3_24_d34 = build_p3_weyl(24, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "B_p3_24_weyl_f34_L4_e05",
         "B_2d_weyl_f34_chiral",
         &g_p3_24_d34,
@@ -638,7 +640,7 @@ fn main() {
         &mut cochain_writer,
     ));
     let g_p3_24_d58 = build_p3_weyl_frac(24, 5, 8, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "B_p3_24_weyl_f58_L4_e05",
         "B_2d_weyl_f58_chiral",
         &g_p3_24_d58,
@@ -649,7 +651,7 @@ fn main() {
         &mut cochain_writer,
     ));
     let g_p3_24_unc = build_p3_uncut(24, WeightScheme::Chiral);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "A_p3_24_uncut_L4_e05",
         "A_2d_uncut_chiral",
         &g_p3_24_unc,
@@ -660,7 +662,7 @@ fn main() {
         &mut cochain_writer,
     ));
     let g_p3_24_c34 = build_p3_weyl(24, WeightScheme::Real);
-    track1.push(run_track1_system(
+    push_t1(run_track1_system(
         "C_p3_24_weyl_f34_L4_e05",
         "C_2d_weyl_f34_real",
         &g_p3_24_c34,
@@ -671,22 +673,28 @@ fn main() {
         &mut cochain_writer,
     ));
 
-    // =========================================================================================
     // TRACK 2 — Coordinate-Free Algebraic 4-Fold Covers on PSL(2, F_13) & PSL(2, F_17)
-    // =========================================================================================
-    println!("\n--- TRACK 2: COORDINATE-FREE PSL(2, F_q) 4-FOLD COVERS & NON-ABELIAN U(M_a) GAUGE AUDIT ---");
+    // Includes Inc (S^3), Shifted Borel (S^1), and Matched-S^3 4-Subgroup Conjugate-Borel!
+    println!("\n--- TRACK 2: COORDINATE-FREE PSL(2, F_q) 4-FOLD COVERS (INC, BOREL, CONJ-BOREL S^3) & U(M_a) GAUGE AUDIT ---");
     let mut track2 = Vec::new();
+    let mut track2_seconds = Vec::new();
     let mut gauge_reports = Vec::new();
+
+    let mut push_t2 = |(r, t): (Track2SystemReport, f64)| {
+        track2_seconds.push((r.run_id.clone(), t));
+        track2.push(r);
+    };
 
     for &q in &[13u32, 17u32] {
         let psl = PslGraph::new(q);
         let inc_patches = build_psl_4fold_inc_cover(&psl);
         let borel_patches = build_psl_4fold_borel_cover(&psl);
+        let conj_borel_patches = build_psl_4fold_conj_borel_cover(&psl);
 
         let res_chiral = compute_resolvent_psl(&psl, WeightScheme::Chiral, e0_half);
         let res_real = compute_resolvent_psl(&psl, WeightScheme::Real, e0_half);
 
-        track2.push(run_track2_system(
+        push_t2(run_track2_system(
             &format!("D_psl{q}_inc_cover"),
             "inc_4fold",
             "D_psl_inc_cover",
@@ -699,7 +707,7 @@ fn main() {
             true,
             &mut cochain_writer,
         ));
-        track2.push(run_track2_system(
+        push_t2(run_track2_system(
             &format!("C_psl{q}_inc_cover"),
             "inc_4fold",
             "C_psl_inc_cover",
@@ -712,7 +720,7 @@ fn main() {
             false,
             &mut cochain_writer,
         ));
-        track2.push(run_track2_system(
+        push_t2(run_track2_system(
             &format!("B_psl{q}_borel_cover"),
             "borel_4fold",
             "B_psl_borel_cover",
@@ -725,6 +733,32 @@ fn main() {
             true,
             &mut cochain_writer,
         ));
+
+        let (conj_rep, conj_t) = run_track2_system(
+            &format!("B_psl{q}_conj_borel_cover"),
+            "conj_borel_4fold",
+            "B_psl_conj_borel_cover",
+            &psl,
+            WeightScheme::Chiral,
+            &conj_borel_patches,
+            &res_chiral,
+            e0_half,
+            &mut cache,
+            true,
+            &mut cochain_writer,
+        );
+        assert_eq!(
+            (
+                conj_rep.cech_hodge.n0,
+                conj_rep.cech_hodge.n1,
+                conj_rep.cech_hodge.n2,
+                conj_rep.cech_hodge.n3,
+                conj_rep.cech_hodge.betti
+            ),
+            (8, 24, 32, 16, [1, 0, 0, 1]),
+            "B_psl{q}_conj_borel_cover must have exact S^3 cross-polytope nerve"
+        );
+        push_t2((conj_rep, conj_t));
 
         if q == 13 {
             if let BareResolvent::Complex { ref g, .. } = res_chiral {
@@ -758,7 +792,7 @@ fn main() {
 
     cochain_writer.flush().unwrap();
 
-    // Write results/conj4_round1_summary.csv
+    // Write results/conj4_round1_summary.csv (deterministic, timing-free, RFC-4180 escaped)
     {
         let mut sw = BufWriter::new(
             File::create("results/conj4_round1_summary.csv")
@@ -766,18 +800,18 @@ fn main() {
         );
         writeln!(
             sw,
-            "track,run_id,group_label,cut_label,condition,scheme,spatial_dim,m_or_q,dim_gc,cover_l,e0,n0,n1,n2,n3,b0,b1,b2,b3,delta2_gap,phi_norm2,f_exact,f_coexact,f_harm,bianchi_norm2,bianchi_rel,div_norm2,c_yz,c_zx,c_xy,c_harm_norm,cos_111,vert_horiz_ratio,max_slice_drift,div_id_err,inv_rel_res,elapsed_s"
+            "track,run_id,group_label,cut_label,condition,scheme,spatial_dim,m_or_q,dim_gc,cover_l,e0,n0,n1,n2,n3,b0,b1,b2,b3,delta2_gap,phi_norm2,f_exact,f_coexact,f_harm,bianchi_norm2,bianchi_rel,div_norm2,c_yz,c_zx,c_xy,c_harm_norm,cos_111,vert_horiz_ratio,max_slice_drift,div_id_err,inv_rel_res"
         )
         .unwrap();
         for r in &track1 {
             writeln!(
                 sw,
-                "Track1,{},{},{},{},{},{},{},{},{},{:.6},{},{},{},{},{},{},{},{},{:.6e},{:.8e},{:.8},{:.8},{:.8},{:.8e},{:.8},{:.8e},{:.8e},{:.8e},{:.8e},{:.8e},{},{},{:.3e},,{:.3e},{:.3}",
-                r.run_id,
-                r.group_label,
-                r.cut_label,
-                r.condition,
-                r.scheme,
+                "Track1,{},{},{},{},{},{},{},{},{},{:.6},{},{},{},{},{},{},{},{},{:.6e},{:.8e},{:.8},{:.8},{:.8},{:.8e},{:.8},{:.8e},{:.8e},{:.8e},{:.8e},{:.8e},{},{},{:.3e},,{:.3e}",
+                csv_escape(&r.run_id),
+                csv_escape(&r.group_label),
+                csv_escape(&r.cut_label),
+                csv_escape(&r.condition),
+                csv_escape(&r.scheme),
                 r.spatial_dim,
                 r.m,
                 r.dim_gc,
@@ -806,20 +840,19 @@ fn main() {
                 r.cos_111.map_or(String::new(), |v| format!("{v:.8}")),
                 r.vert_horiz_ratio.map_or(String::new(), |v| format!("{v:.8}")),
                 r.max_slice_drift,
-                r.inv_rel_res,
-                r.elapsed_seconds
+                r.inv_rel_res
             )
             .unwrap();
         }
         for r in &track2 {
             writeln!(
                 sw,
-                "Track2_Cech,{},{},{},{},{},0,{},{},4,{:.6},{},{},{},{},{},{},{},{},{:.6e},{:.8e},{:.8},{:.8},{:.8},{:.8e},{:.8},{:.8e},,,,,,,,{:.3e},{:.3e},{:.3}",
-                r.run_id,
-                r.group_label,
-                r.cut_label,
-                r.condition,
-                r.scheme,
+                "Track2_Cech,{},{},{},{},{},0,{},{},4,{:.6},{},{},{},{},{},{},{},{},{:.6e},{:.8e},{:.8},{:.8},{:.8},{:.8e},{:.8},{:.8e},,,,,,,,{:.3e},{:.3e}",
+                csv_escape(&r.run_id),
+                csv_escape(&r.group_label),
+                csv_escape(&r.cut_label),
+                csv_escape(&r.condition),
+                csv_escape(&r.scheme),
                 r.q,
                 r.n_total,
                 r.e0,
@@ -840,18 +873,18 @@ fn main() {
                 r.cech_hodge.bianchi_rel,
                 r.cech_hodge.div_norm2,
                 r.uniform_cover_div_max_err,
-                r.inv_rel_res,
-                r.elapsed_seconds
+                r.inv_rel_res
             )
             .unwrap();
+            let k8_id = format!("{}_K8", r.run_id);
             writeln!(
                 sw,
-                "Track2_K8,{}_K8,{},{},{},{},0,{},{},4,{:.6},{},{},{},{},{},{},{},{},{:.6e},{:.8e},{:.8},{:.8},{:.8},{:.8e},{:.8},{:.8e},,,,,,,,{:.3e},{:.3e},{:.3}",
-                r.run_id,
-                r.group_label,
-                r.cut_label,
-                r.condition,
-                r.scheme,
+                "Track2_K8,{},{},{},{},{},0,{},{},4,{:.6},{},{},{},{},{},{},{},{},{:.6e},{:.8e},{:.8},{:.8},{:.8},{:.8e},{:.8},{:.8e},,,,,,,,{:.3e},{:.3e}",
+                csv_escape(&k8_id),
+                csv_escape(&r.group_label),
+                csv_escape(&r.cut_label),
+                csv_escape(&r.condition),
+                csv_escape(&r.scheme),
                 r.q,
                 r.n_total,
                 r.e0,
@@ -872,8 +905,7 @@ fn main() {
                 r.complete_hodge.bianchi_rel,
                 r.complete_hodge.div_norm2,
                 r.uniform_cover_div_max_err,
-                r.inv_rel_res,
-                r.elapsed_seconds
+                r.inv_rel_res
             )
             .unwrap();
         }
@@ -895,7 +927,7 @@ fn main() {
             writeln!(
                 gw,
                 "{},{},{},{},{},{:.3e},{:.12e},{:.12e},{:.3e},{:.3e},{:.3e},{:.8e},{:.8e},{:.8e}",
-                r.group_label,
+                csv_escape(&r.group_label),
                 r.triangle[0],
                 r.triangle[1],
                 r.triangle[2],
@@ -918,13 +950,14 @@ fn main() {
     let total_wall = t_global.elapsed().as_secs_f64();
     let payload = Conj4MetricsPayload {
         metadata: Conj4Metadata {
-            experiment_name: "Conjecture 4 (Round 1): Zero-Scaffolding Cech-Wilson Curvature & Combinatorial Hodge Decomposition".to_string(),
+            experiment_name:
+                "Conjecture 4 (Round 1): Zero-Scaffolding Cech-Wilson Curvature & Combinatorial Hodge Decomposition"
+                    .to_string(),
             e0_default: e0_half,
             e0_shifts: vec![e0_m13, e0_p13, e0_half],
             n_track1_systems: track1.len(),
             n_track2_systems: track2.len(),
             n_gauge_triangles: gauge_reports.len(),
-            total_wall_seconds: total_wall,
         },
         track1_systems: track1,
         track2_systems: track2,
@@ -936,6 +969,16 @@ fn main() {
     serde_json::to_writer_pretty(BufWriter::new(json_file), &payload)
         .expect("Failed to write JSON");
 
+    write_timing_json(
+        "conj4_round1",
+        &Conj4Timings {
+            binary: "conj4_round1".to_string(),
+            total_wall_seconds: total_wall,
+            track1_seconds,
+            track2_seconds,
+        },
+    );
+
     println!(
         "\nCONJECTURE 4 (ROUND 1) COMPLETE: {} Track 1 + {} Track 2 systems + {} Gauge triangles in {:.2}s.",
         payload.metadata.n_track1_systems,
@@ -943,4 +986,5 @@ fn main() {
         payload.metadata.n_gauge_triangles,
         total_wall
     );
+    println!("Saved logs/timings/conj4_round1.json");
 }
