@@ -24,3 +24,7 @@ import IncommensurateCut.Conjecture4.UniformCoverDivergence
 import IncommensurateCut.Conjecture4.CombinatorialHodge
 import IncommensurateCut.Conjecture4.ChiralTriangleFlux
 import IncommensurateCut.Conjecture4.PoleMechanism
+
+-- NT Conjectures 1 & 2: Carry-Scrambling, Multiplicative Gauge Triviality, Synthetic Dimension & {2,3} Witnesses
+import IncommensurateCut.NTCarry.CarryScrambling
+import IncommensurateCut.NTCarry.SyntheticDimension

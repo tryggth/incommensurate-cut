@@ -159,5 +159,41 @@ permitting ONLY standard Lean foundations `{propext, Classical.choice, Quot.soun
 #print axioms IncommensurateCut.Conjecture4.pvResolvent_isHermitian
 #print axioms IncommensurateCut.Conjecture4.pvResolvent_cechFlux_swap_bc
 
+-- NT Conjectures 1 & 2: NTCarry/CarryScrambling.lean (21 theorems)
+#print axioms IncommensurateCut.NTCarry.card_multBoundary_eq_card_dropMax
+#print axioms IncommensurateCut.NTCarry.multGauge_unitary
+#print axioms IncommensurateCut.NTCarry.multGauge_conj_isReal
+#print axioms IncommensurateCut.NTCarry.multGauge_schurSelfEnergy_isReal
+#print axioms IncommensurateCut.NTCarry.multGauge_schurHeff_isReal
+#print axioms IncommensurateCut.NTCarry.multGauge_schurSelfEnergy_cechFlux_eq_zero
+#print axioms IncommensurateCut.NTCarry.multGauge_schurHeff_cechFlux_eq_zero
+#print axioms IncommensurateCut.NTCarry.dirichletGauge_strips_mult_phase
+#print axioms IncommensurateCut.NTCarry.eulerCycle_holonomy_eq
+#print axioms IncommensurateCut.NTCarry.partialCarry_axisGauge_strips_phase
+#print axioms IncommensurateCut.NTCarry.odometer_topShift_comm
+#print axioms IncommensurateCut.NTCarry.odometerMat_topShiftMat_comm
+#print axioms IncommensurateCut.NTCarry.orderSucc_interleaving_criterion
+#print axioms IncommensurateCut.NTCarry.allInt_distributivity_ne
+#print axioms IncommensurateCut.NTCarry.allInt_coprime_succ
+#print axioms IncommensurateCut.NTCarry.exists_two_three_smooth_between
+#print axioms IncommensurateCut.NTCarry.unique_parallel_edge_one_two
+#print axioms IncommensurateCut.NTCarry.s2_witness_1234_isHermitian
+#print axioms IncommensurateCut.NTCarry.s2_witness_1234_trace_cube_eq_six
+#print axioms IncommensurateCut.NTCarry.s2_witness_1234_no_chiral_ph
+#print axioms IncommensurateCut.NTCarry.s2_witness_1234_holonomy_eq_neg_I
+
+-- NT Conjectures 1 & 2 Round 2: NTCarry/SyntheticDimension.lean (11 theorems)
+#print axioms IncommensurateCut.NTCarry.rankOne_toeplitz_unitary
+#print axioms IncommensurateCut.NTCarry.rankOne_toeplitz_gauge
+#print axioms IncommensurateCut.NTCarry.isosceles_planar_relation
+#print axioms IncommensurateCut.NTCarry.isosceles_ball_eq_hexBall
+#print axioms IncommensurateCut.NTCarry.card_hexBall
+#print axioms IncommensurateCut.NTCarry.isosceles_ball_card_le
+#print axioms IncommensurateCut.NTCarry.diophantine_chord_octahedral_inj
+#print axioms IncommensurateCut.NTCarry.card_diophantine_chord_ball
+#print axioms IncommensurateCut.NTCarry.twoPrime_unique_powTwo_in_extBoundary
+#print axioms IncommensurateCut.NTCarry.card_twoPrime_extBoundary_eq_add_one
+#print axioms IncommensurateCut.NTCarry.carryDefect_inj_dropPrime
+
 def main : IO Unit :=
-  IO.println "Verified all 117 theorems across 17 Lean 4 modules (0 sorry, 0 custom axioms)."
+  IO.println "Verified all 149 theorems across 19 Lean 4 modules (0 sorry, 0 custom axioms)."
