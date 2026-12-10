@@ -33,7 +33,7 @@
     linkcolor=accent,
     urlcolor=subaccent,
     citecolor=subaccent,
-    pdftitle={Incommensurate Cuts of Deterministic Chiral Cayley Graphs: GUE Universality, Q(i) Hydrodynamics, Deterministic ETH, and Combinatorial 2-Hodge Curvature},
+    pdftitle={Incommensurate Cuts of Deterministic Chiral Cayley Graphs: GUE Universality, Q(i) Hydrodynamics, ETH, 2-Hodge Curvature, Prime-Carry Complexes, and the Cut-Connection Equipment},
     pdfauthor={Jim Walters}
 }
 
@@ -58,7 +58,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
-\fancyhead[L]{\footnotesize\textcolor{subaccent}{\textsc{Incommensurate Cuts of Deterministic Chiral Cayley Graphs (Parts I--IV)}}}
+\fancyhead[L]{\footnotesize\textcolor{subaccent}{\textsc{Incommensurate Cuts of Deterministic Chiral Cayley Graphs (Parts I--VI)}}}
 \fancyhead[R]{\footnotesize\textcolor{subaccent}{\thepage}}
 
 \setlist{leftmargin=1.45em, itemsep=0.10em, topsep=0.16em, parsep=0.05em}
@@ -116,12 +116,12 @@
   \begin{list}{}{\leftmargin=0.25cm\rightmargin=0.25cm\topsep=0pt\parsep=0.10em}\item\relax\footnotesize\linespread{0.92}\selectfont%
 }{\end{list}}
 
-\title{\vspace{-1.65cm}\textbf{\textcolor{accent}{\Large Incommensurate Cuts of Deterministic Chiral Cayley Graphs: \\ $\mathrm{GUE}$ Universality, $\mathbb{Q}(i)$ Hydrodynamics, $\mathrm{ETH}$, and $2$-Hodge Curvature}}}
+\title{\vspace{-1.65cm}\textbf{\textcolor{accent}{\Large Incommensurate Cuts of Deterministic Chiral Cayley Graphs: \\ $\mathrm{GUE}$ Universality, $\mathbb{Q}(i)$ Hydrodynamics, $\mathrm{ETH}$, $2$-Hodge Curvature, \\ Prime-Carry Complexes, and the Traced Cut-Connection Equipment $\mathcal{E}_{\mathrm{Cut}}$}}}
 \author{Jim Walters \\[-0.08em]
 \small Independent Researcher, Port Townsend, Washington \\[0.12em]
-\small Companion Artifact: \texttt{incommensurate-cut} (\texttt{v4.0.0}: 12 Rust Binaries, 16 Integration Tests, \\[-0.1em]
-\small 117 Zero-\texttt{sorry} Lean 4 Theorems across 17 Modules, 14 Vector PDF Figures, Zero PRNGs)}
-\date{\vspace{-0.28cm}December 6, 2026}
+\small Companion Artifact: \texttt{incommensurate-cut} (\texttt{v5.0.0}: 18 Rust Binaries, 45 Integration Tests, \\[-0.1em]
+\small 215 Zero-\texttt{sorry} Lean 4 Theorems across 24 Modules, 20 Vector PDF Figures, 72 Datasets, Zero PRNGs)}
+\date{\vspace{-0.28cm}December 10, 2026}
 
 \begin{document}
 
@@ -132,38 +132,35 @@
 \vspace{0.08cm}
 
 \begin{abstract}
-\noindent Can static Random Matrix Theory universality, irreversible isotropic continuum hydrodynamics, microscopic Eigenstate Thermalization (ETH), and non-Abelian gauge curvature with topological harmonic cohomology all emerge from a strictly discrete, deterministic combinatorial network with \textbf{zero random numbers, zero irrational edge phases, zero auxiliary SVD/polar scaffolding, and purely rational $\mathbb{Q}(i)$ unitary step operators}? This unified four-part archival monograph establishes the finite-$N$ formal foundations and finite-size empirical evidence across deterministic $6$-regular Gaussian-integer ($\mathbb{Z}[i]$) Cayley graphs partitioned by incommensurate integer cuts.
+\noindent Can static Random Matrix Theory universality, irreversible isotropic continuum hydrodynamics, microscopic Eigenstate Thermalization (ETH), non-Abelian gauge curvature with topological harmonic cohomology, and universal arithmetic carry-scrambling transitions all emerge from a strictly discrete, deterministic combinatorial network with \textbf{zero random numbers, zero irrational edge phases, zero auxiliary SVD/polar scaffolding, and purely rational $\mathbb{Q}(i)$ unitary step operators}? Structured in a three-movement \textbf{Bookend Hourglass Architecture}, this six-part archival monograph establishes the finite-$N$ formal foundations and pre-registered empirical evidence across deterministic $6$-regular Gaussian-integer ($\mathbb{Z}[i]$) Cayley graphs, prime-carry arithmetic complexes, and their unifying traced proarrow equipment $\mathcal{E}_{\mathrm{Cut}}$.
 
-\textbf{Part~I (Spectral and Harmonic Cut Geometry --- Conjecture~1):} Across $409$ recorded bit-reproducible Hermitian spectra (including $265$ full eigenvector-verified diagonalizations) spanning prime-field expanders $\PSL(2,\mathbb{F}_q)$, $100\%$ prime-free congruence rings $\SL(2,\mathbb{Z}/m\mathbb{Z})/\{\pm I\}$, nilpotent $\mathrm{Heis}_3(\mathbb{Z}/m\mathbb{Z})$, and a $2\times 2$ dimension-by-shear crystal factorial ($2\mathrm{D}\ p3_m$ vs.\ $3\mathrm{D}\ c3_m$), we isolate four structural ingredients for $\mathrm{GUE}$ ($\beta = 2$) level repulsion, unfolding-free Dyson--Mehta logarithmic stiffness ($1/\pi^2$), and Porter--Thomas eigenstates: discrete $\mathbb{Z}[i]$ chirality, macroscopic cut incommensurability, non-separable inter-mode coupling, and transient metallic growth dimension $d_{\mathrm{growth}} \ge 3$. Mechanistically, we uncover a sharp bulk--boundary complementarity between scarred bulk $H_{\mathrm{eff}}(E_0)$ and smooth boundary $\Sigma_{\partial R}(E_0)$ together with L\"owdin Cut-Gram whitening instability.
+\textbf{Front Bookend \& Movement~I (Parts~I--IV, Sections~\ref{sec:constructions}--\ref{sec:conj4_empirical}, $117$ Lean~4 Theorems):} Section~\ref{sec:intro} opens with the compactified $4$-tuple $(G, \omega, \mathcal{P}, z)$, the master rational Cayley unitary $U_z = (\eta I - i\Delta)(\eta I + i\Delta)^{-1}$, the traced equipment $\mathcal{E}_{\mathrm{Cut}}$, and the four doctrinal residuum axioms $\mathrm{A1}$--$\mathrm{A4}$. Across Parts~I--IV ($409$ closed/cut spectra, $N \le 110{,}592$ hydrodynamic simulations, $18$-system dense ETH ladders, and $177$ combinatorial $2$-Hodge decompositions), deterministic chiral cuts with $d_{\mathrm{growth}} \ge 3$ realize $\mathrm{GUE}$ ($\beta = 2$) rigidity ($\mathrm{slope}_W \to 1/\pi^2$), Porter--Thomas eigenstates, $29.3\times$ Nakajima--Zwanzig memory collapse, isotropic Fickian diffusion ($D_\parallel/D_\perp = 1.053$) bounded by a $1$-per-edge Pauli ceiling, deterministic ETH ($R_4 = 2.0032$, $\Sigma_{\mathrm{ETH}} \approx 1$ vs.\ $\approx 2$, $M^{-1/3}$ Thouless scaling, Poisson--Lorentzian Kubo duality), and rational Cauchy principal-value coexact Bianchi curvature ($f_{\mathrm{coexact}} = 48.93\%$ at $\eta = \tfrac{1}{8}$) alongside slice-invariant $H^2$ cohomology.
 
-\textbf{Part~II (Emergent $\mathbb{Q}(i)$ Hydrodynamics, Spinor Dispersion Isotropy, and Pauli Min-Cut Saturation --- Conjecture~2):} Advancing from static spectra to reversible rational Cayley unitary evolution $U_\tau = (I - i\tau H)(I + i\tau H)^{-1}$ ($\tau = \tfrac{1}{2}$, spectrally equivalent to $e^{-2i\arctan(\tau H)}$) on spatially homogeneous composite Weyl cuts ($f_R = \tfrac{3}{4}$ and $f_R = \tfrac{5}{8}$) up to $N = 98{,}304$ ($M_{\mathrm{gc}} = 73{,}728$) and $N = 110{,}592$ ($\mathrm{Heis}_3$, $M_{\mathrm{gc}} = 82{,}928$), we demonstrate: (i) $29.3\times$ monotonic decay of the exact deconvolved Nakajima--Zwanzig memory kernel $\|\mathcal{K}_j\|_F/\sqrt{K}$ ($0.0794 \to 0.0027$) versus coherent revival rebounds on uncut crystals; (ii) Fickian diffusion ($\alpha_{10\text{--}40} = 0.993$, $R^2 = 0.9995$), strictly monotonic coarse-grained entropy growth ($0$ drops vs.\ $13$ on Uncut), $1.794\times$ weak-localization enhancement ($D_{\mathrm{GUE}}/D_{\mathrm{GOE}}$), and qualitative equivalence with continuous-time $\exp(-i\Delta t H)$; (iii) second-order diffusive isotropy restoration ($D_\parallel/D_\perp = 1.053$ on $c3_{32}$ and $1.069$ in zero-seam Fourier modes, versus Real $1.209$ and $1.233$) driven by exact chiral spinor buffering once cut scattering suppresses the bare $O(t)$ screw drift; (iv) strictly downhill constitutive Fick's law relaxation ($R^2_{\mathrm{ols}} = 0.9983$, zero-intercept $R^2_{\mathrm{prop}} = 0.9607$, $0$ uphill reversals vs.\ $8$--$15$ on Uncut) for $\Delta\rho = 1.0$ many-fermion Riemann shocks well inside the sharp $1$-per-edge Pauli min-cut ceiling, alongside complete arrest of $3\mathrm{D}$ phase-focused implosions ($159.1\times$ matched Chiral, $8.0\times$ matched Real, $297.1\times$ cross-Hamiltonian Real); (v) identity-centered sub-Riemannian Carnot--Carath\'eodory horizontal diffusion ($\alpha_{\mathrm{horiz}} = 0.976$--$0.993$) and super-diffusive L\'evy vertical area surge hitting the $m^2/12$ torus ceiling on $\mathrm{Heis}_3$; and (vi) $2\mathrm{D}$ Class~A logarithmic weak-localization drag at $f_R = \tfrac{5}{8}$ contrasting with $3\mathrm{D}$ metallicity.
+\textbf{Movement~II (Part~V --- Arithmetic Prime-Carry Complexes \& Pre-Registered Pruning, Sections~\ref{sec:nt_diophantine_carry}--\ref{sec:nt_dirichlet_cooperon}, $64$ Lean~4 Theorems):} Four pre-registered number-theoretic suites (\texttt{NT-Rounds~1--4}) falsify naive hypotheses and isolate exact invariants: (i) $2$-prime $S = \{2,3\}$ cuts do \emph{not} Anderson-localize because Archimedean order lifts them to synthetic $3\mathrm{D}$ octahedral volume growth ($R \le 5$), while $\{2,3\}$ vs.\ $\{2,3,5\}$ boundary stiffness converges within $0.77\sigma$ at $|\partial R|=650$ ($N = 266{,}808$) under $O(r\ln p/\ln X_M)$ carry thinning; (ii) $3\mathrm{D}$ equal-norm Beurling$+S_{\mathrm{ord}}$ achieves $\mathrm{GUE}$ without irrational $\ln p_i/\ln p_j$, whereas pure multiplicative ($\mathrm{GOE}$), rank-$1$ ($\mathrm{1D}$ Toeplitz), $2\mathrm{D}$ hexagonal Beurling, and $3\mathrm{D}$ carry-free lattices break $\mathrm{GUE}$; (iii) on Sieve Parity (\texttt{NT-Round-3/3B}, $M \le 6144$), mean-balancing cures the $4\times 4$ volume-leak determinant ($0.117 \to 0.943$), bipartite $E_0 = 0$ parity-twin flux negation coexists with $>99.9\%$ bilinear blindness, and equal-cardinality matching confirms $\mathcal{H}_0$ ($t = -0.53$, $p = 0.60$) separating bond parity ($H_- \pm H_+$) from $0$-cell masks; and (iv) exact $\mathbb{Z}[i]$ Dirichlet characters confirm a $27/27$ $t = 0$ Katz--Sarnak $\mathrm{GOE}/\mathrm{GUE}$ switch ($\Sigma_{\mathrm{ETH}} = 1.91$ vs.\ $0.95$, $1.291\times$ Cayley return boost), critical-line $\mathrm{QR}^*-\mathrm{NQR}$ decay, hard-progression $\mathcal{H}_0$ Schur resilience (\texttt{Matched\_K128}), and a $q=5$ bare \texttt{chiral\_i} Bragg LDOS spike ($R_{\mathrm{FG}} = 18.63$).
 
-\textbf{Part~III (Deterministic Eigenstate Thermalization and the Kubo--Poisson--Lorentzian Bridge --- Conjecture~3):} Welding Part~I's static eigenstates directly onto Part~II's coarse-grained hydrodynamics across $18$ systems (up to $M_{\mathrm{gc}} = 5184$, $m \le 12$ on $c3_m$), we verify: (i) exact eigenbasis-to-Track~A autocorrelation equivalence ($\max|S_{\mathrm{eig}} - S_{\mathrm{TrackA}}| \le 3.62\times 10^{-15}$); (ii) complex-Gaussian off-diagonal ETH on $3\mathrm{D}$/$4\mathrm{D}$ chiral cuts ($R_4 = 2.0032$, $R_1 = 1.2739$, $\mathrm{KS}_{\exp} = 0.0009$ on $c3_{12}$ $O_{\mathbf{q}_{111}}$) versus real-Gaussian $\mathrm{GOE}$ ($R_4 = 3.0109$, $R_1 = 1.5715$, $\mathrm{KS}_{\chi_1^2} = 0.0007$) and breakdown on Uncut ($R_4 = 85.6$--$129.0$), Borel $\PSL(2,\mathbb{F}_{17})$ ($R_4 = 12.12$), and $2\mathrm{D}$ localized ($R_4 = 4.5$--$9.1$) controls; (iii) the universal Cooperon variance ratio $\Sigma_{\mathrm{ETH}} = 0.981 / 0.965$ (unbiased $1.014 / 0.997$, Class~A $\to 1$) versus $2.354 / 2.141$ (Class~AI $\to 2$); (iv) the $3\mathrm{D}$ diffusive Thouless diagonal scaling trend $\sigma_{\mathrm{diag}}^2(\mathbf{q}_{100}) \propto (M D q^2)^{-1} \propto M^{-1/3}$ ($\gamma_{\mathrm{diag}} = 0.371$, $R^2 = 0.998$ across $m \in \{6,8,12\}$) versus flat $2\mathrm{D}$ arrest ($\gamma_{\mathrm{diag}} = -0.023$--$0.046$); and (v) discrete Poisson--Lorentzian Kubo spectra ($R^2_{\mathrm{fit}} = 0.953$--$0.988$, zero-width-parameter Track~A $R^2_{\mathrm{TA}} = 0.946$ on $q_{100}$) reproducing spectral isotropy ($1.099$ Chiral vs.\ $1.269$ Real) and exporting Thouless conductances $g_{\mathrm{Th}} = \Gamma_{\mathrm{ETH}}/\Delta\phi$ calibrating Part~IV's broadening scale.
-
-\textbf{Part~IV (Zero-Scaffolding \v{C}ech--Wilson Curvature and Combinatorial $2$-Hodge Decomposition --- Conjecture~4):} Constructing bare overlap links $S_{ba} = V_b^\dagger G V_a$ and scalar Wilson loop fluxes $\Phi_{abc} = \Im\Tr(P_a G P_c G P_b G)$ strictly from isometric patch inclusions $P_a = V_a V_a^\dagger$ and the exact $\mathbb{Q}(i)$ Hermitian resolvent $G(E_0)$ (or its rational Hermitian Cauchy principal-value extension $G_\eta(E_0) = H_{E_0}(H_{E_0}^2 + \eta^2 I)^{-1}$, introducing an explicit broadening scale $\eta \in \mathbb{Q}_{>0}$ calibrated to Part~III's Thouless width), we verify across $30$ Round~1 and $147$ Round~2 Hodge decompositions: (i) exact nerve Betti numbers ($T^3$: $(1,3,3,1)$; $T^2$: $(1,2,1,0)$; $\PSL$ Inc \& $4$-Conjugate-Borel $S^3$: $(1,0,0,1)$ vs.\ Single-Borel $S^1$: $(1,1,0,0)$), $\mathcal{T}$-symmetric real flatness ($\|\Phi\|_2 = 0$), and $< 10^{-12}$ local $U(546)$ gauge invariance; (ii) the real-axis micro-pole mechanism explaining bare exact-sector flooding ($f_{\mathrm{exact}} = 94\%$--$99.99\%$) and its systematic cure under $G_\eta(0.5)$ ($f_{\mathrm{exact}} \to 9.2\%$ and coexact Bianchi peak $f_{\mathrm{coexact}} = 48.93\%$, $B_{\mathrm{rel}} = 1.140$, $84.2\times$ Uncut on $c3_{12}$ at $\eta = \tfrac{1}{8}$), contrasting with short-loop off-spectrum $E_0 = -6.5$ (which suppresses $f_{\mathrm{exact}} \to 7.4\%$ on triangle-bearing $c3_{12}$ while retaining $68.7\%$--$75.3\%$ on triangle-free $\mathrm{Heis}_3$ and $87.9\%$--$91.0\%$ on girth-$6$--$7$ $\PSL(2,\mathbb{F}_q)$); (iii) a matched-$S^3$ $4$-Subgroup Conjugate-Borel control proving that global symmetry-transversality across patches ($\bigcap_j B_j = \{I\}$) governs closed-bulk coexact curvature; (iv) a $10.3\times$--$61.1\times$ $3\mathrm{D}$ vs.\ $2\mathrm{D}$ coexact split as $2\mathrm{D}$ $p3_{24}$ confines up to $80.5\%$--$90.1\%$ into $H^2(T^2)$; and (v) exact homological slice flatness ($\sim 10^{-15}$ drift) restoring isotropic $(1,1,1)$ periods ($\cos_{111} = 0.9977$--$0.9999$) on $3\mathrm{D}$ $c3_m$ versus horizontal contact-plane polarization ($\mathrm{vh} = 37.6$--$121.0$, $\cos_{111} \approx 1/\sqrt{3}$) on $\mathrm{Heis}_3$.
-
-\textbf{Formalization Scope:} \textbf{117 kernel-checked Lean~4 theorems} across $17$ modules ($31$ Part~I + $31$ Part~II + $17$ Part~III + $38$ Part~IV, zero \texttt{sorry}s, zero warnings, verified via \texttt{lake exe verify\_theorems} with axioms strictly inside \texttt{[propext, Classical.choice, Quot.sound]}) formally verify every general finite-$N$ algebraic, resolvent, Schur invertibility, cut-rank, unitary, Nakajima--Zwanzig, continuity, Pauli-ceiling, Bloch secular-jet, unconditional degenerate-spectrum Ces\`aro ergodic, commuting-charge Mazur, coarse-cell, discrete Wiener--Khinchin, $U(M_a)$ gauge-invariance, uniform-cover divergence, Eckmann $2$-Hodge existence and orthogonality, chiral triangle witness, rank-$2$ coboundary-exactness, and Cauchy PV Hermiticity pillar across all four parts.
+\textbf{Movement~III (Part~VI --- Formal Equipment $\mathcal{E}_{\mathrm{Cut}}$, Twisted Bass--Ihara Lift, Out-of-Sample \texttt{NT-Round-5}, and Synthesis, Sections~\ref{sec:equipment_formal}--\ref{sec:repro_master}, $34$ Lean~4 Theorems):} We formulate the unifying traced proarrow equipment $\mathcal{E}_{\mathrm{Cut}}$ analytically and formally certify its finite-dimensional matrix spine in Lean~4 (\texttt{CutEquipment.lean}, \texttt{EquipmentCorollaries.lean}, and \texttt{BassIhara.lean}: Herglotz passivity-floor cleavage, Haynsworth vertical Schur associativity, lossless Redheffer unitary feedback vs.\ dissipative UHP block compression, arity-$2$ Liouville/Meyer Beck--Chevalley row-sum-zero defect, \texttt{cayleyUnitaryZ}, UHP cut-rank holography, and the $1$-cell $\mu_4$-twisted Bass--Ihara determinant theorem with $E_0 = \tfrac{1}{2} \leftrightarrow |u_0|=1/\sqrt{5}$ and $u_0 = \tfrac{2}{5}$ nonsingular), then test five out-of-sample predictions in \texttt{NT-Round-5}: unconditional $\eta \neq 0$ UHP cut-rank holography (\texttt{B\_Odometer\_Torus3} invariant at $691/727$ across $\eta \ge 0$ with $36$ geometric $\ker W^\dagger$ modes; \texttt{Referee\_1x4} healing $0 \to 1$ for $\eta > 0$), $O(\varepsilon^2)$ eigenstate-balanced micro-pole collapse ($3.68\times 10^{-10}$, $\mathrm{slope} \approx 2.01$--$2.06$), discrete Green--Kubo velocity backscattering vs.\ connected Hann GUE ramps (noting cubic-unfolding plateau lift $1.39$--$1.62$), and $\mathbf{61.6\times}$ suppression of the $q = 5$ Cauchy LDOS spike via $K_{\mathrm{Ihara,eff}}(2/5)$ ($12.686 \to 0.2059$, alongside a mild degree-potential bulk IPR shift $\langle\widetilde{I}_2\rangle = 2.45$--$2.52$). Fifteen falsified countermodels, six cross-domain functorial models, strict epistemic boundaries, and the \textbf{215-theorem / 24-module / 18-binary / 45-test / 72-dataset} manifest close the work.
 \end{abstract}
 
 \vspace{0.12cm}
 \textcolor{rulegray}{\hrule height 0.8pt}
 
-\section*{Program Overview: A Completed Discrete Hodge Triad}
+\section*{Program Overview: Three-Movement Bookend Hourglass Architecture}
 
-This archival monograph records a completed four-stage falsification program establishing how continuum spectral universality, hydrodynamics, statistical mechanics, and non-Abelian gauge cohomology emerge from strictly finite, parameter-free Gaussian-integer ($\mathbb{Z}[i]$) Cayley graphs sliced by incommensurate integer cuts. Conceptually, the four parts close a unified discrete Hodge triad:
+This archival monograph is organized as a disciplined exercise in formal and empirical \emph{theory building}---pairing clean-room finite-$N$ theorem proving in Lean~4 with zero-PRNG falsification experiments across three structural movements:
 \begin{enumerate}
-    \item \textbf{Part~I --- Harmonic and Spectral Cut Geometry (Conjecture~1, Sections~\ref{sec:intro}--\ref{sec:phase_and_comp}):} Establishes the static/kinematic universality law governing stationary eigenstates, resolvent regularity over $\mathbb{Q}\setminus\mathbb{Z}$, Schur bulk--boundary complementarity, and the $d_{\mathrm{growth}} \ge 3$ metallic threshold separating $\mathrm{GUE}$ spectral hyperuniformity from $2\mathrm{D}$ Anderson localization.
-    \item \textbf{Part~II --- Gradient / Exact Diffusive Hydrodynamics (Conjecture~2, Sections~\ref{sec:conj2_intro}--\ref{sec:conj2_shocks_subriem_2d}):} Establishes the nonequilibrium dynamical law under purely reversible $\mathbb{Q}(i)$ rational Cayley unitaries $U_\tau$: how macroscopic coarse-graining projects reversible microscopic unitarity onto rapidly decaying Nakajima--Zwanzig memory kernels, monotonic coarse-grained entropy production, second-order isotropic Fickian gradient transport, sharp Pauli min-cut flux ceilings, and sub-Riemannian Carnot--Carath\'eodory scaling on nilpotent groups.
-    \item \textbf{Part~III --- Microscopic Thermalization Weld: Deterministic ETH \& Kubo Bridge (Conjecture~3, Sections~\ref{sec:conj3_intro}--\ref{sec:conj3_empirical}):} Welds Part~I's static eigenstates directly onto Part~II's coarse-grained hydrodynamics via deterministic Srednicki ETH, verifying the universal Class~A/AI Cooperon ratio $\Sigma_{\mathrm{ETH}} = 1$ vs.\ $2$, the $M^{-1/3}$ diffusive Thouless diagonal bottleneck, and the discrete Poisson--Lorentzian Kubo duality exporting the Thouless conductance $g_{\mathrm{Th}}$.
-    \item \textbf{Part~IV --- Coexact Lax Bianchi Curvature and Harmonic Chern/Hall Cohomology (Conjecture~4, Sections~\ref{sec:conj4_intro}--\ref{sec:conj4_empirical}):} Completes the discrete Hodge triad with zero auxiliary scaffolding by constructing exact $U(M_a)$-invariant \v{C}ech--Wilson $2$-cochains on overlapping covers, proving the rank-$2$ real-axis micro-pole exactness theorem, curing pole flooding with the rational Hermitian Cauchy PV resolvent $G_\eta(E_0)$, and isolating macroscopic $3\mathrm{D}$ coexact Bianchi curvature ($48.9\%$ at $\eta = \tfrac{1}{8}$) alongside slice-invariant harmonic $H^2$ cohomology. Section~\ref{sec:synthesis_nt} synthesizes all four parts, states explicit finite-size and regularization guardrails, and articulates a falsifiable $S$-integer graph prediction alongside structural number-theoretic parallels, followed by the unified reproducibility manifest in Section~\ref{sec:repro_master}.
+    \item \textbf{Front Bookend (Section~\ref{sec:intro}):} Introduces the spectral universality question alongside the unifying compactified categorical object---the traced cut-connection equipment $\mathcal{E}_{\mathrm{Cut}}$ built from $(G,\omega,\mathcal{P},z)$ and the master rational unitary $U_z$---together with its four necessary residuum axioms ($\mathrm{A1}$--$\mathrm{A4}$).
+    \item \textbf{Movement~I --- Discrete Hodge Triad on Deterministic Cayley Graphs (Parts~I--IV, Sections~\ref{sec:constructions}--\ref{sec:conj4_empirical}, $117$ Lean~4 Theorems):} Develops and empirically certifies every sector of the triad cleanly on prime-field expanders, prime-free $\SL(2,\mathbb{Z}/m\mathbb{Z})/\{\pm I\}$, nilpotent $\mathrm{Heis}_3$, and $2\mathrm{D}$/$3\mathrm{D}$ crystals: static spectral cut geometry and Schur bulk--boundary complementarity (Part~I), reversible $\mathbb{Q}(i)$ Cayley hydrodynamics and Pauli min-cut saturation (Part~II), deterministic ETH and Poisson--Lorentzian Kubo duality (Part~III), and zero-scaffolding $U(M_a)$-invariant \v{C}ech--Wilson $2$-Hodge cohomology cured by Cauchy PV regularization (Part~IV).
+    \item \textbf{Movement~II --- Arithmetic Prime-Carry Complexes \& Pre-Registered Pruning (Part~V, Sections~\ref{sec:nt_diophantine_carry}--\ref{sec:nt_dirichlet_cooperon}, $64$ Lean~4 Theorems):} Translates the framework onto $S$-integer, Beurling, Eratosthenes, Sieve-Parity, and Dirichlet-Character complexes (\texttt{NT-Rounds~1--4}), allowing adversarial experiments to prune over-strong conjectures down to exact geometric and symmetry mechanisms.
+    \item \textbf{Movement~III --- Formal Equipment $\mathcal{E}_{\mathrm{Cut}}$, Twisted Bass--Ihara Lift, Out-of-Sample Closure, and Meta-Synthesis (Part~VI, Sections~\ref{sec:equipment_formal}--\ref{sec:repro_master}, $34$ Lean~4 Theorems):} Synthesizes the pruned invariants into $\mathcal{E}_{\mathrm{Cut}}$ (with its finite-matrix algebraic spine proved in Lean~4) and the twisted Bass--Ihara pencil, verifies five out-of-sample predictions (\texttt{NT-Round-5}), catalogs $15$ falsified countermodels, maps six cross-domain functorial models, states explicit epistemic boundaries against open number-theoretic conjectures, and anchors all $215$ Lean~4 theorems and $72$ datasets in a bit-reproducible manifest.
 \end{enumerate}
 
-\part{Spectral and Harmonic Cut Geometry (Conjecture 1)}
-\label{part:conj1}
-
-\section{Introduction, Literature Context, and Conjecture 1}
+% =============================================================================
+\section{Introduction, Literature Context, and the Cut-Connection Program}
 \label{sec:intro}
 % =============================================================================
+
+\subsection{Literature Context and Conjecture 1}
+\label{subsec:lit_conj1}
 
 Random Matrix Theory (RMT)---originating in Wigner's semicircular level repulsion \cite{wigner1955} and Dyson and Mehta's logarithmic number-variance rigidity \cite{dysonmehta1963}---governs the universal spectral fluctuations of generic quantum-chaotic systems across nuclear physics, mesoscopic cavities, and disordered conductors. A central mathematical question is the minimal structural threshold at which universal \emph{unitary} ($\mathrm{GUE}$, $\beta = 2$) spectral stiffness and complex-Gaussian wavefunctions arise on a strictly discrete, parameter-free, deterministic combinatorial network. Four classical bodies of work bracket this threshold, yet each either fails RMT universality or imports continuum irrationality or ensemble randomness:
 
@@ -192,8 +189,57 @@ Let $\{(V_N, H_N)\}_{N \to \infty}$ be a sequence of connected, bounded-degree d
 \end{enumerate}
 \end{conjecture}
 
-\paragraph{Organization of Part I.}
-Section~\ref{sec:constructions} specifies all three deterministic $6$-regular Cayley families, establishes the exact gauge--automorphism time-reversal and particle--hole obstruction (Lemma~\ref{lem:trs_obstruction}), and defines all cut geometries and reduced operators. Section~\ref{sec:theorems} proves the four finite-$N$ operator theorems and summarizes their zero-\texttt{sorry} Lean 4 formalization. Section~\ref{sec:methodology} provides explicit formulas and protocols for every spectral and eigenvector diagnostic. Section~\ref{sec:results_exp} presents finite-size convergence across prime fields and prime-free congruence rings, rational $E_0$ shift invariance, exact odd-walk trace audits, and bare Dirichlet versus Schur bath hybridization. Section~\ref{sec:phase_and_comp} analyzes bulk--boundary complementarity (split-band scar and ghost-scar halo anatomy on $H_{\mathrm{eff}}$, eigenvector plateaus, and Cut-Gram whitening instability) followed by the $2 \times 2$ dimensional phase boundary across amenable crystals. Part~II (Sections~\ref{sec:conj2_intro}--\ref{sec:conj2_shocks_subriem_2d}) advances from static spectral geometry to reversible $\mathbb{Q}(i)$ unitary hydrodynamics, Part~III (Sections~\ref{sec:conj3_intro}--\ref{sec:conj3_empirical}) establishes the microscopic deterministic ETH and Poisson--Lorentzian Kubo bridge welding Parts~I and~II together, Part~IV (Sections~\ref{sec:conj4_intro}--\ref{sec:conj4_empirical}) closes the discrete Hodge triad via zero-scaffolding \v{C}ech--Wilson curvature and combinatorial $2$-Hodge cohomology, Section~\ref{sec:synthesis_nt} synthesizes all four parts alongside structural correspondences with multiplicative number theory, and Section~\ref{sec:repro_master} maps the entire unified workspace to its Rust, Python, and Lean~4 verification artifacts.
+\subsection{Unified Categorical Preview: The Cut-Connection Equipment \texorpdfstring{$\mathcal{E}_{\mathrm{Cut}}$}{E\_Cut} and Doctrinal Residuum Axioms A1--A4}
+\label{subsec:ecut_preview}
+
+Rather than burying the unifying formalism until the final chapters, we specify at the outset the compactified $4$-tuple whose algebraic fibers organize every theorem and empirical test across Parts~I--VI:
+\begin{equation}
+    \mathcal{X} \;=\; (G,\, \omega,\, \mathcal{P},\, z), \qquad z = E_0 + i\eta \in \mathbb{Q}(i) \cap \mathbb{H}_+,
+    \label{eq:ecut_tuple}
+\end{equation}
+where $G = (V, D, s, t, \iota)$ is a finite symmetric dart multigraph, $\omega : D \to \mu_4 \cup \{0\}$ ($\mu_4 = \{\pm 1, \pm i\}$) is a Hermitian $1$-connection ($\omega(\iota d) = \omega(d)^*$ inducing $H = T_\omega S^\dagger$), $\mathcal{P} = \{R_a\}_{a \in \mathcal{I}}$ is a simplicial cut cover of $V$ with diagonal projectors $P_a = V_a V_a^\dagger$, and $z$ lies in the rational upper half-plane (or on the real slit $\mathbb{Q}\setminus\mathbb{Z}$ for $\eta = 0$). Writing $\Delta := H - E_0 I$, the entire static--dynamical--cohomological triad collapses into a single rational operator---the \textbf{master rational Cayley unitary}:
+\begin{equation}
+    U_z \;:=\; (\eta I - i\Delta)(\eta I + i\Delta)^{-1} \;=\; (\eta I - i\Delta)^2(\Delta^2 + \eta^2 I)^{-1} \;\in\; \mathbb{Q}(i)^{V \times V},
+    \label{eq:master_cayley_uz}
+\end{equation}
+whose skew and symmetric parts simultaneously return the Hermitian Cauchy principal-value resolvent $G_\eta(E_0) = \tfrac{-i}{4\eta}(U_z^\dagger - U_z) = \Delta(\Delta^2 + \eta^2 I)^{-1}$ and the Lorentzian spectral measure $\pi \rho_\eta(E_0) = \tfrac{1}{4\eta}(2I + U_z + U_z^\dagger) = \eta(\Delta^2 + \eta^2 I)^{-1}$ (proved formally in \texttt{EquipmentCorollaries.lean}, Section~\ref{sec:equipment_formal}).
+
+As developed systematically in Part~VI (Section~\ref{sec:equipment_formal}), the tuple~\eqref{eq:ecut_tuple} organizes analytically as a fibration $\mathsf{Conn}^1_{\mu_4} \to \mathsf{Herg}_{\mathbb{Q}(i)}$ inside a traced proarrow equipment $\mathcal{E}_{\mathrm{Cut}}$---whose finite-dimensional matrix algebraic spine (Herglotz cleavage, Haynsworth vertical associativity, dual Redheffer/UHP reductions, and arity-$2$/$3$ laxators) is certified in \texttt{CutEquipment.lean} and \texttt{EquipmentCorollaries.lean}---with observables ascending cleanly through arity promotion $k \in \{1, 2, 3\}$:
+\begin{itemize}
+    \item \textbf{Arity $k = 1$ (Single Cut \& Spectral Geometry, Part~I):} Vertical Schur cleavage along $V = R \sqcup E$ maps $(H, z)$ to the effective interior Hamiltonian $H_{\mathrm{eff}}(E_0)$ and boundary self-energy $\Sigma_{\partial R}(E_0)$ (real-axis Redheffer feedback $\mathrm{Tr}^{E,\mathrm{unit}}(U_z)$ when $0 \notin \spec(\Delta_{EE})$, or unconditional dissipative UHP matched-load block compression $U_{RR}$ for $\eta \neq 0$).
+    \item \textbf{Arity $k = 2$ (Dynamics, ETH \& Cooperon Pairs, Parts~II--III):} Closed-cut Cayley propagation $U_\tau^n$ ($U_\tau = U_{i/\tau}$ at $E_0 = 0$, $\eta = 1/\tau$) under Nakajima--Zwanzig coarse projection $\Pi_\ell$ and bilinear transition kernels $|G_{ab}|^2$ couple microscopic eigenvectors to macroscopic Fickian diffusion and the universal Cooperon ratio $\Sigma_{\mathrm{ETH}} = 2/\beta$.
+    \item \textbf{Arity $k = 3$ (\v{C}ech--Wilson $2$-Cochains \& Combinatorial Hodge, Part~IV):} Triple overlap holonomies $\Phi_{abc} = \Im\Tr(P_a G_\eta P_c G_\eta P_b G_\eta)$ feed Eckmann's combinatorial $2$-Hodge Laplacian $\Delta_2 = d_1 d_1^{\mathsf{T}} + d_2^{\mathsf{T}} d_2$, separating gradient pole-flooding ($\im d_1$) from irreducible coexact Bianchi curvature ($\im d_2^{\mathsf{T}}$) and topological cohomology ($\ker\Delta_2$).
+\end{itemize}
+Table~\ref{tab:residuum_axioms} summarizes the four irreducible structural invariants---\textbf{Doctrinal Residuum Axioms A1--A4}---retained after $15$ pre-registered falsifications across Movements~I--III (cataloged in Section~\ref{sec:meta_models_boundary}). Structuring this monograph as a \emph{Bookend Hourglass} mirrors the \emph{Theory Building} cycle directly: Section~\ref{subsec:ecut_preview} states the compressed generative core upfront; Parts~I--IV build the full continuous-physics edifice; Part~V (\texttt{NT-Rounds~1--4}) subjects every structural intuition to adversarial number-theoretic pruning; and Part~VI (\texttt{NT-Round-5} + synthesis) lifts the surviving invariants into an abstract traced equipment validated out-of-sample.
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\rowcolors{2}{rowtint}{white}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{4.35cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Axiom} & \textbf{Mathematical Condition} & \textbf{Governing Obstruction Excluded} & \textbf{Key Witness / Formal Anchor} \\
+\midrule
+\textbf{A1} & Transverse Schur quotient \& simplicial stabilizer $\mathcal{G}_k(\mathcal{P}) = \{1\}$ & Commensurate subgroup degeneracies, bare Dirichlet cages, and redundant cover automorphisms & \texttt{PSL(2,F\_q)} Borel vs.\ \texttt{Inc} \& $4$-Conj.\ Borel $S^3$ (\S\ref{subsec:ladders}, \S\ref{subsec:conj4_gauge_slice}) \\
+\textbf{A2} & Systole-bounded return transience ($d_{\mathrm{eff}} \ge 3$ or expander) & $1\mathrm{D}$ Toeplitz integrability, $2\mathrm{D}$ Class~A Anderson localization, and Knudsen cliff-edge trapping & $2\times 2$ $p3_m$/$c3_m$ factorial (\S\ref{subsec:factorial}); $D_1$ $3\mathrm{D}$ octahedral lift (\S\ref{sec:nt_diophantine_carry}) \\
+\textbf{A3} & Non-square-exact $\mu_4$ connection ($[\omega^2] \neq [1] \in H^1(G; \mu_2)$) & Gauge-equivalent Real/$\mathrm{GOE}$ collapse and exact $\mathcal{T}$-symmetric flatness ($\Phi \equiv 0$) & \texttt{mu4\_gauge\_conj\_\allowbreak iff\_sq\_coboundary}, \texttt{multGauge\_\allowbreak conj\_isReal} (\S\ref{sec:nt_diophantine_carry}, \S\ref{sec:equipment_formal}) \\
+\textbf{A4} & Multi-level PV scale $\eta \sim E_{\mathrm{Th}}$ \& $0$-cell trace balancing & Bare micro-pole exact-sector flooding ($f_{\mathrm{ex}} \ge 94\%$) and $4\times 4$ unequal patch-volume leaks & Eigenstate-balanced $O(\varepsilon^2)$ collapse (\S\ref{sec:nt_round5_verification}); $R_{\mathrm{div}}$ cure (\S\ref{sec:nt_sieve_parity}) \\
+\bottomrule
+\end{tabularx}
+\caption{Doctrinal Residuum Table ($\mathrm{A1}$--$\mathrm{A4}$): the four necessary structural axioms of the traced cut-connection equipment $\mathcal{E}_{\mathrm{Cut}}$ surviving fifteen falsification countermodels across Parts~I--VI (Section~\ref{sec:meta_models_boundary}).}
+\label{tab:residuum_axioms}
+\end{table}
+
+\subsection{Organization of the Six-Part Monograph}
+\label{subsec:org_sixpart}
+In Movement~I (Parts~I--IV), Section~\ref{sec:constructions} specifies all deterministic $6$-regular Cayley families and cut geometries; Section~\ref{sec:theorems} proves the four Part~I finite-$N$ operator theorems ($31$ Lean~4 theorems); Section~\ref{sec:methodology} specifies unfolding-free spectral and eigenvector protocols; Sections~\ref{sec:results_exp}--\ref{sec:phase_and_comp} present Part~I empirical ladders, scar complementarity, and the $2\mathrm{D}$/$3\mathrm{D}$ boundary; Part~II (Sections~\ref{sec:conj2_intro}--\ref{sec:conj2_shocks_subriem_2d}, $31$ Lean theorems) establishes $\mathbb{Q}(i)$ unitary hydrodynamics and Pauli min-cut ceilings; Part~III (Sections~\ref{sec:conj3_intro}--\ref{sec:conj3_empirical}, $17$ Lean theorems) establishes deterministic ETH and Poisson--Lorentzian Kubo duality; and Part~IV (Sections~\ref{sec:conj4_intro}--\ref{sec:conj4_empirical}, $38$ Lean theorems) constructs zero-scaffolding \v{C}ech--Wilson $2$-Hodge cohomology. Movement~II (Part~V, Sections~\ref{sec:nt_diophantine_carry}--\ref{sec:nt_dirichlet_cooperon}, Figures~\ref{fig:fig15}--\ref{fig:fig18}, $64$ Lean theorems) executes the pre-registered arithmetic prime-carry falsification suite (\texttt{NT-Rounds~1--4}). Movement~III (Part~VI, Sections~\ref{sec:equipment_formal}--\ref{sec:repro_master}, Figures~\ref{fig:fig19}--\ref{fig:fig20}, $34$ Lean theorems) formalizes the finite-matrix spine of $\mathcal{E}_{\mathrm{Cut}}$ and the twisted Bass--Ihara lift, confirms \texttt{NT-Round-5} out-of-sample, synthesizes $15$ countermodels and six functorial cross-domain models alongside explicit epistemic boundaries, and maps all $215$ Lean~4 theorems and $72$ datasets.
+
+\part{Spectral and Harmonic Cut Geometry (Conjecture 1)}
+\label{part:conj1}
+
+\medskip\noindent\emph{\textbf{Equipment Signpost ($\mathcal{E}_{\mathrm{Cut}}$, Arity $1$).} Part~I operates purely on the Arity-$1$ vertical Schur fiber of $\mathcal{E}_{\mathrm{Cut}}$ over $\eta = 0$ ($E_0 \in \mathbb{Q}\setminus\mathbb{Z}$), isolating how Axioms~$\mathrm{A1}$ (transverse cut quotient), $\mathrm{A2}$ ($d_{\mathrm{growth}} \ge 3$ transience), and $\mathrm{A3}$ ($\mu_4$ chirality) generate $\mathrm{GUE}$ spectral hyperuniformity and Porter--Thomas eigenstates.}
+\par\medskip
 
 % =============================================================================
 \section{Deterministic Chiral Cayley Families and Cut Geometry}
@@ -892,6 +938,9 @@ The $2 \times 2$ factorial resolves the physical mechanism decisively:
 \label{part:conj2}
 % =============================================================================
 
+\medskip\noindent\emph{\textbf{Equipment Signpost ($\mathcal{E}_{\mathrm{Cut}}$, Arity $2$).} Part~II instantiates the rational master unitary~\eqref{eq:master_cayley_uz} at $z = i/\tau$ ($E_0 = 0, \eta = 1/\tau = 2$ at $\tau = \tfrac{1}{2}$) via closed-cut Cayley propagation $U_{i/\tau}(H_{RR}^{\mathrm{gc}})^n$ under Nakajima--Zwanzig coarse cell projection $\Pi_\ell$, testing how Axioms~$\mathrm{A1}$--$\mathrm{A3}$ sustain Fickian diffusion, second-order $\SO(3)$ isotropy, and sharp Pauli min-cut flux bounds up to $N = 110{,}592$.}
+\par\medskip
+
 % =============================================================================
 \section{Rational \texorpdfstring{$\mathbb{Q}(i)$}{Q(i)} Unitary Dynamics, Literature Context, and Conjecture 2}
 \label{sec:conj2_intro}
@@ -1209,7 +1258,7 @@ $c3_{24}$ Real Weyl (C, cross-$H$) & $31104$ / $17$ & $29$ & $1.08\times 10^{-17
 
 \begin{figure}[ht!]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig7_shocks_and_focusing.pdf}
+\includegraphics[width=0.85\textwidth]{figures/fig7_shocks_and_focusing.pdf}
 \caption{Extreme-gradient shock relaxation and $3\mathrm{D}$ phase-focused implosion arrest. \textbf{(a)} Constitutive phase portrait $j_{\mathrm{bond}}(n)$ vs.\ interface density drop $\Delta\rho_L(n)$ for the $\Delta\rho = 1.0$ many-fermion shock on $c3_{12}$: Chiral and Real Weyl collapse onto strictly downhill Fick's law ($R^2_{\mathrm{ols}} = 0.998$--$0.999$, zero-intercept $R^2_{\mathrm{prop}} = 0.952$--$0.961$, $0$ uphill reversals, peak Pauli utilization $0.312 \le 1.0$), whereas Uncut $c3_8, c3_{12}$ slosh repeatedly into the shaded $J_L < 0$ uphill reversal zone ($8$--$15$ reversals). \textbf{(b)} $3\mathrm{D}$ phase-focused implosion on $c3_{24}$: Uncut executes exact Loschmidt refocusing back to $p_{\mathrm{core}}(12) = 1.00000$ ($\mathrm{MSD} = 0.75$, inset), whereas matched Chiral Weyl ($159.1\times$), matched Real Weyl ($8.0\times$), and cross-$H$ Real Weyl ($297.1\times$) scramble incoming phases and expand diffusively.}
 \label{fig:fig7}
 \end{figure}
@@ -1223,7 +1272,7 @@ In an initial midpoint-centered run on $\mathrm{Heis}_3(\mathbb{Z}/m\mathbb{Z})$
 
 \begin{figure}[ht!]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig8_subriemannian_heis.pdf}
+\includegraphics[width=0.85\textwidth]{figures/fig8_subriemannian_heis.pdf}
 \caption{Intrinsic sub-Riemannian Carnot--Carath\'eodory transport on identity-centered $\mathrm{Heis}_3(\mathbb{Z}/m\mathbb{Z})$ ($m \in \{24, 32, 48\}$, $M_{\mathrm{gc}}$ up to $82{,}928$). \textbf{(a)} Horizontal base $\mathrm{MSD}_{xy}$ and homogeneous Carnot--Carath\'eodory gauge $\mathrm{MSD}_{xy} + \langle |s_z - \langle s_z\rangle|\rangle$ converge monotonically with $m$ onto textbook pre-seam Fickian diffusion ($\alpha_{\mathrm{horiz}}(5\text{--}20) = 0.976$ Chiral / $0.993$ Real, $\alpha_{\mathrm{cc}} = 0.920 / 0.936$, $0$ entropy drops at $m=48$) versus Uncut $m=32$ stagnation ($\alpha = 0.155$, $17$ drops). \textbf{(b)} Vertical L\'evy stochastic-area variance $\mathrm{Var}(s_z)(n)$ surges super-diffusively at early steps ($\alpha_{1\text{--}5} = 1.49$--$1.54$, overtaking $\mathrm{MSD}_{xy}$ by $n=5$) before saturating cleanly onto the exact uniform-torus variance ceilings $m^2/12 \in \{48, 85.3, 192\}$.}
 \label{fig:fig8}
 \end{figure}
@@ -1273,6 +1322,9 @@ At high retention $f_R = \tfrac{3}{4}$ ($\bar{d} = 4.92$), $2\mathrm{D}$ Chiral 
 \part{Deterministic Eigenstate Thermalization and the Kubo--Poisson--Lorentzian Bridge (Conjecture 3)}
 \label{part:conj3}
 % =============================================================================
+
+\medskip\noindent\emph{\textbf{Equipment Signpost ($\mathcal{E}_{\mathrm{Cut}}$, Arity $2$).} Part~III evaluates the Arity-$2$ bilinear Beck--Chevalley weld between static eigenbases and dynamic Kubo autocorrelations, verifying Srednicki ETH Gaussianity, the symmetry-driven Cooperon factor $\Sigma_{\mathrm{ETH}} = 2/\beta$, and the Thouless width exporting Axiom~$\mathrm{A4}$'s broadening scale $\eta \sim \Gamma_{\mathrm{ETH}}$.}
+\par\medskip
 
 \section{Deterministic ETH, Literature Context, Analytical Bridge, and Conjecture 3}
 \label{sec:conj3_intro}
@@ -1601,6 +1653,9 @@ Figure~\ref{fig:fig11} and Table~\ref{tab:kubo_thouless} establish three interlo
 \label{part:conj4}
 % =============================================================================
 
+\medskip\noindent\emph{\textbf{Equipment Signpost ($\mathcal{E}_{\mathrm{Cut}}$, Arity $3$).} Part~IV promotes the equipment to Arity-$3$ simplicial overlaps $\Phi_{abc}$, exposing Axiom~$\mathrm{A4}$ in action: bare $\eta = 0$ micro-poles flood exact coboundaries $\im(d_1)$, whereas rational Cauchy PV regularization $G_\eta(E_0)$ ($\eta = \tfrac{1}{8}$) and cover transversality ($\mathcal{G}_3(\mathcal{P}) = \{1\}$) isolate genuine coexact Bianchi curvature.}
+\par\medskip
+
 \section{Zero-Scaffolding \v{C}ech--Wilson Curvature, Cauchy PV Regularization, and Conjecture 4}
 \label{sec:conj4_intro}
 % =============================================================================
@@ -1610,7 +1665,7 @@ Parts~I--III established stationary $\mathrm{GUE}$ spectral hyperuniformity, eme
 \subsection{Bare Resolvent Holonomy, Cauchy PV Regularization, and Eckmann's \texorpdfstring{$2$}{2}-Hodge Triad}
 \label{subsec:conj4_defs}
 
-Let $(V, H)$ be a finite deterministic Hermitian graph ($H = H^\dagger \in \mathbb{Z}[i]^{V \times V}$) equipped with a finite overlapping vertex cover $\mathcal{R} = \{R_a\}_{a \in \iota}$ ($V = \bigcup_{a \in \iota} R_a$). Each patch $R_a$ carries only its bare isometric inclusion $V_a : \mathbb{C}^{R_a} \hookrightarrow \mathbb{C}^V$ ($V_a^\dagger V_a = I_{R_a}$) and diagonal orthogonal projector $P_a := V_a V_a^\dagger$ (satisfying $P_a^\dagger = P_a$ and $P_a P_b = P_b P_a = P_{a \cap b}$). Given any Hermitian bare resolvent $G = G^\dagger \in \mathbb{C}^{V \times V}$---specifically either the exact $\mathbb{Q}(i)$ shifted inverse $G(E_0) = H_{E_0}^{-1}$ ($H_{E_0} := H - E_0 I$, $E_0 \in \mathbb{Q}\setminus\mathbb{Z}$, Theorem~\ref{thm:arith_res}) or its unconditionally invertible rational Hermitian Cauchy principal-value extension
+Let $(V, H)$ be a finite deterministic Hermitian graph ($H = H^\dagger \in \mathbb{Z}[i]^{V \times V}$) equipped with a finite overlapping vertex cover $\mathcal{R} = \{R_a\}_{a \in \mathcal{I}}$ ($V = \bigcup_{a \in \mathcal{I}} R_a$). Each patch $R_a$ carries only its bare isometric inclusion $V_a : \mathbb{C}^{R_a} \hookrightarrow \mathbb{C}^V$ ($V_a^\dagger V_a = I_{R_a}$) and diagonal orthogonal projector $P_a := V_a V_a^\dagger$ (satisfying $P_a^\dagger = P_a$ and $P_a P_b = P_b P_a = P_{a \cap b}$). Given any Hermitian bare resolvent $G = G^\dagger \in \mathbb{C}^{V \times V}$---specifically either the exact $\mathbb{Q}(i)$ shifted inverse $G(E_0) = H_{E_0}^{-1}$ ($H_{E_0} := H - E_0 I$, $E_0 \in \mathbb{Q}\setminus\mathbb{Z}$, Theorem~\ref{thm:arith_res}) or its unconditionally invertible rational Hermitian Cauchy principal-value extension
 \begin{equation}
     G_\eta(E_0) \;:=\; H_{E_0}\,(H_{E_0}^2 + \eta^2 I)^{-1} \;=\; \frac{1}{2}\Bigl((H_{E_0} - i\eta I)^{-1} + (H_{E_0} + i\eta I)^{-1}\Bigr),
     \qquad H_{E_0} := H - E_0 I, \quad \eta \in \mathbb{Q}_{>0},
@@ -1888,62 +1943,413 @@ Figure~\ref{fig:fig14} and Table~\ref{tab:conj4_gauge_topologies} verify the gau
 \end{itemize}
 
 % =============================================================================
-\section{Unified Synthesis, Finite-Size Guardrails, and Number-Theoretic Outlook}
-\label{sec:synthesis_nt}
+\part{Arithmetic Prime-Carry Complexes and Pre-Registered Pruning (NT-Rounds 1--4)}
+\label{part:nt}
 % =============================================================================
 
-\subsection{The Completed Four-Part Discrete Hodge Triad}
-\label{subsec:hodge_triad_synthesis}
+\medskip\noindent\emph{\textbf{Equipment Signpost ($\mathcal{E}_{\mathrm{Cut}}$, Arithmetic Stress Test).} Part~V transfers $(\mathcal{E}_{\mathrm{Cut}})$ out of homogeneous Lie and crystal lattices onto multiplicative integers $(\mathbb{N}_+, \times)$ sliced by Archimedean additive windows $[1, X]$. Four pre-registered rounds (\texttt{NT-Rounds~1--4}, $64$ Lean~4 theorems) test the structural conjectures from Movement~I, pruning naive geometric assumptions until the exact Diophantine--carry, bond-parity, and $t=0$ Cooperon mechanisms remain.}
+\par\medskip
 
-Across Parts~I--IV, a single deterministic discrete input---$6$-regular $\{0, 1, \pm i\} \subset \mathbb{Z}[i]$ Cayley graphs sliced by incommensurate integer windows, with zero PRNGs and rational $\mathbb{Q}(i)$ propagators and resolvents---realizes all three orthogonal components of the discrete Hodge triad:
-\begin{enumerate}
-    \item \textbf{Harmonic / Spectral Sector (Part~I + Part~IV $\ker\Delta_2$):} Above the $d_{\mathrm{growth}} \ge 3$ metallic threshold, incommensurate cuts yield $\mathrm{GUE}$ spectral hyperuniformity ($\mathrm{slope}_W \to 1/\pi^2$), Porter--Thomas wavefunctions, and slice-invariant harmonic Chern/Hall cohomology $\Phi_{\mathrm{harm}} \in H^2(N(\mathcal{R}); \mathbb{R})$ carrying $65\%$--$90\%$ of regularized \v{C}ech--Wilson energy on Leray torus covers.
-    \item \textbf{Gradient / Exact Dynamical Sector (Part~II + Part~III + Part~IV $\im d_1$):} Under reversible $\mathbb{Q}(i)$ Cayley evolution $U_\tau$, coarse-graining projects microscopic unitarity onto rapidly decaying Nakajima--Zwanzig memory kernels ($29.3\times$), second-order isotropic Fickian gradient diffusion ($D_\parallel/D_\perp = 1.053$), sharp Pauli min-cut flux ceilings, deterministic $M^{-1/3}$ diffusive ETH with universal Cooperon ratio $\Sigma_{\mathrm{ETH}} = 1$ vs.\ $2$, and Poisson--Lorentzian Kubo duality exporting the Thouless scale $\Gamma_{\mathrm{ETH}} \approx 0.14$. In Part~IV, single/pair real-axis micro-poles project specifically into the exact coboundary sector $\im(d_1)$ (Theorem~\ref{thm:pole_mechanism}).
-    \item \textbf{Coexact Non-Abelian Curvature Sector (Part~IV $\im d_2^{\mathsf{T}}$):} Regularizing bare resolvent poles via the rational Cauchy PV operator $G_\eta(0.5)$ at Part~III's Thouless scale $\eta \approx \tfrac{1}{8}$ unlocks macroscopic non-Abelian lax Bianchi curvature ($f_{\mathrm{coexact}} = 48.93\%$, $B_{\mathrm{rel}} = 1.140$, $84.2\times$ Uncut) in $3\mathrm{D}$---sharply separated from $2\mathrm{D}$ ($10.3\times$--$61.1\times$ lower), $\mathcal{T}$-symmetric Real cuts ($0$), and single-subgroup $S^1$ covers.
-\end{enumerate}
-
-\subsection{Finite-Size Ceilings, Regularization Scope, and Epistemic Guardrails}
-\label{subsec:epistemic_guardrails}
-
-To state the exact mathematical boundaries of the empirical evidence without overclaiming:
-\begin{enumerate}
-    \item \textbf{Finite-Size Ceilings ($m \le 12$ Full EVD / Hodge vs.\ $m \le 64$ Matrix-Free Transport):} Dense eigendecompositions in Parts~III--IV are capped at $m \le 12$ on $c3_m$ ($M_{\mathrm{gc}} = 3888$, linear diameter $12$, $L = 4$ Leray overlap thickness $3$ sites) and $m \le 24$ on $p3_m$. Consequently, Part~III's $3\mathrm{D}$ diagonal ETH exponent $\gamma_{\mathrm{diag}} = 0.371$ is extracted over three sizes ($m \in \{6, 8, 12\}$), Part~II's unwrapped vertical $\mathrm{Heis}_3$ surge lasts only $n \le 5$ steps before feeling the periodic $z$-torus ceiling $m^2/12$, and in $2\mathrm{D}$ Class~A ($p3_{48,64}$) the exponential HLN localization length $\xi_{\mathrm{2D}}^{\mathrm{GUE}} \sim \ell \exp(\pi^2 g^2) \gg 64$ means our $f_R = \tfrac{5}{8}$ sub-diffusive drag ($\alpha_{80\text{--}240} = 0.84$--$0.87$) witnesses pre-asymptotic logarithmic suppression rather than full exponential localization.
-    \item \textbf{Cauchy PV Broadening Scale $\eta$ and Cover Transversality:} While bare $G(E_0)$ at $\eta = 0$ is parameter-free, dense bulk real-axis poles flood $\im(d_1)$ ($f_{\mathrm{exact}} \ge 94\%$); curing pole dominance across all lattices requires introducing the rational broadening parameter $\eta \in \mathbb{Q}_{>0}$ in $G_\eta(0.5)$ calibrated to Part~III's Thouless width $\Gamma_{\mathrm{ETH}}$. Off-spectrum $E_0 = -6.5$ remains $\eta = 0$ yet suppresses $f_{\mathrm{exact}}$ strongly only on triangle-bearing crystals ($c3_m, p3_m$), not on triangle-free $\mathrm{Heis}_3$ or girth-$6$--$7$ $\PSL(2,\mathbb{F}_q)$. Moreover, the matched-$S^3$ Conjugate-Borel control (Table~\ref{tab:conj4_gauge_topologies}) proves that closed-bulk multi-patch coexact curvature tracks global cover transversality ($\bigcap_j \Stab(R_j) = \{1\}$) rather than single-patch incommensurability alone.
-    \item \textbf{Second-Order Dispersion Isotropy vs.\ Full Continuous $\SO(3)$ Symmetry:} Uncut Chiral $c3_m$ carries a uniaxial $O(t)$ screw drift $-\tfrac{2}{3}t(k_x+k_y+k_z)$ along $(1,1,1)$, and our composite Weyl key \eqref{eq:weyl_key} uses anisotropic integer coefficients $(25,35,49,55,77,91)$ that break microscopic $C_3$ symmetry. Our empirical claims therefore concern \emph{second-order acoustic/diffusive dispersion isotropy} ($D_\parallel/D_\perp \to 1$ once cut scattering suppresses ballistic drift), not exact higher-rank $\SO(3)$ rotational symmetry.
-    \item \textbf{Spectral Equivalence of $U_\tau$ and Floating-Point Diagnostics:} Because $U_\tau = (I - i\tau H)(I + i\tau H)^{-1} = \exp(-2i\arctan(\tau H))$ is a strictly monotone rational function of $H$, $U_\tau$ shares identical eigenvectors and level ordering with the induced-subgraph adjacency matrix $H_{R_{\mathrm{gc}}}$ over $\mathbb{Z}[i]$; the Cayley transform contributes exact $\mathbb{Q}(i)$ algebraic step closure without transcendental time exponentials, while numerical verification of eigenvalues, KS distances, and Hodge norms uses standard IEEE-754 \texttt{f64} arithmetic.
-\end{enumerate}
-
-\subsection{Falsifiable Outlook: Carry-Coupled \texorpdfstring{$S$}{S}-Integer Graphs and Structural Parallels}
-\label{subsec:nt_correspondences}
-
-\begin{remark}[Epistemic Boundary]
-The structural parallels noted below are heuristic operator analogies and a concrete, falsifiable finite-graph prediction motivated by our finite-$N$ theorems. We make zero claim to prove or resolve any open conjecture in analytic number theory.
-\end{remark}
-
-Three structural features of Parts~I--IV admit direct translation to finite arithmetic graphs without leaving our concrete combinatorial framework:
-\begin{enumerate}
-    \item \textbf{Falsifiable $S$-Integer Dimensional Transition ($S = \{2, 3\}$ vs.\ $S = \{2, 3, 5\}$):} Our verified $d_{\mathrm{growth}} = 2$ vs.\ $d_{\mathrm{growth}} \ge 3$ phase boundary yields an immediately testable finite-graph prediction. On deterministic carry-coupled $S$-integer graphs generated by two primes $S = \{2, 3\}$ ($d_{\mathrm{growth}} = 2$, where additive increment $n \mapsto n+1$ couples the two multiplicative valuation axes analogously to $\rtimes C_3$), incommensurate cuts should exhibit $2\mathrm{D}$ localization, stalled diagonal ETH scaling ($\gamma_{\mathrm{diag}} \approx 0$), and suppressed $3$-dimensional coexact curvature; adjoining a third prime $S = \{2, 3, 5\}$ ($d_{\mathrm{growth}} = 3$) crosses the transient metallic threshold into $\mathrm{GUE}$ spectral stiffness, $M^{-1/3}$ diffusive ETH, and macroscopic coexact curvature.
-    \item \textbf{Multi-State Interference Threshold and Real-Axis Pole Dominance:} Theorem~\ref{thm:pole_mechanism}(2)--(3) shows algebraically that rank-$1$ states yield zero \v{C}ech--Wilson flux and ETH-uniform rank-$2$ pairs yield purely exact coboundaries ($d_2\Phi = 0$), so genuine coexact curvature requires $\ge 3$-state interference---echoing the bilinear-vs-trilinear structure familiar from sieve parity obstructions \cite{selberg1949, bombieri1977}, while single-pole exact-sector flooding mirrors how isolated real-axis near-resonances mask bulk multi-state structure \cite{iwaniec2004}.
-    \item \textbf{Two-Scale Memory Reversal and Symmetry Doubling:} On a single deterministic graph, short-time Nakajima--Zwanzig memory ($\mathcal{K}_0, \mathcal{K}_1$) broadens the high-frequency Kubo width by $28\%$--$69\%$ while long-range spectral counts obey sub-Poissonian Dyson--Mehta logarithmic rigidity modulo Berry's short-orbit constant \cite{berry1985}---a two-scale sign reversal qualitatively reminiscent of short-interval vs.\ mesoscopic prime-count fluctuations \cite{maier1985, montgomerysoundararajan2004}, alongside the Class~A/AI Cooperon factor $\Sigma_{\mathrm{ETH}} = 2/\beta$ paralleling orthogonal-vs-unitary symmetry enhancements \cite{rubinsteinsarnak1994, katzsarnak1999}.
-\end{enumerate}
-
-\clearpage
 % =============================================================================
-\section{Unified Reproducibility Manifest and Verification Map}
-\label{sec:repro_master}
+\section{The Diophantine--Carry Law, Synthetic 3D Embedding, and Boundary Convergence (NT-Rounds 1--2)}
+\label{sec:nt_diophantine_carry}
 % =============================================================================
 
-The companion repository \texttt{incommensurate-cut} (\texttt{v4.0.0}) is $100\%$ self-contained, contains zero PRNG crates in \texttt{Cargo.lock}, requires zero external BLAS/LAPACK libraries, isolates all wall-clock timing telemetry into \texttt{logs/timings/*.json} so that all $12$ JSONs and $31$ RFC-4180 CSVs in \texttt{results/} are bit-deterministic across machines, and ships a cross-platform verification gate (\texttt{scripts/verify\_all.sh}) plus \texttt{SHA256SUMS.txt}. Table~\ref{tab:artifacts_master} maps the unified Cargo library (\texttt{src/lib.rs}), $12$ thin binaries, $4$ portable integration test suites ($16$ tests, zero external shell dependencies), $17$ Lean~4 modules ($117$ zero-\texttt{sorry} theorems), and $14$ vector PDF figures across Parts~I--IV.
+\subsection{Exact \texorpdfstring{$\mathbb{N}$}{N} Cut-Boundary Bijections, Abelian Collapse, and Diophantine Chord Geometry}
+\label{subsec:nt_carry_theorems}
+
+Replacing group generators with integer primes $S = \{p_0, \dots, p_{r-1}\}$ on finite $S$-integer prefixes $R_M = \{x_1 < \dots < x_M\} \subset \mathbb{N}_+$ sliced against zero-amputation baths $N = \max(2M, |\{y \in \mathbb{N}_S : y \le p_{\max} x_M\}|)$ (\texttt{U1024} exact arithmetic, zero floating-point generation), multiplicative edges connect $(x, p_j x)$ with $\pm i$ while Archimedean successor order wires consecutive smooth integers $x_k \leftrightarrow x_{k+1}$ with $+1$. Two Lean~4 modules under \texttt{lean/IncommensurateCut/NTCarry/} prove the exact algebraic and combinatorial backbone (\textbf{32 theorems}, Table~\ref{tab:lean_nt12}):
+
+\begin{theorem}[Arithmetic Multiplicative Gauge Collapse and Synthetic 3D Diophantine Chord Lift]
+\label{thm:nt_carry_synth}
+Within \textnormal{\texttt{CarryScrambling.lean}} ($21$ theorems) and \textnormal{\texttt{SyntheticDimension.lean}} ($11$ theorems):
+\begin{enumerate}
+    \item \textbf{Exact Cut-Boundary Bijection (\textnormal{\texttt{card\_multBoundary\_\allowbreak eq\_card\_dropMax}}):} For ordered primes $1 < p_0 \le \dots \le p_r$, cutoff $X \ge 1$, and any finite bounding box $[0, B]^{r+1}$ satisfying $p_j^B > X$ for all $j$, the multiplicative boundary $\{v \in [0,B]^{r+1} : \prod_j p_j^{v_j} \le X < p_r \prod_j p_j^{v_j}\}$ is in exact bijection with the $r$-prime interior simplex $\{u \in [0,B]^r : \prod_{j<r} p_j^{u_j} \le X\}$, pinning the top exponent via $\lfloor \log_{p_r}(X/\prod_{j<r} p_j^{u_j})\rfloor$. On $S = \{2, 3\}$, \textnormal{\texttt{card\_twoPrime\_\allowbreak extBoundary\_eq\_add\_one}} proves $|\partial_{\mathrm{mult}} E_X| = |\partial_{\mathrm{mult}} R_X| + 1$ via a unique pure power of~$2$ in $(X, 2X]$.
+    \item \textbf{Purely Multiplicative Gauge Collapse (\textnormal{\texttt{multGauge\_\allowbreak conj\_\allowbreak isReal}}, \textnormal{\texttt{multGauge\_\allowbreak schurHeff\_\allowbreak isReal}}):} Conjugating any purely multiplicative $\pm i$ graph by the diagonal valuation unitary $D = \diag((-i)^{\sum_j v_j(x)})$ strips every $\pm i$ phase to real $+1$, rendering the conjugated Hamiltonian and its real-$E_0$ Schur reductions \textnormal{\texttt{schurSelfEnergy}} (\textnormal{\texttt{multGauge\_\allowbreak schurSelfEnergy\_\allowbreak isReal}}) and \textnormal{\texttt{schurHeff}} strictly real symmetric, and consequently forcing their $3$-patch \v{C}ech--Wilson fluxes to vanish identically (\textnormal{\texttt{multGauge\_\allowbreak schurSelfEnergy\_\allowbreak cechFlux\_\allowbreak eq\_zero}}, \textnormal{\texttt{multGauge\_\allowbreak schurHeff\_\allowbreak cechFlux\_\allowbreak eq\_zero}}). Likewise, multiplicative Dirichlet characters strip out along pure prime steps (\textnormal{\texttt{dirichletGauge\_\allowbreak strips\_mult\_phase}}), leaving gauge-invariant $\mathbb{Z}[i]$ holonomy solely on closed additive-multiplicative Euler loops (\textnormal{\texttt{eulerCycle\_\allowbreak holonomy\_eq}}).
+    \item \textbf{Integrability, Planar Hexagonal Stall, and Octahedral Diophantine Lift:} On rank-$1$ $\{2\}$, \textnormal{\texttt{rankOne\_\allowbreak toeplitz\_gauge}} gauges $H_{k,k+1} = 1 + i$ to real tridiagonal $\sqrt{2}$. On equal-norm $2\mathrm{D}$ Beurling lattices with $S_{\mathrm{ord}}$, \textnormal{\texttt{isosceles\_\allowbreak ball\_card\_le}} bounds the hop ball by exact centered hexagonal growth $1 + 3R(R+1)$ (\textnormal{\texttt{card\_hexBall}}). By contrast, on $\{2,3\}$, \textnormal{\texttt{exists\_two\_three\_\allowbreak smooth\_between}} proves that $\{2,3\}$-smooth interleaving forces small-world Archimedean chords $w = (-a, b)$ across distant $(\log 3/\log 2)$-approximants; \textnormal{\texttt{diophantine\_\allowbreak chord\_octahedral\_inj}} and \textnormal{\texttt{card\_diophantine\_\allowbreak chord\_ball}} prove these lift interior balls of radius $2R < a + b$ bijectively onto the $3\mathrm{D}$ $\mathbb{Z}^3$ $L^1$ octahedral ball \textnormal{\texttt{l1Ball3 R}}.
+    \item \textbf{Codimension-$1$ Thinning (\textnormal{\texttt{carryDefect\_\allowbreak inj\_\allowbreak dropPrime}}):} Every bulk commutator defect $[N_p, S_{\mathrm{ord}}]_{k} \neq 0$ injects into an $S\setminus\{p\}$-smooth witness in $(x_k p, p X_M]$, bounding the finite defect count above by $|\{y \in \mathbb{N}_{S\setminus\{p\}} : 1 \le y \le p X_M\}|$.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Analytic Consequences.} Standard lattice-point enumeration gives $|\textnormal{\texttt{l1Ball3 R}}| = (4R^3 + 6R^2 + 8R + 3)/3$ ($[1, 7, 25, 63, 129, 231]$ for $R = 0..5$), while dividing the finite codimension-$1$ bound in~(4) by the $r$-prime smooth simplex volume $\sim (\ln X_M)^r / (r! \prod_{q \in S} \ln q)$ yields the asymptotic carry-defect thinning law $\rho_{\mathrm{comm}}(p) \sim r\ln p / \ln X_M$ tested directly in Section~\ref{subsec:nt12_empirical}.
 
 \begin{table}[ht!]
 \centering
 \scriptsize
-\renewcommand{\arraystretch}{0.85}
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.8pt}
+\rowcolors{2}{rowtint}{white}
+\begin{tabularx}{\textwidth}{l c c >{\raggedright\arraybackslash}X l}
+\toprule
+\textbf{Lean 4 Module} & \textbf{Lines} & \textbf{\# Thms} & \textbf{Verified Theorem Identifiers (\texttt{IncommensurateCut.NTCarry.*})} & \textbf{Axioms} \\
+\midrule
+\texttt{CarryScrambling.lean} & $1009$ & $21$ & \texttt{card\_multBoundary\_\allowbreak eq\_card\_dropMax}, \texttt{multGauge\_\{\allowbreak unitary,\allowbreak conj\_isReal,\allowbreak schurSelfEnergy\_isReal,\allowbreak schurHeff\_isReal,\allowbreak schurSelfEnergy\_\allowbreak cechFlux\_eq\_zero,\allowbreak schurHeff\_\allowbreak cechFlux\_eq\_zero\}}, \texttt{dirichletGauge\_\allowbreak strips\_mult\_phase}, \texttt{eulerCycle\_\allowbreak holonomy\_eq}, \texttt{partialCarry\_\allowbreak axisGauge\_strips\_phase}, \texttt{odometer\_topShift\_comm}, \texttt{odometerMat\_\allowbreak topShiftMat\_comm}, \texttt{orderSucc\_\allowbreak interleaving\_criterion}, \texttt{allInt\_\allowbreak distributivity\_ne}, \texttt{allInt\_coprime\_succ}, \texttt{exists\_two\_three\_\allowbreak smooth\_between}, \texttt{unique\_parallel\_\allowbreak edge\_one\_two}, \texttt{s2\_witness\_1234\_\{\allowbreak isHermitian,\allowbreak trace\_cube\_eq\_six,\allowbreak no\_chiral\_ph,\allowbreak holonomy\_eq\_neg\_I\}} & \texttt{Std.} \\
+\texttt{SyntheticDimension.lean} & $674$ & $11$ & \texttt{rankOne\_toeplitz\_\{\allowbreak unitary,\allowbreak gauge\}}, \texttt{isosceles\_\allowbreak planar\_relation}, \texttt{isosceles\_ball\_\allowbreak eq\_hexBall}, \texttt{card\_hexBall}, \texttt{isosceles\_\allowbreak ball\_card\_le}, \texttt{diophantine\_\allowbreak chord\_octahedral\_inj}, \texttt{card\_diophantine\_\allowbreak chord\_ball}, \texttt{twoPrime\_unique\_\allowbreak powTwo\_in\_extBoundary}, \texttt{card\_twoPrime\_\allowbreak extBoundary\_eq\_add\_one}, \texttt{carryDefect\_\allowbreak inj\_dropPrime} & \texttt{Std.} \\
+\midrule
+\textbf{NT-Rounds 1--2 Total} & $\mathbf{1683}$ & $\mathbf{32}$ & Zero-\texttt{sorry} formalization covering Tracks I, II, II-Ext, III, and IV & \texttt{Std.} \\
+\bottomrule
+\end{tabularx}
+\caption{Zero-\texttt{sorry} Lean~4 formalization manifest for \texttt{NT-Rounds~1--2} (\texttt{Std.} denotes strictly \texttt{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:lean_nt12}
+\end{table}
+
+\subsection{Falsification of \texorpdfstring{$2$}{2}-Prime Localization, Synthetic 3D Growth, and Boundary Convergence to \texorpdfstring{$|\partial R| = 650$}{|dR|=650}}
+\label{subsec:nt12_empirical}
+
+Two zero-PRNG Rust drivers (\texttt{src/bin/nt\_conj1\_2.rs} and \texttt{src/bin/nt\_conj1\_2\_round2.rs}, sparse LU Schur residual $\le 1.41\times 10^{-12}$, $E_0 = \tfrac{1}{2}$, $\eta = \tfrac{1}{8}$) test every facet of the Diophantine--carry mechanism across $65$ total runs (Table~\ref{tab:nt12_summary} and Figures~\ref{fig:fig15}--\ref{fig:fig16}):
+\begin{enumerate}
+    \item \textbf{Two-Prime Conjecture~1 Falsified in Bulk ($D_1\ \{2,3\}$ vs.\ $D_2\ \{2,3,5\}$):} Rather than localizing in $2\mathrm{D}$, $D_1\ \{2,3\} + S_{\mathrm{ord}}$ matches exact $3\mathrm{D}$ octahedral volume $[1, 7, 25, 63, 129, 231]$ through $R = 5$ (mean Archimedean $L_1$ jump $53.87$ at $M = 4096$, climbing to $229.47$ at $M = 133{,}404$) and realizes full $\mathrm{GUE}$ spectral statistics ($\langle r \rangle = 0.6021$, $\langle\widetilde{I}_2\rangle = 2.0198$ on $H_{\mathrm{eff}}(0.5)$) and complex-Gaussian ETH ($R_4 = 2.0180$, $\Sigma_{\mathrm{ETH}} = 0.9859$).
+    \item \textbf{True \texorpdfstring{$\mathrm{Toeplitz} \to \mathrm{Non\text{-}GUE} \to \mathrm{GOE} \to \mathrm{GUE}$}{Toeplitz -> GOE -> GUE} Chain \& Pruning Equal-Norm Irrationality:} As Figure~\ref{fig:fig15} and Table~\ref{tab:nt12_summary} prove cleanly: (a) rank-$1$ $S_0\ \{2\}$ is an integrable $1\mathrm{D}$ Toeplitz picket fence ($\langle r \rangle = 0.9978$, $\langle\widetilde{I}_2\rangle = 1.5017$); (b) $2\mathrm{D}$ equal-norm Beurling ($B_0, B_1$, hexagonal ball $1 + 3R(R+1)$) stalls in non-GUE softness ($H_{RR}$ $\langle r \rangle = 0.3717$ Poisson on $B_1$ at $M=4096$; ETH $R_4 = 3.5219$); (c) $3\mathrm{D}$ pure multiplicative $B_2$ without carry localizes ($\langle\widetilde{I}_2\rangle = 4.5444$, $z_{\mathrm{GUE}} = -6.67$); (d) turning on additive order on equal-norm $3\mathrm{D}$ Beurling $B_3$ achieves \textbf{full bulk GUE} ($\langle r \rangle = 0.6040$, $\langle\widetilde{I}_2\rangle = 2.1529$)---falsifying the strong Kottos--Smilansky premise that irrational $\ln p_i / \ln p_j$ is required in $d \ge 3$ once non-commuting carry exists; (e) pure multiplicative $A$ and real-weighted carry $D_1^{\mathrm{Re}}, D_2^{\mathrm{Re}}$ lock onto exact $\mathrm{GOE}$ ($\langle r \rangle \approx 0.530$, $\langle\widetilde{I}_2\rangle \approx 3.01$--$3.07$, $R_4 \approx 3.00$, $\Sigma_{\mathrm{ETH}} \approx 1.82$--$1.94$, $\|\Phi\|_2 = 0$); and (f) all-integer $\{1..M\}$ $E_{\mathrm{AllInt}}$ ($\rho_{\mathrm{comm}} = 1.0$) suffers severe boundary eigenvector localization ($\Sigma_{\partial R}$ $\langle\widetilde{I}_2\rangle = 9.30$, $\langle r \rangle = 0.5733$, $z_{\mathrm{GUE}} = -2.29$).
+    \item \textbf{High-Power Boundary Resolution ($|\partial R| \le 650$, $N = 266{,}808$) \& Codimension-$1$ Thinning:} Scaling matched-rank $\Sigma_{\partial R}(0.5)$ up to $|\partial R| = 650$ ($650$-bit interior ceiling $x_M$ and $\approx 922$-bit zero-amputation exterior ceiling $x_N$ in \texttt{U1024} on $D_1$, $\rho_{\mathrm{comm}}(2) = 0.00307$, Figure~\ref{fig:fig16}) drives short-range $\langle r \rangle = 0.6099 \pm 0.0073$ ($D_1$), $0.6005 \pm 0.0131$ ($D_2$), $0.6003 \pm 0.0113$ ($D_3$), while halo-free $[25\%, 75\%]$ core $W_{\theta,\mathrm{core}}(10)$ on $D_1$ converges monotonically toward GUE ($4.40 \to 1.74 \to 0.842 \pm 0.432$, leaving $z_{D_1,D_2} = +0.77\sigma$ and $z(D_1\text{ vs GUE}) = +0.68\sigma$, proving no $>4\sigma$ boundary split at $|\partial R| \le 650$). Unconstrained cubic unfolding fails monotonicity on $8/9$ Track~II-Ext boundary spectra. Meanwhile, $\rho_{\mathrm{comm}}(p)\ln X_M$ climbs cleanly onto $r\ln p$ ($D_1$: $1.382 \to 2\ln 2 = 1.386$, $2.189 \to 2\ln 3 = 2.197$ at $|\partial R| = 650$; Figure~\ref{fig:fig16}(b)).
+\end{enumerate}
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.7pt}
+\rowcolors{2}{rowtint}{white}
+\begin{tabular}{llrrrrrccrc}
+\toprule
+\textbf{Condition} & \textbf{Op.} & $M$ & $|\partial R|$ & $\rho_{\mathrm{comm}}^{\max}$ & $\langle r \rangle \pm \mathrm{SE}$ & $z_{\mathrm{GUE}}$ & $W_{10,\mathrm{core}}$ & $\langle\widetilde{I}_2\rangle$ & \textbf{BFS $R{=}5$} & \textbf{Verdict} \\
+\midrule
+$S_0\ \{2\}$ (T3) & $H_{\mathrm{eff}}$ & $1000$ & $1$ & $0.000$ & $0.9978\pm.0005$ & $+745.9$ & $0.001$ & $1.502$ & $11$ ($1\mathrm{D}$) & $1\mathrm{D}$ Toeplitz \\
+$B_0$ Pure $2\mathrm{D}$ (T3) & $H_{\mathrm{eff}}$ & $4096$ & $91$ & $0.000$ & $0.4587\pm.0091$ & $-15.49$ & $4.435$ & $2.790$ & $61$ ($2\mathrm{D}$) & Non-GUE ($2\mathrm{D}$) \\
+$B_1$ Hex $2\mathrm{D}{+}S_{\mathrm{ord}}$ & $H_{RR}/H_{\mathrm{eff}}$ & $4096$ & $91$ & $0.022$ & $0.372/0.524$ & $-12.2/{-}3.6$ & $3.27/1.82$ & $2.03/2.09$ & $91$ (hex) & Poisson / Soft \\
+$B_2$ Pure $3\mathrm{D}$ (T3) & $H_{\mathrm{eff}}$ & $4096$ & $435$ & $0.000$ & $0.4717\pm.0192$ & $-6.67$ & $3.738$ & $4.544$ & $148$ & $3\mathrm{D}$ Localized \\
+$B_3$ Eq-$3\mathrm{D}{+}S_{\mathrm{ord}}$ & $H_{\mathrm{eff}}$ & $4096$ & $435$ & $0.099$ & $\mathbf{0.6040\pm.0039}$ & $+1.12$ & $\mathbf{0.378}$ & $\mathbf{2.153}$ & $272$ & \textbf{GUE} (no irrat.) \\
+$A$ Mult $\{2,3,5\}$ & $H_{\mathrm{eff}}$ & $4096$ & $604$ & $0.000$ & $0.5308\pm.0054$ & $-12.74$ & $0.727^*$ & $3.029$ & --- & \textbf{GOE} (Thm.~A) \\
+$D_1^{\mathrm{Re}}/D_2^{\mathrm{Re}}$ & $H_{\mathrm{eff}}$ & $4096$ & $113/604$ & $.028/.161$ & $0.5322/0.5294$ & $-19.7/{-}15.0$ & $0.716/0.707$ & $3.069/3.014$ & $231/694$ & \textbf{GOE} (T-sym.) \\
+\midrule
+$D_1\{2,3\}{+}S_{\mathrm{ord}}$ & $H_{\mathrm{eff}}$ & $4096$ & $113$ & $0.028$ & $\mathbf{0.6021\pm.0054}$ & $+0.46$ & $0.362^*$ & $\mathbf{2.020}$ & $\mathbf{231}$ ($3\mathrm{D}$) & \textbf{GUE} ($3\mathrm{D}$ lift) \\
+$D_2\{2,3,5\}{+}S_{\mathrm{ord}}$ & $H_{\mathrm{eff}}$ & $4096$ & $604$ & $0.161$ & $\mathbf{0.5992\pm.0052}$ & $-0.08$ & $0.387^*$ & $\mathbf{2.007}$ & $694$ & \textbf{GUE} \\
+$E_{\mathrm{AllInt}}\ \{1..M\}$ & $\Sigma_{\partial R}$ & $4096$ & $2731$ & $1.000$ & $0.5733\pm.0115$ & $-2.29$ & $3.867^*$ & $\mathbf{9.304}$ & --- & Boundary loc. \\
+\midrule
+$D_1$ (T2-Ext, $650$ b) & $\Sigma_{\partial R}$ & $133{,}404$ & $650$ & $0.005$ & $\mathbf{0.6099\pm.0073}$ & $+1.42$ & $0.842\pm.432$ & $2.224$ & ($L_1{=}229.5$) & $+0.68\sigma$ vs.\ GUE \\
+$D_2$ (T2-Ext, $45$ b) & $\Sigma_{\partial R}$ & $4562$ & $650$ & $0.155$ & $\mathbf{0.6005\pm.0131}$ & $+0.07$ & $0.497\pm.125$ & $2.323$ & ($L_1{=}23.3$) & GUE converged \\
+$D_3$ (T2-Ext, $22$ b) & $\Sigma_{\partial R}$ & $1750$ & $650$ & $0.411$ & $\mathbf{0.6003\pm.0113}$ & $+0.06$ & $0.471\pm.210$ & $2.456$ & ($L_1{=}12.2$) & GUE converged \\
+\bottomrule
+\end{tabular}
+\caption{Selected \texttt{NT-Rounds~1--2} bulk and matched-rank boundary summary across \texttt{results/nt\_conj1\_2\_*.csv} ($^*$ denotes $[15\%,85\%]$ $W_{10}$ on Track~1 where $[25\%,75\%]$ core was introduced in Round~2; $650$ b on $D_1$ denotes interior $x_M$ bit-depth, with exterior bath $x_N$ reaching $922$ b in \texttt{U1024}).}
+\label{tab:nt12_summary}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig15_diophantine_carry_phase_map.pdf}
+\caption{\textbf{Diophantine--Carry Law \& Synthetic $3\mathrm{D}$ Growth (\texttt{NT-Rounds~1--2}).} \textbf{(a)} Interior midpoint BFS ball growth $|B(M/2,R)|$ ($R=0..8$): $D_1\ \{2,3\}+S_{\mathrm{ord}}$ follows the exact $3\mathrm{D}$ octahedral volume $(4R^3+6R^2+8R+3)/3$ through $R=5$ ($231$ vertices), lifting $r=2$ above $B_1$'s $2\mathrm{D}$ hexagonal stall ($1+3R(R+1)$) and $S_0$'s $1\mathrm{D}$ chain ($2R+1$). \textbf{(b)} Bulk $(\langle r \rangle, \langle \widetilde{I}_2 \rangle)$ phase separation across $1\mathrm{D}$, $2\mathrm{D}$, carry-free $3\mathrm{D}$ ($B_2$), GOE ($A, D_1^{\mathrm{Re}}, D_2^{\mathrm{Re}}$), and GUE ($B_3, D_1, D_2, D_3$) regimes (note: $E_{\mathrm{AllInt}}$ is plotted here on bulk $H_{\mathrm{eff}}(0.5)$ at $\langle\widetilde{I}_2\rangle = 2.78$, whereas its boundary self-energy $\Sigma_{\partial R}(0.5)$ in Table~\ref{tab:nt12_summary} localizes to $\langle\widetilde{I}_2\rangle = 9.30$); inset: Track~IV ETH ($R_4^{\mathrm{off}}, \Sigma_{\mathrm{ETH}}$) at $M=1536$.}
+\label{fig:fig15}
+\end{figure}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig16_boundary_convergence_and_carry_thinning.pdf}
+\caption{\textbf{Matched-Rank Boundary Convergence ($N \le 266{,}808$) and Codimension-$1$ Carry Thinning.} \textbf{(a)} Track~II-Ext halo-free $[25\%,75\%]$ $W_{\theta,\mathrm{core}}(10) \pm \mathrm{SE}$ on $\Sigma_{\partial R}(0.5)$ across $|\partial R| \in \{350, 500, 650\}$: $D_1\ \{2,3\}$ converges monotonically onto $D_2$, $D_3$, and asymptotic GUE ($0.548$, within $+0.68\sigma$ and $+0.77\sigma$ of $D_2$), while short-range $\langle r \rangle$ stays pinned at $0.60$ (inset). \textbf{(b)} Scaled commutator defect density $\rho_{\mathrm{comm}}(p)\ln X_M$ across $\ln X_M \le 449.9$ ($650$ bits), converging onto $r\ln p$.}
+\label{fig:fig16}
+\end{figure}
+
+% =============================================================================
+\section{Sieve Parity Cohomology, the \texorpdfstring{$4\times 4$}{4x4} Volume-Leak Cure, and the NT-Round-3B Decider}
+\label{sec:nt_sieve_parity}
+% =============================================================================
+
+\subsection{All-Rank Pair-Cluster Exactness, \texorpdfstring{$4\times 4$}{4x4} Determinant Leak, and Parity-Twin Blindness}
+\label{subsec:parity_theorems}
+
+Turning from Conjecture~1/2's spectral threshold to Selberg's sieve parity obstruction \cite{selberg1947, bombieri1976, iwaniec2004} (\textbf{NT Conjecture~3}), \texttt{ParityObstruction.lean} ($1{,}276$ lines, \textbf{17 zero-\texttt{sorry} theorems}, Table~\ref{tab:lean_nt3_4}) proves three structural algebraic mechanisms on arbitrary-rank Cauchy PV resolvents $G = \sum_{j=1}^M a_j u_j u_j^\dagger$:
+\begin{enumerate}
+    \item \textbf{Exact $1$- and $2$-Body Removal ($\Phi^{(\le 2)} \in \im d_1$):} Every diagonal triple $(j,j,j)$ yields zero \v{C}ech--Wilson flux (\texttt{allRank\_oneBody\_\allowbreak cechFlux\_eq\_zero}), while the $\binom{M}{2}$ pair-cluster sum collapses to an $O(M^2)$ trace via $Q(P_t) = \sum_j a_j^2 \Re(u_j^\dagger P_t u_j) \Pi_j$ (\texttt{allRank\_pairCluster\_\allowbreak trace\_eq}). Whenever 1-point expectations are uniform across patches, $d_2\Phi^{(2)} \equiv 0$, proving rigorously that irreducible $3$-eigenstate interference governs the Bianchi cocycle $d_2\Phi = d_2\Phi^{(3)}$ (\texttt{allRank\_uniform\_\allowbreak pairCluster\_bianchi\_eq\_zero}).
+    \item \textbf{Exact $4\times 4$ Unequal Patch-Volume Leak \& Mean-Balanced Cure:} Under non-uniform patch expectations $(\alpha_t, \beta_t)$ on a rank-$2$ resolvent, $d_2\Phi$ suffers a $4\times 4$ determinant obstruction \texttt{rankTwo\_cechBianchi\_\allowbreak eq\_det4} whose first row is $(1,1,1,1)$ and second row contains $\mu_t = a_1^2 a_2 \alpha_t - a_1 a_2^2 \beta_t$. Rescaling $0$-cell masks to equal trace $\widehat{P}_t = (s_{\mathrm{ref}}/s_t) P_t$ forces $\mu_t$ proportional to $(1,1,1,1)$ and kills the rank-$2$ Bianchi leak identically (\texttt{rankTwo\_balancedNorm\_\allowbreak cechBianchi\_eq\_zero}).
+    \item \textbf{Liouville Bond Parity, Parity-Twin Blindness, and Mertens Nerve:} Under the Liouville involution $\Gamma = \diag((-1)^{\Omega(x)})$, pure multiplicative steps anticommute ($\Gamma H_- \Gamma = -H_-$) whereas additive same-parity bridges commute ($\Gamma H_+ \Gamma = H_+$, \texttt{equalParity\_\allowbreak commutes\_liouville}). At $E_0 = 0$, every bipartite $H_-$ resolvent has $\Phi \equiv 0$, while flipping $G' = -\Gamma G \Gamma$ preserves every $2$-point bilinear trace $\Tr(P_a G' P_b G') = \Tr(P_a G P_b G)$ yet negates the $3$-point flux $\Phi(G') = -\Phi(G)$---\texttt{parityTwin\_\allowbreak pvZero\_\allowbreak bilinear\_\allowbreak eq\_\allowbreak and\_\allowbreak flux\_neg}---realized explicitly on $\{2,3,4\}$ with $\Tr = \tfrac{1}{16}$ vs.\ $\Phi = \pm\tfrac{1}{64}$ (\texttt{arithTriangle\_\allowbreak 234\_witness}). Finally, \texttt{divisibilityNerve\_\allowbreak reducedEuler\_eq\_mertens} proves $1 - \chi(\mathcal{N}_{\mathrm{SF}}(X)) = M(X) := \sum_{n\le X}\mu(n)$.
+\end{enumerate}
+
+\subsection{Track A/B Cure, Bilinear Sieve Blindness, and NT-Round-3B \texorpdfstring{$\mathcal{H}_0$}{H0} Resolution}
+\label{subsec:parity_empirical}
+
+On the deterministic Eratosthenes arithmetic graph $F_{\sqrt{2M}}$ ($V = \{1,\dots,2M\}$, additive $+1$ wires plus $\pm i$ prime spokes for all primes $p \le \lfloor\sqrt{2M}\rfloor$), \texttt{nt\_conj3\_parity.rs} and \texttt{nt\_conj3\_decider.rs} establish three decisive empirical results (\texttt{Track~A}, \texttt{Track~B}, and \texttt{NT-Round-3B}; Figure~\ref{fig:fig17} and Table~\ref{tab:nt3b_summary}):
+\begin{itemize}
+    \item \textbf{Mean-Balancing Cure (\texttt{Track A}) \& Chowla Percolation (\texttt{Track B}):} On the non-uniform prime-divisibility cover $R_{\mathrm{div}}$, raw patch normalization leaves $4\times 4$ pair-cluster leaks $\|d_2\Phi^{(2)}\|_2/\|d_2\Phi\|_2 = 1.101, 0.725, 1.034$ ($M = 512..2048$) and destroys $3$-body alignment ($\cos(d_2\Phi, d_2\Phi^{(3)}) = 0.1166 \dots 0.1851$). Applying $\widehat{P}_a$ suppresses the leak $3\times$--$5\times$ ($0.348, 0.149, 0.203$) and restores $\cos = 0.9429, 0.9889, 0.9793$. Meanwhile, dialing off equal-parity bridges ($\kappa \to 0$ in $H_- + \kappa H_+$) fractures $F_{\sqrt{2M}}$ into $21$ ($M=1024$) and $34$ ($M=2048$) disconnected components, spiking $\langle\widetilde{I}_2\rangle \to 9.24$ before $\kappa \ge 0.25$ restores connectivity ($1$ component, $\langle\widetilde{I}_2\rangle \approx 2.2$).
+    \item \textbf{$>99\%$ Bilinear Sieve Blindness vs.\ Orthogonal 3-Body Phases (\texttt{NT-Round-3B}, $M \le 6144$):} Across all $18$ $(M, \text{Cover})$ pairs ($M \in \{512, 1024, 2048, 3072, 4096, 6144\}$; full-support covers $S^3_{\bmod 60}$, high-prime coprime $S^3_{\mathrm{crt\_hi}}$, and shifted $R_{\mathrm{div}}^{(+1)}$), the $2$-point bilinear matrix $B_{ab} = \sum_{u,v}(\widehat{P}_a)_{uu}|G_{uv}|^2(\widehat{P}_b)_{vv}$ is highly collinear across KKT-optimal Selberg weights ($w_n^{\mathrm{Sel}}$ at level $z = \lfloor M^{1/3}\rfloor$), odd-parity primes $\Omega_1$, and even-parity semiprimes $\Omega_2$ ($\cos(B_{\mathrm{off}}) = 0.9992$--$0.9998$ on $S^3_{\bmod 60}$/$S^3_{\mathrm{crt\_hi}}$ and $0.9816$--$0.9937$ on $R_{\mathrm{div}}^{(+1)}$ at $M = 6144$). When Round~3's apparent $8\times$--$16\times$ amplitude ratio and $-0.8392$ cosine on $\Omega_1$ vs.\ $\Omega_2$ ($M = 2048$) were audited under \textbf{zero-PRNG equal-cardinality matching} ($\Omega_1^{\mathrm{mat}}$ minimizing $|p - s|$, $|\Omega_1^{\mathrm{mat}}| = |\Omega_2| = 23..315$) against a same-parity disjoint null ($\mathrm{Primes}_{\mathrm{EvenRank}}$ vs.\ $\mathrm{Primes}_{\mathrm{OddRank}}$), \texttt{NT-Round-3B} confirmed \textbf{$\mathcal{H}_0$ unambiguously}: $\cos(d_2\Phi^{(3)}) = -0.0408 \pm 0.4639$ (amplitude ratio $1.1382$) versus $+0.0409 \pm 0.4634$ ($1.0553$) for same-parity splits ($t = -0.53$, $p = 0.60$). Thus, while $1$-cell bond parity ($H_- \pm H_+$) algebraically governs $\Phi(G)$, $0$-cell GUE eigenvectors at off-resonance $E_0 = \tfrac{1}{2}$ generate mutually orthogonal cubic phases across any disjoint vertex subsets of equal cardinality.
+\end{itemize}
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\rowcolors{2}{rowtint}{white}
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Contrast Pair (\texttt{Round-3B}, $M{=}512..6144$)} & \textbf{Scope} & \textbf{$\cos(B_{\mathrm{off}})$} & \textbf{$\cos(d_2\Phi^{(3)})$ ($\mu \pm \sigma$)} & \textbf{Range} & \textbf{$\cos(\Phi^{(3)}_{\mathrm{cx}})$} & \textbf{$\|d_2\Phi^{(3)}_{A}\|/\|B\|$} \\
+\midrule
+$\Omega_1^{\mathrm{Matched}}$ vs.\ $\Omega_2$ (Opposite) & ALL ($18$) & $+0.9638$ & $\mathbf{-0.0408 \pm 0.4639}$ ($10{-}/8{+}$) & $[-0.687, +0.804]$ & $-0.0087$ & $\mathbf{1.1382}$ \\
+$\Omega_1^{\mathrm{Matched}}$ vs.\ $\Omega_2$ ($M \ge 2048$) & ALL ($12$) & $+0.9906$ & $-0.0858 \pm 0.5117$ ($7{-}/5{+}$) & $[-0.687, +0.804]$ & $-0.0576$ & $1.0613$ \\
+$\mathrm{Primes}_{\mathrm{Even}}$ vs.\ $\mathrm{Primes}_{\mathrm{Odd}}$ (Same) & ALL ($18$) & $+0.9917$ & $\mathbf{+0.0409 \pm 0.4634}$ ($9{-}/9{+}$) & $[-0.821, +0.720]$ & $+0.0037$ & $\mathbf{1.0553}$ \\
+$\mathrm{Primes}_{\mathrm{Even}}$ vs.\ $\mathrm{Primes}_{\mathrm{Odd}}$ ($M \ge 2048$) & ALL ($12$) & $+0.9941$ & $-0.0294 \pm 0.4859$ ($7{-}/5{+}$) & $[-0.821, +0.720]$ & $-0.0724$ & $0.9960$ \\
+$\Omega_1$ (unmatched) vs.\ $\Omega_2$ & ALL ($18$) & $+0.9856$ & $-0.0263 \pm 0.3373$ ($10{-}/8{+}$) & $[-0.839, +0.531]$ & $+0.0106$ & $0.2076$ (artifact) \\
+\texttt{Selberg} vs.\ $\Omega_1^{\mathrm{Matched}}$ / $\Omega_2$ & ALL ($18$) & $.9807/.9874$ & $+0.0095$ / $-0.0221$ & $[-0.913, +0.774]$ & $+.011/-.001$ & $0.081 / 0.082$ \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{NT-Round-3B} aggregate decider (\texttt{results/nt\_conj3b\_decider\_metrics.json}): matched opposite-parity vs.\ same-parity disjoint primes across $6$ scales ($M = 512..6144$, $N \le 12{,}288$) and $3$ covers (\texttt{S3\_mod60}, \texttt{S3\_crt\_hi}, \texttt{R\_div\_shift}). Difference in mean $\cos(d_2\Phi^{(3)})$ is $-0.0817 \pm 0.1545$ ($t = -0.53$, $p = 0.60$), confirming $\mathcal{H}_0$.}
+\label{tab:nt3b_summary}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig17_sieve_parity_and_round3b_decider.pdf}
+\caption{\textbf{Sieve Parity Cohomology \& \texttt{NT-Round-3B} $\mathcal{H}_0$ Decider (\texttt{NT-Rounds~3 \& 3B}).} \textbf{(a)} Mean-balancing cures the $4\times 4$ patch-volume leak on $R_{\mathrm{div}}$, suppressing $\|d_2\Phi^{(2)}\|_2/\|d_2\Phi\|_2$ ($1.101 \to 0.348$ at $M=512$) and restoring $\cos(d_2\Phi,d_2\Phi^{(3)}) \to 0.94$--$0.99$. \textbf{(b)} Removing same-parity Chowla bridges ($\kappa \to 0$) fractures $F_{\sqrt{2M}}$ into $21$--$34$ components ($\langle\widetilde{I}_2\rangle \to 9.24$). \textbf{(c)} Across $18$ $(M,\text{Cover})$ pairs ($M \le 6144$), $2$-point bilinear correlations exceed $0.99$ while equal-cardinality $\Omega_1^{\mathrm{mat}}$ vs.\ $\Omega_2$ exhibits orthogonal $3$-body phases ($-0.041 \pm 0.464$) indistinguishable from same-parity splits ($+0.041 \pm 0.463$).}
+\label{fig:fig17}
+\end{figure}
+
+% =============================================================================
+\section{Canonical \texorpdfstring{$\mathbb{Z}[i]$}{Z[i]} Dirichlet Character Cooperon Switch and Progression Resilience (NT-Round-4)}
+\label{sec:nt_dirichlet_cooperon}
+% =============================================================================
+
+\subsection{Self-Dual Real Characters, \texorpdfstring{$t = 0$}{t=0} Transpose Duality, and \texorpdfstring{$\mathrm{QR}^* - \mathrm{NQR}$}{QR*-NQR} Fourier Identity}
+\label{subsec:cooperon_theorems}
+
+Replacing uniform $+i$ prime weights by canonical $L$-function Euler-product weights $w_p(\chi, t) = \chi(p)p^{-it} \in \mathbb{Z}[i]$ ($t=0$; primitive roots $g=2 \bmod 5, 13$ and $g=3 \bmod 17$, \cite{rubinsteinsarnak1994, katzsarnak1999}), \texttt{Dirichlet\allowbreak Cooperon.lean} ($832$ lines, \textbf{15 zero-\texttt{sorry} theorems}, Table~\ref{tab:lean_nt3_4}) certifies four exact symmetries for \textbf{NT Conjecture~6}:
+\begin{enumerate}
+    \item \textbf{Self-Dual Real Characters \& Vanishing Curvature at $t = 0$:} \texttt{realChar\_\allowbreak hamiltonian\_\allowbreak isReal} proves that real Dirichlet characters ($\Im(\chi(p)) = 0$) force real symmetric $H(\chi, 0)$, real symmetric Schur reductions $H_{\mathrm{eff}}, \Sigma_{\partial R}$ (\texttt{realChar\_\allowbreak schurHeff\_\allowbreak isReal}), and identically zero Cauchy PV \v{C}ech--Wilson flux (\texttt{realChar\_\allowbreak pvResolvent\_\allowbreak cechFlux\_\allowbreak eq\_zero}).
+    \item \textbf{Height--Transpose Duality \& $\mathrm{QR}^*-\mathrm{NQR}$ Cancellation:} \texttt{conjChar\_\allowbreak negHeight\_\allowbreak eq\_\allowbreak transpose} establishes the height-reversal law $H(\bar\chi, -t) = H(\chi, t)^{\mathsf{T}}$ for all $(\chi, t)$, forcing exact conjugate isospectrality at $t = 0$ (\texttt{conjChar\_\allowbreak zeroHeight\_\allowbreak eq\_\allowbreak transpose}, \texttt{conjChar\_\allowbreak schurHeff\_\allowbreak zeroHeight\_\allowbreak eq\_\allowbreak transpose}). Meanwhile, \texttt{qrStar\_\allowbreak sub\_\allowbreak nqr\_\allowbreak fourier\_\allowbreak eq\_\allowbreak mod5} and \texttt{qrStar\_\allowbreak sub\_\allowbreak nqr\_\allowbreak fourier\_\allowbreak eq} prove that averaging any character observable across $\mathrm{QR}^*$ minus $\mathrm{NQR}$ residue classes modulo $q = 5$ (or any $2m$) cancels the principal character $\chi_0$ identically and isolates $\tfrac{1}{2}(O(\chi_2) - O(\chi_4))$ (explicitly linking Chebyshev's $\mathrm{QR}^*-\mathrm{NQR}$ prime race bias to $\mathrm{GOE}-\mathrm{GUE}$ Cooperon splitting).
+    \item \textbf{Hard Progression Arrest (\texttt{progression\_\allowbreak no\_unit\_add\_step}):} For $q \ge 2$, zero additive edges survive inside any arithmetic progression $n \equiv a \pmod q$, and coprime multiplicative edges survive iff $p \equiv 1 \pmod q$ (\texttt{progression\_\allowbreak mult\_iff\_one\_mod}).
+\end{enumerate}
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\rowcolors{2}{rowtint}{white}
+\begin{tabularx}{\textwidth}{l c c >{\raggedright\arraybackslash}X l}
+\toprule
+\textbf{Lean 4 Module} & \textbf{Lines} & \textbf{\# Thms} & \textbf{Verified Theorem Identifiers (\texttt{IncommensurateCut.NTCarry.*})} & \textbf{Axioms} \\
+\midrule
+\texttt{ParityObstruction.lean} & $1276$ & $17$ & \texttt{allRank\_\{\allowbreak oneBody\_cechFlux\_eq\_zero,\allowbreak pairCluster\_trace\_eq,\allowbreak uniform\_pairCluster\_is\_exact,\allowbreak uniform\_pairCluster\_bianchi\_eq\_zero\}}, \texttt{cechFlux\_eq\_\allowbreak pairCluster\_add\_threeBody}, \texttt{rankTwo\_\{\allowbreak cechFlux\_eq\_det3,\allowbreak cechBianchi\_eq\_det4,\allowbreak balancedNorm\_cechBianchi\_eq\_zero\}}, \texttt{liouvilleDiag\_\{\allowbreak sq\_eq\_one,\allowbreak isHermitian\}}, \texttt{multStep\_\allowbreak anticommutes\_liouville}, \texttt{equalParity\_\allowbreak commutes\_liouville}, \texttt{pvResolvent\_zero\_\allowbreak anticommutes}, \texttt{parityTwin\_pvZero\_\allowbreak bilinear\_eq\_and\_flux\_neg}, \texttt{bipartite\_pvZero\_\allowbreak cechFlux\_eq\_zero}, \texttt{arithTriangle\_\allowbreak 234\_witness}, \texttt{divisibilityNerve\_\allowbreak reducedEuler\_eq\_mertens} & \texttt{Std.} \\
+\texttt{DirichletCooperon.lean} & $832$ & $15$ & \texttt{dirichletHam\_\allowbreak isHermitian}, \texttt{realChar\_\{\allowbreak hamiltonian\_isReal,\allowbreak schurSelfEnergy\_isReal,\allowbreak schurHeff\_isReal,\allowbreak cechFlux\_eq\_zero,\allowbreak pvResolvent\_cechFlux\_eq\_zero\}}, \texttt{conjChar\_\{\allowbreak negHeight\_eq\_transpose,\allowbreak zeroHeight\_eq\_transpose,\allowbreak schurHeff\_zeroHeight\_eq\_transpose\}}, \texttt{realChar\_\allowbreak sq\_nonneg}, \texttt{qrStar\_sub\_nqr\_\allowbreak fourier\_\{\allowbreak eq\_mod5,\allowbreak eq,\allowbreak exp\}}, \texttt{progression\_\{\allowbreak no\_unit\_add\_step,\allowbreak mult\_iff\_one\_mod\}} & \texttt{Std.} \\
+\midrule
+\textbf{NT-Rounds 3--4 Total} & $\mathbf{2108}$ & $\mathbf{32}$ & Zero-\texttt{sorry} formalization ($64$ cumulative NT theorems in Movement~II) & \texttt{Std.} \\
+\bottomrule
+\end{tabularx}
+\caption{Zero-\texttt{sorry} Lean~4 formalization manifest for \texttt{NT-Rounds~3--4} under \texttt{lean/IncommensurateCut/NTCarry/}.}
+\label{tab:lean_nt3_4}
+\end{table}
+
+\subsection{Track 6A/6B Discoveries: \texorpdfstring{$27/27$}{27/27} Katz--Sarnak Switch, \texorpdfstring{$\mathcal{H}_0$}{H0} Schur Resilience, and \texorpdfstring{$q = 5$}{q=5} Bragg Spike}
+\label{subsec:cooperon_empirical}
+
+Running \texttt{src/bin/nt\_conj6\_cooperon.rs} (Schur residuals $\le 4.96\times 10^{-14}$, $M \le 3072$, Figure~\ref{fig:fig18}) settles Tracks~6A and~6B decisively:
+\begin{enumerate}
+    \item \textbf{$27/27$ Exact $\mathbb{Z}[i]$ Katz--Sarnak $t = 0$ Switch (\texttt{Track 6A-I}):} Across $F_{\sqrt{2M}}$ ($M = 1024, 2048$) and $D_3\ \{2,3,5,7\}$ ($M = 2048$), all $18$ real characters ($\chi_0^{(1)}, \chi_2^{(4)}, \chi_0^{(5)}, \chi_2^{(5)}, \chi_2^{(13)}, \chi_2^{(17)}$) yield zero \v{C}ech--Wilson flux and lock onto $\mathrm{GOE}$ ($\langle r \rangle = 0.5330 \pm 0.0118$, $R_4 = 2.9944 \pm 0.0179$, $\Sigma_{\mathrm{ETH}} = 1.9052 \pm 0.1074$, $W_{10,\mathrm{core}} = 0.683$, $\langle\widetilde{I}_2\rangle = 3.014$ on $D_3$), while all $9$ complex quartic characters ($\chi_4^{(5)}, \chi_4^{(13)}, \chi_4^{(17)}$) yield nonzero flux ($\|\Phi\|_2 = 2.31$--$5.33$) and switch immediately to $\mathrm{GUE}$ ($\langle r \rangle = 0.6009 \pm 0.0100$, $R_4 = 1.9951 \pm 0.0047$, $\Sigma_{\mathrm{ETH}} = 0.9519 \pm 0.0732$, $\langle\widetilde{I}_2\rangle = 2.008$ on $D_3$). On $D_3$ rational Cayley walks $U_{1/2}^n$ ($n=6..12$), real characters display a $\mathbf{1.291\times}$ Cooperon return enhancement ($M P_{\mathrm{ret}} = 4.685$ vs.\ $3.628$).
+    \item \textbf{Critical-Line Pandey--Mehta Decay (\texttt{Track 6A-II}):} On $q = 5$ ($M = 512..2048$), conjugate characters $\chi_4^{(5)}, \bar\chi_4^{(5)}$ are strictly isospectral at $t = 0$ ($\Delta_{\mathrm{bulk}} = 0$) and split monotonically with $t \to 14.1347$ ($\Delta_{\mathrm{bulk}} \to 0.540$ at $M = 2048$), while real characters cross over from GOE to GUE and the Fourier $\mathrm{QR}^*-\mathrm{NQR}$ bias peaks at $t = 0$ ($\mathrm{bias}_{\widetilde{I}_2} = +0.5447$, $\mathrm{bias}_{\Sigma} = +0.5528$) before decaying toward zero ($+0.0995, +0.0777$ at $t=14.1347$).
+    \item \textbf{Progression Cuts Confirm $\mathcal{H}_0$ Schur Resilience (\texttt{Track 6B-1}) \& Expose $q = 5$ Bragg Resonance (\texttt{Track 6B-2}):} On hard progression cuts $S = \{n \le M : n \equiv 1 \pmod q\}$, internal additive wires vanish (\texttt{Fixed\_M1536} at $q = 32..96$ has $0$ internal edges; \texttt{Matched\_K128} collapses from $270 \to 2$ edges with $126/128$ isolated components at $q = 24, M = 3072$). Yet exterior Schur folding through $C = V\setminus S$ bridges the Knudsen barrier cleanly, pinning $\langle\widetilde{I}_2\rangle \in [2.06, 2.14]$, $\langle r \rangle \in [0.55, 0.68]$, and $g_{\mathrm{vel}} \in [0.12, 0.23]$ on \texttt{Matched\_K128}. Meanwhile, $90$ cross-residue ETH runs across $15$ moduli ($q = 3..199$, $M = 1024..3072$) show Haar-GUE equipartition ($\Sigma_{\mathrm{ETH}} \in [0.94, 1.06]$), \textbf{but expose an unscripted weight-scheme anomaly}: uniform \texttt{chiral\_i} ($\times 5$ spoke active) drives a growing $q = 5$ Cauchy LDOS dispersion spike ($R_{\mathrm{FG}} = 6.91 \to 12.69 \to 18.63$ across $M = 1024..3072$, with $a\equiv \pm 1 \pmod 5$ excess $z = +7.48$ at $M = 3072$ from a $1\mathrm{D}$ chain Bragg wavelength $2\pi/\arccos(1/4) \approx 4.77$ matching $q=5$), whereas $\chi_4^{(5)}$ ($\chi_4(5)=0$) extinguishes it ($R_{\mathrm{FG}} = 0.0007$ at $M = 3072$, $0.0164$ at $M = 2048$). Explaining and curing this spike without dropping $\times 5$ motivates the twisted Bass--Ihara lift of Part~VI.
+\end{enumerate}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig18_dirichlet_cooperon_and_schur_resilience.pdf}
+\caption{\textbf{Canonical $\mathbb{Z}[i]$ Dirichlet Character Switch \& Hard-Cut Schur Resilience (\texttt{NT-Round-4}).} \textbf{(a)} All $27/27$ $t=0$ runs separate strictly between real characters ($\mathrm{GOE}$, $\langle\Sigma_{\mathrm{ETH}}\rangle = 1.91$, $\|\Phi\|_2 = 0$) and complex quartic characters ($\mathrm{GUE}$, $\langle\Sigma_{\mathrm{ETH}}\rangle = 0.95$). \textbf{(b)} $q=5$ critical-line height sweep ($M=2048$): $\mathrm{QR}^*-\mathrm{NQR}$ Fourier Cooperon biases decay as $p^{-it}$ grows and splits $\chi_4,\bar\chi_4$. \textbf{(c)} Track~6B-1 \texttt{Matched\_K128}: internal edges collapse $270 \to 2$ ($126/128$ components), yet Schur-folded $\langle\widetilde{I}_2\rangle$ stays pinned near GUE $2.0$ ($g_{\mathrm{vel}} \in [0.12, 0.23]$), confirming $\mathcal{H}_0$.}
+\label{fig:fig18}
+\end{figure}
+
+% =============================================================================
+\part{Formal Equipment \texorpdfstring{$\mathcal{E}_{\mathrm{Cut}}$}{E\_Cut}, Twisted Bass--Ihara Lift, Out-of-Sample Verification, and Synthesis}
+\label{part:equipment}
+% =============================================================================
+
+\medskip\noindent\emph{\textbf{Equipment Signpost ($\mathcal{E}_{\mathrm{Cut}}$, Formal Closure).} Part~VI elevates the pruned empirical invariants of Parts~I--V into the unified traced proarrow equipment $\mathcal{E}_{\mathrm{Cut}}$ (certifying its finite-dimensional matrix spine in Lean~4) and its $1$-cell $\mu_4$-twisted Bass--Ihara determinant lift ($34$ Lean~4 theorems across $3$ modules), validates five out-of-sample predictions in \texttt{NT-Round-5}, synthesizes the $15$-countermodel reverse-mathematics ledger and six cross-domain functorial models, and anchors all $215$ Lean~4 theorems and $72$ datasets.}
+\par\medskip
+
+% =============================================================================
+\section{Formal Cut-Connection Equipment \texorpdfstring{$\mathcal{E}_{\mathrm{Cut}}$}{E\_Cut} and the Twisted Bass--Ihara Lift}
+\label{sec:equipment_formal}
+% =============================================================================
+
+\subsection{The Fibration \texorpdfstring{$\mathsf{Conn}^1_{\mu_4} \to \mathsf{Herg}_{\mathbb{Q}(i)}$}{Conn1 -> Herg}, Traced Feedback, and Beck--Chevalley Defects}
+\label{subsec:equipment_fibration}
+
+With all counterfactual branches pruned in Movement~II, the unifying algebraic structure behind Parts~I--V becomes completely transparent. Below, the ambient traced proarrow equipment $\mathcal{E}_{\mathrm{Cut}}$ is presented as an analytical organizing framework whose entire \textbf{finite-dimensional matrix algebraic spine} is formally verified zero-\texttt{sorry} in Lean~4 across \texttt{CutEquipment.lean} ($15$ theorems) and \texttt{EquipmentCorollaries.lean} ($10$ theorems, Table~\ref{tab:lean_part6}):
+\begin{enumerate}
+    \item \textbf{Base Fibration $\mathsf{Conn}^1_{\mu_4} \to \mathsf{Herg}_{\mathbb{Q}(i)}$:} Every finite symmetric dart graph $(V, D, s, t, \iota)$ equipped with $\omega : D \to \mu_4 \cup \{0\}$ ($\omega(\iota d) = \omega(d)^*$) defines a self-adjoint operator $H_\omega = T_\omega S^\dagger$ whose shifted resolvent at $z = E_0 + i\eta$ generates the \textbf{master rational Cayley unitary} $U_z = (\eta I - i\Delta)(\eta I + i\Delta)^{-1}$ of~\eqref{eq:master_cayley_uz}. \texttt{EquipmentCorollaries.lean} proves that $U_z$ is unconditionally unitary (\texttt{cayleyUnitaryZ\_\allowbreak unitary}), while its skew and symmetric parts recover $G_\eta(E_0)$ and $\pi\rho_\eta(E_0)$ identically (\texttt{cayleyUnitaryZ\_\allowbreak skew\_eq\_pvResolvent}, \texttt{cayleyUnitaryZ\_\allowbreak sym\_eq\_cauchyKernel}).
+    \item \textbf{Herglotz Cleavage, Haynsworth Vertical Associativity \& Dual Redheffer/UHP Reductions:} Partitioning $V = R \sqcup E$ induces strict Cartesian cleavage on dissipative Herglotz matrices (\texttt{schur\_quadForm\_\allowbreak eq\_lift} and \texttt{schur\_im\_le\_neg\_eta} prove that Schur complementation preserves every passivity floor $\Im\langle x, Mx\rangle \le -\eta\|x\|^2$), and nested cuts $(R \oplus E_1) \oplus E_2$ satisfy strict Haynsworth vertical associativity (\texttt{isUnit\_combined\_\allowbreak ext\_of\_steps}, \texttt{schur\_vertical\_assoc}). At the unitary Cayley level $U_z = (\eta I - i\Delta)(\eta I + i\Delta)^{-1}$ ($\eta \neq 0$), \texttt{CutEquipment.lean} formally separates two distinct boundary-condition reductions:
+    \begin{itemize}
+        \item \emph{Lossless Real-Axis Redheffer / JSV Feedback (\texttt{cayley\_redheffer\_\allowbreak feedback\_eq}):} Imposing closed port feedback $\phi_E = \psi_E$ on $U_z$ yields the Joyal--Street--Verity traced feedback \cite{jsv1996} $\mathrm{Tr}^{E,\mathrm{unit}}(U_z) := U_{RR} + U_{RE}(I_E - U_{EE})^{-1} U_{ER} = \mathcal{C}_\eta(\Delta_{\mathrm{eff}}(E_0))$, which equals the $\eta$-Cayley transform of the \emph{real-axis} Hermitian Schur complement $\Delta_{\mathrm{eff}}(E_0) = \Delta_{RR} - W \Delta_{EE}^{-1} W^\dagger$ whenever $0 \notin \spec(\Delta_{EE})$ and $I_E - U_{EE}$ is invertible.
+        \item \emph{Unconditional Dissipative UHP Block Compression (\texttt{cayley\_uhp\_\allowbreak compression\_eq}):} Imposing the matched absorbing load $\psi_E = 0$ leaves the upper-left contractive block $U_{RR} = (\eta I_R - i(\Delta_{RR} - \Sigma_{\mathrm{uhp}}(z)))(\eta I_R + i(\Delta_{RR} - \Sigma_{\mathrm{uhp}}(z)))^{-1}$, governed unconditionally for all $\eta \neq 0$ by the dissipative UHP Schur self-energy $\Sigma_{\mathrm{uhp}}(z) = W R_{\mathrm{uhp}}(z) W^\dagger$, whose rank satisfies unconditional cut-rank holography $\rank(\Sigma_{\mathrm{uhp}}(z)) = \rank(W W^\dagger)$ (\texttt{finrank\_range\_\allowbreak uhpCutSigma\_eq\_cutGram}).
+    \end{itemize}
+    \item \textbf{Arity-$2$/$3$ Laxators, Meyer Feedback Schema \& Beck--Chevalley Cooperon Defect:} Both unitary scattering $\mathbf{Unit}$ ($\mathrm{Tr}^{E,\mathrm{unit}}$) and finite Markov chains $\mathbf{FinStoch}$ (C.~D.~Meyer's stochastic complement $\mathrm{Tr}^{E,\mathrm{stoch}}$ \cite{meyer1989}, row-sum invariance proved in \texttt{stochComplement\_\allowbreak rowSum\_one}) realize the same formal traced-monoidal feedback schema $X_{RR} + X_{RE}(I_E - X_{EE})^{-1} X_{ER}$. Passing from arity~$1$ to arity~$2$ via entrywise Liouville squaring $\mathsf{modSq}(U)_{uv} := |U_{uv}|^2$ maps unitaries to bistochastic matrices (\texttt{modSqMat\_\allowbreak rowSum\_one}, \texttt{modSqMat\_\allowbreak colSum\_one}) with exact off-diagonal quantum interference defect (\texttt{modSqMat\_\allowbreak mul\_defect}), defining the row-sum-zero \textbf{Beck--Chevalley Cooperon defect} $\Xi_R(U_z) := \mathsf{modSq}(\mathrm{Tr}^{E,\mathrm{unit}}(U_z)) - \mathrm{Tr}^{E,\mathrm{stoch}}(\mathsf{modSq}(U_z))$ (\texttt{beckChevalley\_\allowbreak defect\_\allowbreak rowSum\_zero}). Meanwhile, $1$-cell time reversal is governed by the squared-connection cohomology class $[\omega^2] \in H^1(G; \mu_2)$ (\texttt{mu4\_\allowbreak gauge\_\allowbreak conj\_\allowbreak iff\_\allowbreak sq\_\allowbreak coboundary}), arity-$3$ overlap links obey the exact cut-complement laxator (\texttt{resLink\_\allowbreak comp\_\allowbreak laxator}), and simplicial cover stabilizers narrow monotonically under refinement (\texttt{simplicialStabilizer\_\allowbreak antitone}).
+    \item \textbf{Eigenstate-Balanced Elimination of $O(a_0^2)$ Pole Bianchi Leaks \& Discrete Green--Kubo:} For an isolated pole $a_0 \Pi_0 + G_\perp$, \texttt{singlePole\_balanced\_\allowbreak cechBianchi\_linear} proves that normalizing patches to constant resonant expectation $\langle u_0|P_t|u_0\rangle = s_{\mathrm{ref}}$ eliminates both $a_0^3$ and $a_0^2$ from $d_2\Phi$, collapsing coexact contamination as $O(a_0^{-2}) = O(\varepsilon^2)$. Simultaneously, \texttt{discrete\_green\_\allowbreak kubo\_trace\_eq} proves the exact finite-step Green--Kubo sum rule linking Cayley velocity autocorrelations $C_J(m)$ to mean-squared observable displacement.
+\end{enumerate}
+
+\subsection{The 1-Cell \texorpdfstring{$\mu_4$}{mu\_4}-Twisted Bass--Ihara Determinant Theorem}
+\label{subsec:bass_ihara}
+
+The $q = 5$ bare Cauchy LDOS spike ($R_{\mathrm{FG}} = 18.63$) in Track~6B-2 revealed why bare $H_{\mathrm{eff}}(0.5)$ breaks local degree neutrality when an active $\times p$ spoke changes vertex degree ($0 \bmod 5$ vs.\ coprime classes). Lifting from $0$-cell site operators $H_\omega$ to the \textbf{$1$-cell twisted Hashimoto--Bass edge operator} $B_\omega$ on oriented darts $D$ eliminates self-loop backtracking and heals degree heterogeneity purely algebraically \cite{ihara1966, hashimoto1989, bass1992}:
+
+\begin{theorem}[Twisted Bass--Ihara Factorization and Rational Nonsingularity at $u_0 = 2/5$]
+\label{thm:bass_ihara}
+Within \textnormal{\texttt{BassIhara.lean}} ($9$ theorems): let $(V, D, s, t, \iota)$ be a finite dart multigraph with dart-reversal involution $\iota(\iota(d)) = d$ and $s(\iota(d)) = t(d)$, connection $\omega(\iota d) = \omega(d)^*$ with $\omega(\iota d)\omega(d) = 1$, source matrix $S \in \mathbb{C}^{V \times D}$, twisted target matrix $T_\omega$, dart-reversal involution $J_\omega$, and twisted Hashimoto matrix $B_\omega := S^\dagger T_\omega - J_\omega$ (vanishing backtracking). Then:
+\begin{enumerate}
+    \item \textbf{Dart Factorization \& Bass--Ihara Determinant (\textnormal{\texttt{bass\_factorization}}, \textnormal{\texttt{twisted\_bass\_\allowbreak ihara\_det}}):} With $D_{\mathrm{deg}} := S S^\dagger$ and $H_\omega := T_\omega S^\dagger$, $(1 - u B_\omega)(1 - u J_\omega) = (1 - u^2)I - u S^\dagger(T_\omega - u S)$ holds for all $u \in \mathbb{C}$, and for all $u \in \mathbb{C}$ with $1 - u^2 \neq 0$ (extending analytically to $u = \pm 1$ by polynomial continuity),
+    \begin{equation}
+        (1 - u^2)^{|V|} \det(I - u B_\omega) \det(I - u J_\omega) \;=\; (1 - u^2)^{|D|} \det\!\bigl(I - u H_\omega + u^2(D_{\mathrm{deg}} - I)\bigr).
+        \label{eq:twisted_bass_ihara}
+    \end{equation}
+    \item \textbf{6-Regular Joukowski Correspondence \& Unconditional $u_0 = \tfrac{2}{5}$ Invertibility:} On $6$-regular graphs ($D_{\mathrm{deg}} = 6I$), setting $E_0 = \tfrac{1}{2} = u_0^{-1} + 5u_0$ maps directly onto the Ramanujan circle $|u_0| = 1/\sqrt{5}$ (\textnormal{\texttt{sixRegular\_\allowbreak joukowski\_\allowbreak ramanujan\_half}}). On irregular graphs, picking the rational spectral coordinate $u_0 = \tfrac{2}{5} \in \mathbb{Q}$ makes the Bass--Ihara pencil $K_{\mathrm{Ihara}}(u_0) := \tfrac{1}{u_0} I - H_\omega + u_0 (D_{\mathrm{deg}} - I) = \tfrac{5}{2}I - H_\omega + \tfrac{2}{5}(D_{\mathrm{deg}} - I)$ unconditionally Hermitian and invertible for \emph{every} $\mathbb{Z}[i]$ Hermitian $(H_\omega, D_{\mathrm{deg}})$ (\textnormal{\texttt{ihara\_twoFifths\_\allowbreak isUnit}}, \textnormal{\texttt{ihara\_twoFifths\_\allowbreak pencil\_isUnit}})---automatically subtracting non-uniform spoke degree via $\tfrac{2}{5}(D_{\mathrm{deg}} - I)$ without tuning parameters.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\rowcolors{2}{rowtint}{white}
+\begin{tabularx}{\textwidth}{l c c >{\raggedright\arraybackslash}X l}
+\toprule
+\textbf{Lean 4 Module} & \textbf{Lines} & \textbf{\# Thms} & \textbf{Verified Theorem Identifiers (\texttt{IncommensurateCut.NTCarry.*})} & \textbf{Axioms} \\
+\midrule
+\texttt{CutEquipment.lean} & $952$ & $15$ & \texttt{schur\_\{\allowbreak mulVec\_lift,\allowbreak quadForm\_eq\_lift,\allowbreak im\_le\_neg\_eta,\allowbreak vertical\_assoc\}}, \texttt{isUnit\_combined\_\allowbreak ext\_of\_steps}, \texttt{cayley\_\{\allowbreak redheffer\_feedback\_eq,\allowbreak uhp\_compression\_eq\}}, \texttt{modSqMat\_\{\allowbreak one,\allowbreak rowSum\_one,\allowbreak colSum\_one,\allowbreak mul\_defect\}}, \texttt{stochComplement\_\allowbreak rowSum\_one}, \texttt{beckChevalley\_defect\_\allowbreak rowSum\_zero}, \texttt{resLink\_comp\_\allowbreak laxator}, \texttt{simplicialStabilizer\_\allowbreak antitone} & \texttt{Std.} \\
+\texttt{EquipmentCorollaries.lean} & $940$ & $10$ & \texttt{cayleyUnitaryZ\_\{\allowbreak eq\_mul\_inv,\allowbreak unitary,\allowbreak skew\_eq\_pvResolvent,\allowbreak sym\_eq\_cauchyKernel\}}, \texttt{sub\_uhp\_mul\_\allowbreak uhpResolvent}, \texttt{ker\_uhpCutSigma\_\allowbreak eq\_ker\_cutGram}, \texttt{finrank\_range\_\allowbreak uhpCutSigma\_eq\_cutGram}, \texttt{mu4\_gauge\_conj\_\allowbreak iff\_sq\_coboundary}, \texttt{singlePole\_balanced\_\allowbreak cechBianchi\_linear}, \texttt{discrete\_green\_\allowbreak kubo\_trace\_eq} & \texttt{Std.} \\
+\texttt{BassIhara.lean} & $356$ & $9$ & \texttt{dartInv\_sq\_eq\_one}, \texttt{target\_mul\_\allowbreak dartInv\_eq\_source}, \texttt{source\_mul\_\allowbreak conj\_eq\_deg}, \texttt{target\_mul\_\allowbreak source\_conj\_eq\_adj}, \texttt{bass\_factorization}, \texttt{twisted\_bass\_\allowbreak ihara\_det}, \texttt{sixRegular\_joukowski\_\allowbreak ramanujan\_half}, \texttt{ihara\_twoFifths\_\allowbreak isUnit}, \texttt{ihara\_twoFifths\_\allowbreak pencil\_isUnit} & \texttt{Std.} \\
+\midrule
+\textbf{Part VI Total} & $\mathbf{2248}$ & $\mathbf{34}$ & Cumulative workspace total: \textbf{215 theorems across 24 modules} (\texttt{0 sorry}) & \texttt{Std.} \\
+\bottomrule
+\end{tabularx}
+\caption{Zero-\texttt{sorry} Lean~4 formalization manifest for Movement~III under \texttt{lean/IncommensurateCut/NTCarry/}.}
+\label{tab:lean_part6}
+\end{table}
+
+% =============================================================================
+\section{Out-of-Sample Empirical Verification (NT-Round-5)}
+\label{sec:nt_round5_verification}
+% =============================================================================
+
+Executing \texttt{src/bin/nt\_round5\_corollaries.rs} (\texttt{results/nt\_round5\_*}, zero PRNGs, fixed $E_0 = \tfrac{1}{2}$, $\eta = \tfrac{1}{8}$, $u_0 = \tfrac{2}{5}$) provides an out-of-sample empirical test of every prediction derived from $\mathcal{E}_{\mathrm{Cut}}$ (Table~\ref{tab:nt5_summary} and Figures~\ref{fig:fig19}--\ref{fig:fig20}):
+\begin{enumerate}
+    \item \textbf{Eigenstate-Balanced $O(\varepsilon^2)$ Micro-Pole Collapse \& Weyl Stability (\texttt{Track 5A}, Scoped NT Conj.\ 4 Closed):} Across all $48$ pole-approach points ($\varepsilon/\Delta_{\mathrm{loc}} \in [1, 3.16\times 10^{-4}]$ on $F_{\sqrt{2M}}$ and $D_2$, $M = 512..2048$), standard volume balancing $\widehat{P}_t$ retains residual $O(1/M)$ variance ($1.47\times 10^{-4}$--$2.02\times 10^{-3}$) and stalls onto a nonzero plateau $f_{\mathrm{coex,std}} \in [1.85\times 10^{-4}, 9.22\times 10^{-3}]$. Switching to eigenstate-balanced projectors $\widetilde{P}_t^{(u_0)}$ annihilates the $O(a_0^2)$ coexact projection to machine zero ($\le 1.25\times 10^{-15}$) and collapses $f_{\mathrm{coex,eig}}$ by $5$--$6$ orders of magnitude down to $3.68\times 10^{-10}$--$4.13\times 10^{-9}$ with exact quadratic slope $\in [1.963, 2.065]$ ($R^2 \ge 0.99939$). Simultaneously, Weyl rank-$1$ perturbations $\gamma \in [0, 20]$ leave $\mathrm{GUE}$ rigidity intact ($\langle r \rangle_{\mathrm{full}} \in [0.597, 0.606]$).
+    \item \textbf{Green--Kubo Ballistic Burst/Backscattering vs.\ Connected Hann SFF (\texttt{Track 5B}, Scoped NT Conj.\ 5 Closed):} The discrete Green--Kubo sum rule holds to $\le 2.89\times 10^{-15}$ across all $6$ models ($N = 1..25$). Four-prime $D_3$ exhibits a sharp ballistic onset ($D_{\mathrm{eff}}(1) = 0.454, 0.357$) followed by negative velocity backscattering ($C_J(2)/C_J(0) = -0.294, -0.259$, cumulative $-0.49$) yielding a $2.83\times$--$3.57\times$ diffusivity overshoot---contrasting with subdiffusive $2\mathrm{D}$ $B_1$ ($0.13\times$, cumulative $+4.37$) and qualitatively recalling short- vs.\ mesoscopic prime-variance sign reversals \cite{maier1985, montgomerysoundararajan2004}. By contrast, $3$-prime $D_2$ ($M = 2048$) shows \emph{no} step-$1$ overshoot ($D_{\mathrm{eff}}(1)/D_{\mathrm{eff}}(15) = 0.972\times$, positive $C_J(2)/C_J(0) = +0.139$, peaking transiently at step $N = 4$ with $D_{\mathrm{eff}}(4) = 0.2234$) and tracks real GOE $D_2^{\mathrm{Re}}$ ($0.976\times$, $D_{\mathrm{eff}}(1..6)$ agreeing to $<0.1\%$) across early steps, showing that chiral $\pm i$ phases do not separate early $\ln x$ diffusivity on $D_2$. In the frequency domain, the $[25\%, 75\%]$ connected Hann-windowed SFF tracks the linear GUE ramp across bins $2..10$ ($\mathrm{ramp}_{\mathrm{GUE}} = 1.029$ on $D_2$, $0.994$ on $D_3$ at $M = 2048$ vs.\ $1.254$ on Real $D_2^{\mathrm{Re}}$ and $K_{b1..5} = 0.405$ on $B_1$); however, residual cubic-unfolding curvature systematically elevates the bins-$25..40$ plateau to $\mathbf{1.387}$--$\mathbf{1.625}$ (above RMT~$1.0$) and induces integer-$\tau$ harmonic spikes ($8.3$--$12.8$ at $\tau \approx 1, 2$), rendered unclipped on the symlog axis of Figure~\ref{fig:fig19}(c).
+    \item \textbf{Unconditional UHP Cut-Rank Healing (\texttt{Track 5C-1}):} On \texttt{B\_Odometer\_Torus3} ($L = 16$, $|\partial R| = 727$), direct coupling SVD isolates $\rank(G_{\mathrm{cut}}) = 691$ ($36$ geometric $\ker W^\dagger$ modes), and $\rank(\Sigma_{\mathrm{uhp}}) = 691$ stays invariant across $\eta \in \{0, 10^{-7}, 10^{-3}, \tfrac{1}{8}\}$ while $\sigma_{\min}(\Sigma_{\mathrm{uhp}})$ strengthens $36.7\times$ ($3.12\times 10^{-4} \to 1.14\times 10^{-2}$). On \texttt{Referee\_1x4} ($H_{EE} = \diag(-1,-1,2,2)$), rank drops $1 \to 0$ at $\eta = 0$ and heals immediately to $\rank = 1$ ($\sigma_{\min} = 4\eta/(2.25+\eta^2)$) for every $\eta > 0$.
+    \item \textbf{$\mathbf{61.6\times}$ Twisted Bass--Ihara Suppression of the $q = 5$ LDOS Resonance (\texttt{Track 5C-2}):} Replacing bare $H_{\mathrm{eff}}(0.5)$ with $K_{\mathrm{Ihara,eff}}(\tfrac{2}{5})$ (sparse Schur residual $\le 1.74\times 10^{-16}$) preserves GUE level spacing and ETH Gaussianity ($\langle r \rangle = 0.589$--$0.623$, $R_4 = 2.003$--$2.015$, $\Sigma_{\mathrm{ETH}} = 0.838$--$0.952$) alongside a mild degree-potential bulk eigenvector shift ($\langle\widetilde{I}_2\rangle = 2.445$--$2.518$, driven by the non-uniform diagonal term $\tfrac{2}{5}(D_{\mathrm{deg}} - I)$ on irregular $F_{\sqrt{2M}}$), while slashing the \texttt{chiral\_i} $q = 5$ Bragg spike from $6.9060 \to 0.1976$ ($34.9\times$ at $M=1024$) and $12.6860 \to 0.2059$ ($\mathbf{61.6\times}$ at $M=2048$, $a \equiv \pm 1\bmod 5$ excess $z$ inverting from $+6.162 \to -0.627$), capping $\max_q R_{\mathrm{FG}} = 0.8057$ on \texttt{chiral\_i} at $M = 2048$ ($0.8706$ at $M = 1024$, and $0.9466$ / $0.9830$ on $\chi_4^{(5)}$ at $M = 2048, 1024$---strictly $< 1.0$ across all four runs and $15$ moduli).
+\end{enumerate}
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\rowcolors{2}{rowtint}{white}
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{5A: Pole ($M{=}2048$)} & \textbf{Cover} & $\mathrm{Var}(\langle u_0|\widehat{P}u_0\rangle)$ & $f_{\mathrm{coex,std}}$ & $f_{\mathrm{coex,eig}}$ & \textbf{eig res} & \textbf{Slope ($\varepsilon{\le}0.1$)} & $R^2$ \\
+\midrule
+$F_{\sqrt{2M}}$ ($\Delta_{\mathrm{loc}}{=}3.84{\times}10^{-3}$) & \texttt{S3\_mod60} & $1.465\times 10^{-4}$ & $3.652\times 10^{-4}$ & $\mathbf{1.256\times 10^{-9}}$ & $1.25{\times}10^{-15}$ & $\mathbf{2.0407}$ & $0.99983$ \\
+$D_2$ ($\Delta_{\mathrm{loc}}{=}4.31{\times}10^{-3}$) & \texttt{S3\_4fold} & $3.268\times 10^{-4}$ & $1.747\times 10^{-3}$ & $\mathbf{9.685\times 10^{-10}}$ & $1.04{\times}10^{-15}$ & $\mathbf{2.0120}$ & $0.99996$ \\
+\midrule
+\textbf{5B: Green--Kubo \& SFF} & \textbf{Real?} & \textbf{GK err} & $D_{\mathrm{eff}}(1)$ & $C_J(2)/C_J(0)$ & \textbf{back($1..14$)} & \textbf{Overshoot} & \textbf{ramp (plat)} \\
+\midrule
+$D_3\ \{2,3,5,7\}$ ($1024/2048$) & F & $\le 2.89{\times}10^{-15}$ & $.454/.357$ & $-.294/-.259$ & $-.495/-.485$ & $\mathbf{3.57\times / 2.83\times}$ & $.97/\mathbf{.99}$ ($1.58/1.56$) \\
+$D_2 / D_2^{\mathrm{Re}}$ ($M{=}2048$) & F / T & $\le 2.22{\times}10^{-15}$ & $.113/.113$ & $+.139/+.138$ & $-.379/-.383$ & $0.97\times / 0.98\times$ & $\mathbf{1.03}/1.25$ ($1.62/1.39$) \\
+$B_1$ Eq-Norm $2\mathrm{D}{+}S_{\mathrm{ord}}$ & F & $8.88{\times}10^{-16}$ & $0.008$ & $+0.803$ & $+4.372$ & $\mathbf{0.13\times}$ (sub.) & $1.34$ ($1.50$, $K_5{=}.41$) \\
+\midrule
+\textbf{5C-2: $K_{\mathrm{Ihara,eff}}(2/5)$} & $M$ & $\langle\widetilde{I}_2\rangle$ & $\langle r \rangle \pm \mathrm{SE}$ & $\Sigma_{\mathrm{ETH}}$ & $R_{\mathrm{FG}}^{\mathrm{Bare}}(5)$ & $R_{\mathrm{FG}}^{\mathrm{Ihara}}(5)$ & $\max_q R_{\mathrm{FG}}$ \\
+\midrule
+$F_{\sqrt{2M}}$ (\texttt{chiral\_i}) & $1024$ & $2.445$ & $0.5928\pm.0081$ & $0.935$ & $6.9060$ & $\mathbf{0.1976}$ ($34.9\times$) & $0.8706$ ($q{=}199$) \\
+$F_{\sqrt{2M}}$ (\texttt{chiral\_i}) & $2048$ & $2.467$ & $0.6030\pm.0080$ & $0.952$ & $12.6860$ & $\mathbf{0.2059}$ ($\mathbf{61.6\times}$) & $0.8057$ ($q{=}199$) \\
+$F_{\sqrt{2M}}$ ($\chi_4^{(5)}$) & $1024$ & $2.490$ & $0.6227\pm.0116$ & $0.889$ & $0.1189$ & $0.2243$ & $0.9830$ ($q{=}11$) \\
+$F_{\sqrt{2M}}$ ($\chi_4^{(5)}$) & $2048$ & $2.518$ & $0.5889\pm.0091$ & $0.838$ & $0.0164$ & $0.1109$ & $0.9466$ ($q{=}13$) \\
+\bottomrule
+\end{tabular}
+\caption{Out-of-sample \texttt{NT-Round-5} verification summary across Tracks~5A, 5B, and 5C-2 (\texttt{results/nt\_round5\_*.csv}). Track~5B rightmost column lists $\mathrm{ramp}_{\mathrm{GUE}}$ followed by the bins-$25..40$ cubic-unfolding plateau mean in parentheses; Track~5C-2 sparse Schur residuals are $\le 1.74\times 10^{-16}$ across all four runs.}
+\label{tab:nt5_summary}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/fig19_pole_cancellation_and_green_kubo_sff.pdf}
+\caption{\textbf{Out-of-Sample Corollaries I: $O(\varepsilon^2)$ Pole Collapse \& Green--Kubo / SFF Duality (\texttt{NT-Round-5}).} \textbf{(a)} Track~5A log-log scaling of $f_{\mathrm{coexact}}(\varepsilon/\Delta_{\mathrm{loc}})$ at $M=2048$: standard volume balancing stalls at $3.65\times 10^{-4}$--$1.75\times 10^{-3}$, whereas eigenstate-balanced projectors collapse quadratically to $9.69\times 10^{-10}$--$1.26\times 10^{-9}$ ($\mathrm{slope}=2.01, 2.04$); inset: Weyl rank-$1$ $\langle r \rangle_{\mathrm{loc50}}$ invariance across $\gamma \in [0, 20]$. \textbf{(b)} Track~5B discrete Green--Kubo diffusivity $D_{\mathrm{eff}}(N)$ and velocity autocorrelation $C_J(m)/C_J(0)$ (inset) contrasting $D_3$ ballistic burst ($2.83\times$--$3.57\times$) and negative backscattering ($-0.49$) against $D_2/D_2^{\mathrm{Re}}$ ($0.97\times$--$0.98\times$) and subdiffusive $2\mathrm{D}$ $B_1$ ($0.13\times$, $+4.37$). \textbf{(c)} Connected Hann core SFF $K_{\mathrm{conn}}(\tau)$ on a symlog scale (linear on $[0, 2.2]$, log above $2.2$): short-time bins track the linear GUE ramp ($\mathrm{ramp}_{\mathrm{GUE}}=0.99, 1.03$), while residual cubic-unfolding curvature lifts the bins-$25..40$ plateau to $1.39$--$1.62$ and produces integer-$\tau$ harmonic spikes ($8.3$--$12.8$ at $\tau \approx 1, 2$).}
+\label{fig:fig19}
+\end{figure}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig20_uhp_cutrank_and_bass_ihara_cure.pdf}
+\caption{\textbf{Out-of-Sample Corollaries II: UHP Cut-Rank Healing \& $61.6\times$ Bass--Ihara $q=5$ LDOS Cure (\texttt{NT-Round-5}).} \textbf{(a)} Track~5C-1 across $\eta \in \{0, 10^{-7}, 10^{-3}, \tfrac{1}{8}\}$: \texttt{B\_Odometer\_Torus3} maintains invariant geometric rank $691/691$ while $\sigma_{\min}(\Sigma_{\mathrm{uhp}})$ strengthens $36.7\times$, whereas indefinite \texttt{Referee\_1x4} drops to $0$ at $\eta=0$ and heals immediately to rank~$1$ for all $\eta > 0$. \textbf{(b)} Track~5C-2 $15$-modulus Cauchy LDOS dispersion $R_{\mathrm{FG}}(q)$ ($M=2048$): parameter-free twisted $K_{\mathrm{Ihara,eff}}(2/5)$ suppresses the bare $q=5$ \texttt{chiral\_i} Bragg spike $61.6\times$ ($12.686 \to 0.2059$), capping $\max_q R_{\mathrm{FG}} = 0.8057 < 1.0$.}
+\label{fig:fig20}
+\end{figure}
+
+% =============================================================================
+\section{Meta-Mathematical Theory-Building Ledger, Cross-Domain Functorial Models, and Epistemic Boundary}
+\label{sec:meta_models_boundary}
+% =============================================================================
+
+\subsection{The 15-Countermodel Reverse-Mathematics Matrix}
+\label{subsec:countermodel_ledger}
+
+Every structural requirement in Axioms~$\mathrm{A1}$--$\mathrm{A4}$ (Table~\ref{tab:residuum_axioms}) was earned through pre-registered falsification rather than conjecture fitting. Table~\ref{tab:countermodels_15} maps all $15$ countermodels encountered across Parts~I--VI to the naive hypothesis they refuted, the exact doctrinal axiom they proved necessary, and the corresponding \emph{Theory Building} combinator: \emph{Construct} (instantiate concrete $\mathbb{Z}[i]$ graph / complex), \emph{Prune} (bar monsters via explicit counterexamples), \emph{Fuse} (weld static eigenbases to dynamical Kubo kernels via ETH), \emph{Reduce / Compactify} (fold infinite baths and quotient gauges into $\mathcal{E}_{\mathrm{Cut}}$), and \emph{Lift} (ascend cell dimensions via $0$-cell $\to$ $1$-cell Bass--Ihara or $2$-cochain Eckmann Hodge).
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{2.5pt}
+\rowcolors{2}{rowtint}{white}
+\begin{tabularx}{\textwidth}{r l >{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{\#} & \textbf{Countermodel Witness} & \textbf{Naive Hypothesis Refuted (Parts~I--VI)} & \textbf{Axiom} & \textbf{Theory-Building Combinator \& Resolution} \\
+\midrule
+1 & Uncut Cayley / $c3_{12}$ Uncut & Expansion or chirality alone gives RMT ($85$--$95\%$ degen.; $R_4 = 129$) & \textbf{A1} & \emph{Construct} incommensurate cut $V=R\sqcup E$ breaking $\Aut^\pm$ \\
+2 & Single-Borel $R_{\mathrm{alg}}$ ($\PSL$) & Pointwise trivial $\Stab(R)=\{1\}$ or 1-vertex swap gives GUE ($87\%$ floor) & \textbf{A1} & \emph{Prune} via Eq.~\eqref{eq:macro_incomm} macroscopic cut transversality \\
+3 & Abelian $(\mathbb{Z}/m\mathbb{Z})^3 \times C_3$ & $d=3$ + flat cut gives GUE (separable Bloch sectors, $\langle r\rangle = .389$) & \textbf{A2} & \emph{Construct} $\rtimes C_3$ non-Abelian screw ray-splitting \\
+4 & $2\mathrm{D}$ Planar / Sheared $p3_m$ & $2\mathrm{D}$ chiral shear escapes Anderson arrest ($f_R=\tfrac{5}{8}$ HLN drag, $\gamma_{\mathrm{diag}}\approx 0$) & \textbf{A2} & \emph{Prune} $d=2$; enforce transient threshold $d_{\mathrm{growth}} \ge 3$ \\
+5 & Bare Dirichlet $H_{RR}^{\mathrm{gc}}$ cages & Exterior bath only shifts trace; finite quotient cages trap eigenstates & \textbf{A1} & \emph{Reduce} exterior via rational Schur $\Sigma_{\partial R}(E_0)$ hybridization \\
+6 & L\"owdin Cut-Gram Whitening & Symmetric $\widehat{\Sigma}_{\mathrm{gram}}$ matches $\Sigma_{\partial R}$ ($\kappa = 3.43\times 10^5$ bipartite spike) & \textbf{A1} & \emph{Prune} Gram whitening; diagnose evanescent $\ker(W^\dagger)$ modes \\
+7 & Bare $\eta=0$ Micro-Pole ($c3_{12}$) & Unregularized $G(0.5)$ reveals 3D curvature ($f_{\mathrm{ex}} = 94\%$--$99.99\%$ flood) & \textbf{A4} & \emph{Lift} to rational Cauchy PV $G_\eta(E_0)$ at $\eta = \tfrac{1}{8}$ \\
+8 & Single-Borel $S^1$ vs.\ $4$-Conj.\ $S^3$ & Single-patch incommensurability drives Bianchi $d_2\Phi \neq 0$ alone & \textbf{A1} & \emph{Prune} $S^1$; prove global cover $\mathcal{G}_3(\mathcal{P})=\{1\}$ governs $d_2\Phi$ \\
+9 & Rank-$1$ $S_0\ \{2\}$ + $S_{\mathrm{ord}}$ & Any multiplicative prime + order gives chaos ($\langle r \rangle = .998$ Toeplitz) & \textbf{A2} & \emph{Prune} via \texttt{rankOne\_toeplitz\_gauge} ($d_{\mathrm{eff}}=1$ integrable) \\
+10 & $2\mathrm{D}$ Hex Beurling $B_1$ & Adding order to any $r\ge 2$ gives GUE ($\langle r \rangle = .372$ Poisson, \texttt{hexBall}) & \textbf{A2} & \emph{Prune} equal-norm $2\mathrm{D}$; isolate synthetic $3\mathrm{D}$ chord condition \\
+11 & $3\mathrm{D}$ Pure Mult Beurling $B_2$ & Volume growth $d_{\mathrm{growth}} \ge 3$ alone drives GUE ($\langle \widetilde{I}_2 \rangle = 4.54$ localized) & \textbf{A2,A3} & \emph{Prune} carry-free $d=3$; prove additive carry is mandatory \\
+12 & Pure Mult $A$ \& $D_1^{\mathrm{Re}}/D_2^{\mathrm{Re}}$ & Rational $\pm i$ on $\mathbb{N}_S$ alone breaks $\mathcal{T}$, or carry breaks $\mathcal{T}$ (all GOE) & \textbf{A3} & \emph{Prune} via \texttt{multGauge\_conj\_isReal}; require non-exact $[\omega^2]\neq[1]$ \\
+13 & $D_1\ \{2,3\}$ vs.\ $B_3\ 3\mathrm{D}$ Beurling & $2$-prime $S=\{2,3\}$ localizes, and $d\ge 3$ needs irrational $\ln p_i/\ln p_j$ & \textbf{A2} & \emph{Prune} naive conj.; prove synth.\ $3\mathrm{D}$ chord lift \& $B_3$ GUE \\
+14 & $R_{\mathrm{div}}$ Leak \& Round-3B $\Omega_1^{\mathrm{mat}}$ & Unequal covers work raw, and $\Omega_1/\Omega_2$ masks polarize $d_2\Phi^{(3)}$ ($t=-0.53$) & \textbf{A4} & \emph{Prune} $0$-cell masks; \emph{Fuse} $4\times 4$ $\widehat{P}_a$ cure; isolate $1$-cell parity \\
+15 & \texttt{Matched\_K128} \& $q=5$ Bragg & Progression cuts hit Knudsen cliff ($H_1$) and uniform $+i$ stays flat ($R_{\mathrm{FG}}=18.6$) & \textbf{A1,A4} & \emph{Compactify} $\mathcal{E}_{\mathrm{Cut}}$ ($\mathcal{H}_0$ Schur) \& \emph{Lift} to $1$-cell $K_{\mathrm{Ihara,eff}}(2/5)$ \\
+\bottomrule
+\end{tabularx}
+\caption{The $15$-countermodel reverse-mathematics ledger uniting Movements~I--III via Doctrinal Residuum Axioms~$\mathrm{A1}$--$\mathrm{A4}$ and the five \emph{Theory Building} combinators.}
+\label{tab:countermodels_15}
+\end{table}
+
+\subsection{Six Cross-Domain Functorial Models of \texorpdfstring{$\mathcal{E}_{\mathrm{Cut}}$}{E\_Cut}}
+\label{subsec:six_functorial_models}
+
+Because $\mathcal{E}_{\mathrm{Cut}}$ only depends on $(G, \omega, \mathcal{P}, z)$ satisfying $\mathrm{A1}$--$\mathrm{A4}$, six mature mathematical-physics domains inherit structure-preserving functors from the exact same algebraic scaffolding:
+\begin{enumerate}
+    \item \textbf{Tellegen Gyrators, Kron Reduction, and Calder\'on EIT \cite{kron1939, tellegen1948}:} Under Dirichlet-to-Neumann port reduction, $\Sigma_{\partial R}(z)$ is the Hermitian non-reciprocal extension of Kron nodal elimination, where $\mu_4$ phases correspond to lossless Tellegen gyrators and cut-rank holography (Theorem~\ref{prop:cut_rank}, \texttt{ker\_uhpCutSigma\_\allowbreak eq\_ker\_cutGram}) characterizes boundary identifiability in Calder\'on's inverse conductivity problem.
+    \item \textbf{Bruhat--Tits Trees and Artin--Ihara $L$-Functions \cite{ihara1966, hashimoto1989, bass1992}:} Replacing $\mathbb{Z}[i]$ vertex weights by $1$-cell $\mu_4$-twisted dart operators lifts to the Bass--Ihara determinant~\eqref{eq:twisted_bass_ihara}, mapping Schur probe energy $E_0 = \tfrac{1}{2}$ directly onto the Ramanujan spectral parameter circle $|u_0| = (d-1)^{-1/2}$ of $\mathrm{PGL}_2(\mathbb{Q}_p)$ quotients.
+    \item \textbf{Bethe--Hessian Belief Propagation \& Quantum LDPC Code--Thermalization Duality \cite{watanabefukumizu2009}:} $K_{\mathrm{Ihara}}(u_0)$ is identical to the complexified Bethe--Hessian operator governing marginal inference stability in graphical models, while transverse stabilizer covers $\mathcal{G}_k(\mathcal{P}) = \{1\}$ mirror quantum LDPC logical-sector decoupling vs.\ eigenstate thermalization.
+    \item \textbf{Kasteleyn Dimers and Cluster Urban Renewal \cite{kasteleyn1961, goncharovkenyon2013}:} On bipartite planar duals, $\mu_4$ orientations act as discrete Kasteleyn signatures (where the skew-symmetric Kasteleyn operator embeds into the off-diagonal blocks of a Hermitian $\mathbb{Z}[i]$ connection) ensuring Pfaffian sign cancellation, while local Schur elimination along bipartite $4$-cycle (spider quadrangle) motifs is algebraically equivalent to dimer urban-renewal / cluster-$X$ mutation.
+    \item \textbf{Voiculescu Operator-Valued Free Subordination \cite{voiculescu1995}:} Upper-half-plane boundary self-energy $\Sigma_{\mathrm{uhp}}(z)$ defines the operator-valued subordination shift $\omega_{\mathrm{free}}(z) = z I_R - \Sigma_{\mathrm{uhp}}(z)$ over the diagonal cover subalgebra $\mathcal{B} = \mathrm{span}\{P_a\}$, linking GUE semicircular rigidity to amalgamated free independence.
+    \item \textbf{Meyer Censored Markov Chains \cite{meyer1989}:} Both Joyal--Street--Verity unitary feedback $\mathrm{Tr}^{E,\mathrm{unit}}(U_z)$ and Meyer's stochastic complement $\mathrm{Tr}^{E,\mathrm{stoch}}(T)$ on transient censored walks instantiate the same traced-monoidal feedback schema $X_{RR} + X_{RE}(I_E - X_{EE})^{-1} X_{ER}$, linked at arity~$2$ by entrywise Liouville squaring and the row-sum-zero Beck--Chevalley Cooperon defect $\Xi_R$.
+\end{enumerate}
+
+\subsection{Strict Epistemic Boundary and Finite-Size Guardrails}
+\label{subsec:epistemic_boundary}
+
+\begin{remark}[Epistemic Boundary on Analytic Number Theory]
+This monograph proves $215$ finite-$N$ algebraic theorems in Lean~4 and reports pre-registered finite-size deterministic experiments ($N \le 266{,}808$). \textbf{We make zero claim to prove the Riemann Hypothesis, the Generalized Riemann Hypothesis, Montgomery's Pair-Correlation Conjecture, or any asymptotic prime-distribution theorem for $\zeta(s)$ or $L(s, \chi)$.} Two structural gaps cleanly separate finite-graph universality-class emergence from genuine number theory: (1) our deterministic $S$-integer and Eratosthenes graphs mix unit-weight additive steps ($+1$) with $\pm i$ multiplicative spokes across commensurable cycle lengths rather than isolating the exact $p^{-s}$ Euler Dirichlet polynomial asymptotics of $\zeta(s)$; and (2) while Part~V explains bilinear sieve blindness algebraically and demonstrates $27/27$ $t=0$ Katz--Sarnak switching on finite models, resolving Selberg's parity barrier or Montgomery's conjecture asymptotically requires controlling uniform $|\alpha| \ge 1$ off-diagonal prime-tuple correlations across $\pi(X) \to \infty$ axes that our finite-scale cut operators do not bound.
+\end{remark}
+
+Within empirical scope, four honest technical guardrails from Movement~I and Movement~II also apply verbatim: (i) dense EVD and $2$-Hodge decompositions cap at $m \le 12$ on $c3_m$ ($M_{\mathrm{gc}} = 3888$), $M \le 6144$ on $F_{\sqrt{2M}}$, and $|\partial R| \le 650$ on boundary Schur matrices; (ii) Cauchy PV regularization $\eta \in \mathbb{Q}_{>0}$ introduces the Thouless-calibrated broadening scale $\eta = \tfrac{1}{8}$ (while $K_{\mathrm{Ihara,eff}}(\tfrac{2}{5})$ uses rational $u_0 = \tfrac{2}{5}$); (iii) Track~6A-I $4\mathrm{D}$ exponent MSD saturates by $n=6$ at $M=2048$, leaving discrete Green--Kubo $C_J(m)$ as the sharp dynamical diagnostic on $S$-integer complexes; and (iv) unconstrained cubic polynomial unfolding retains non-monotonic curvature on boundary/SFF windows, making unfolding-free $W_{\theta,\mathrm{core}}(k)$ the primary stiffness measure.
+
+% =============================================================================
+\section{Unified \texttt{v5.0.0} Reproducibility Manifest and Verification Map}
+\label{sec:repro_master}
+% =============================================================================
+
+The companion repository \texttt{incommensurate-cut} (\texttt{v5.0.0}) is $100\%$ self-contained, contains zero PRNG crates in \texttt{Cargo.lock}, requires zero external BLAS/LAPACK libraries, isolates all wall-clock timing telemetry into \texttt{logs/timings/*.json} so that all $72$ files in \texttt{results/} ($18$ JSONs + $54$ RFC-4180 CSVs) are bit-deterministic, and ships \texttt{scripts/verify\_all.sh} plus \texttt{SHA256SUMS.txt}. Table~\ref{tab:artifacts_master} maps all \textbf{18 Rust binaries}, \textbf{9 integration test suites (45 tests)}, \textbf{24 Lean~4 modules (10,645 module lines + 35\,L root + 275\,L \texttt{Main.lean}; 215 zero-\texttt{sorry} theorems)}, \textbf{6 Python figure scripts (20 vector PDFs)}, and \textbf{72 datasets} across Movements~I--III.
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.77}
+\setlength{\tabcolsep}{2.8pt}
 \rowcolors{2}{rowtint}{white}
 \begin{tabularx}{\textwidth}{l l l >{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Artifact / Binary} & \textbf{Test Suite} & \textbf{Part / Sec.} & \textbf{Tables, Figures \& Scientific Scope} \\
+\textbf{Artifact / Binary} & \textbf{Test Suite (\#)} & \textbf{Part / Sec.} & \textbf{Tables, Figures \& Scientific Scope} \\
 \midrule
 \texttt{src/main.rs} & \texttt{part1\_spectral} ($5$) & I: \S\ref{sec:constructions}, \S\ref{sec:results_exp} & Unconditional closed bulk ($A$, $q\le 23$), Borel ($B$), initial $\PSL(2,\mathbb{F}_q)$ ablation; Table~\ref{tab:ladders}. \\
 \texttt{src/bin/round2.rs} & \texttt{part1\_spectral} & I: \S\ref{sec:methodology}, \S\ref{sec:results_exp} & Unfolding-free $W_\theta(k)$, $\langle r^{(k)}\rangle_\theta$, composite $(4,6,8,9)$, Track~2 $m=16..24$; Table~\ref{tab:ladders}, Figs.~\ref{fig:fig1}, \ref{fig:fig4}(a). \\
@@ -1952,36 +2358,42 @@ The companion repository \texttt{incommensurate-cut} (\texttt{v4.0.0}) is $100\%
 \texttt{src/bin/round5.rs} & \texttt{part1\_spectral} & I: \S\ref{subsec:dirichlet_vs_schur}, \S\ref{subsec:factorial} & Bare Dirichlet $H_{RR}^{\mathrm{gc}}, H_{RR}^{\mathrm{2core}}$, Track~2 $m=28$, Q1 $p3_{20..44}$, $\mathrm{Heis}_3(12,16)$; Tables~\ref{tab:ladders}, \ref{tab:factorial}, Figs.~\ref{fig:fig1}, \ref{fig:fig4}. \\
 \texttt{src/bin/round6.rs} & \texttt{part1\_spectral} & I: \S\ref{subsec:odd_traces}, \S\ref{subsec:factorial} & $2\times 2$ crystal factorial (Q2 $p3_m$ shear, Q3/Q4 $c3_{8..12}$), percolation, \texttt{i64} odd traces; Tables~\ref{tab:odd_traces}, \ref{tab:factorial}, Fig.~\ref{fig:fig4}. \\
 \texttt{src/bin/round7.rs} & \texttt{part1\_spectral} & I: \S\ref{subsec:e0_sweep}, \S\ref{subsec:scar_anatomy} & Split-band $H_{\mathrm{eff}}$ scar/halo + halo-free sub-band SE, $E_0 \in \{-\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{2},\tfrac{3}{2}\}$ sweep; Tables~\ref{tab:e0_sweep}, \ref{tab:scar}, Figs.~\ref{fig:fig2}--\ref{fig:fig4}. \\
-\texttt{src/bin/conj2\_round1.rs} & \texttt{part2\_hydro} ($5$) & II: \S\ref{sec:conj2_superop_hydro} & Stage~0 Weyl $f_R=\tfrac{3}{4}$ GUE, Track~A Lax/NZ, Track~B $5$-way $N\le 98{,}304$, $120^\circ$ hex metric, Cheb.\ $e^{-itH}$; Tables~\ref{tab:stage0}--\ref{tab:track_b}, Figs.~\ref{fig:fig5}--\ref{fig:fig6}. \\
-\texttt{src/bin/conj2\_round2.rs} & \texttt{part2\_hydro} & II: \S\ref{sec:conj2_shocks_subriem_2d} & Track~1A Riemann shocks, Track~1B matched Chiral/Real implosion arrest, Track~2 $\mathrm{Heis}_3$, Track~3 $f_R=\tfrac{5}{8}$; Tables~\ref{tab:shocks_focus}--\ref{tab:heis_and_2d}, Figs.~\ref{fig:fig6}--\ref{fig:fig8}. \\
-\texttt{src/bin/conj3\_round1.rs} & \texttt{part3\_eth} ($3$) & III: \S\ref{sec:conj3_empirical} & $18$-system deterministic ETH, $M^{-1/3}$ scaling, $R_4$/$R_1$/KS, $\Sigma_{\mathrm{ETH}}$, Poisson--Lorentzian Kubo \& $g_{\mathrm{Th}}$; Tables~\ref{tab:eth_summary}--\ref{tab:kubo_thouless}, Figs.~\ref{fig:fig9}--\ref{fig:fig11}. \\
-\texttt{src/bin/conj4\_round1.rs} & \texttt{part4\_cech\_hodge} ($3$) & IV: \S\ref{sec:conj4_empirical} & $22$ Leray + $8$ $\PSL$ bare \v{C}ech--Wilson Hodge runs (incl.\ \texttt{Conj-Borel}), Betti, slice flatness, $U(546)$ gauge audit; Tables~\ref{tab:conj4_hodge_pv}--\ref{tab:conj4_gauge_topologies}, Figs.~\ref{fig:fig12}, \ref{fig:fig14}. \\
-\texttt{src/bin/conj4\_round2.rs} & \texttt{part4\_cech\_hodge} & IV: \S\ref{sec:conj4_empirical} & $12$ verified EVDs, $39$ pole-excision + $108$ Cauchy PV $G_\eta(0.5)$ \& $E_0=-6.5$ rows ($3\mathrm{D}$ vs.\ $2\mathrm{D}$ vs.\ $\mathrm{Heis}_3$ vs.\ $\PSL_{13,17,19}$); Tables~\ref{tab:conj4_hodge_pv}--\ref{tab:conj4_gauge_topologies}, Figs.~\ref{fig:fig12}--\ref{fig:fig13}. \\
-\texttt{lean/IncommensurateCut/} & \texttt{verify\_theorems} & I--IV: \S\ref{sec:theorems}, \S\ref{sec:conj2_theorems}, \S\ref{sec:conj3_theorems}, \S\ref{sec:conj4_theorems} & $117$ zero-\texttt{sorry} Lean~4 theorems across $17$ modules ($31$ I + $31$ II + $17$ III + $38$ IV) audited in \texttt{lean/Main.lean}; Tables~\ref{tab:lean}, \ref{tab:lean_conj2}, \ref{tab:lean_conj3}, \ref{tab:lean_conj4}. \\
-\texttt{scripts/build\_*figures.py} & \texttt{verify\_all.sh} & I--IV & Portable, repo-relative generators of vector PDFs \texttt{figures/fig1\_*.pdf}--\texttt{fig14\_*.pdf} strictly from \texttt{results/*}. \\
+\texttt{src/bin/conj2\_round1.rs} & \texttt{part2\_hydro} ($5$) & II: \S\ref{sec:conj2_superop_hydro} & Stage~0 Weyl $f_R=\tfrac{3}{4}$ GUE, Track~A Lax/NZ, Track~B $5$-way $N\le 98{,}304$, hex metric, Cheb.\ $e^{-itH}$; Tables~\ref{tab:stage0}--\ref{tab:track_b}, Figs.~\ref{fig:fig5}--\ref{fig:fig6}. \\
+\texttt{src/bin/conj2\_round2.rs} & \texttt{part2\_hydro} & II: \S\ref{sec:conj2_shocks_subriem_2d} & Track~1A shocks, Track~1B implosion arrest, Track~2 $\mathrm{Heis}_3$, Track~3 $f_R=\tfrac{5}{8}$; Tables~\ref{tab:shocks_focus}--\ref{tab:heis_and_2d}, Figs.~\ref{fig:fig6}--\ref{fig:fig8}. \\
+\texttt{src/bin/conj3\_round1.rs} & \texttt{part3\_eth} ($3$) & III: \S\ref{sec:conj3_empirical} & $18$-system deterministic ETH, $M^{-1/3}$ scaling, $R_4$/$R_1$/KS, $\Sigma_{\mathrm{ETH}}$, Kubo \& $g_{\mathrm{Th}}$; Tables~\ref{tab:eth_summary}--\ref{tab:kubo_thouless}, Figs.~\ref{fig:fig9}--\ref{fig:fig11}. \\
+\texttt{src/bin/conj4\_round1.rs} & \texttt{part4\_cech\_hodge} ($3$) & IV: \S\ref{sec:conj4_empirical} & $22$ Leray + $8$ $\PSL$ bare \v{C}ech--Wilson Hodge runs (\texttt{Conj-Borel}), Betti, $U(546)$ gauge audit; Tables~\ref{tab:conj4_hodge_pv}--\ref{tab:conj4_gauge_topologies}, Figs.~\ref{fig:fig12}, \ref{fig:fig14}. \\
+\texttt{src/bin/conj4\_round2.rs} & \texttt{part4\_cech\_hodge} & IV: \S\ref{sec:conj4_empirical} & $12$ verified EVDs, $39$ excision + $108$ Cauchy PV $G_\eta(0.5)$ \& $E_0=-6.5$ rows; Tables~\ref{tab:conj4_hodge_pv}--\ref{tab:conj4_gauge_topologies}, Figs.~\ref{fig:fig12}--\ref{fig:fig13}. \\
+\texttt{src/bin/nt\_conj1\_2.rs} & \texttt{nt\_carry} ($4$) & V: \S\ref{sec:nt_diophantine_carry} & \texttt{NT-Round-1} \texttt{U1024} $S$-integer Track~I ($M \le 4096$) \& Track~II matched $|\partial R| \le 500$ ($N \le 157{,}918$); Table~\ref{tab:nt12_summary}, Fig.~\ref{fig:fig16}. \\
+\texttt{src/bin/nt\_conj1\_2\_round2.rs} & \texttt{nt\_carry\_round2} ($4$) & V: \S\ref{sec:nt_diophantine_carry} & \texttt{NT-Round-2} Track~III BFS/Beurling ablations, Track~II-Ext $|\partial R| \le 650$ ($N=266{,}808$), Track~IV ETH/Hodge; Table~\ref{tab:nt12_summary}, Figs.~\ref{fig:fig15}--\ref{fig:fig16}. \\
+\texttt{src/bin/nt\_conj3\_parity.rs} & \texttt{nt\_conj3\_parity} ($9$) & V: \S\ref{sec:nt_sieve_parity} & \texttt{NT-Round-3} Track~A $R_{\mathrm{div}}$ leak cure, Track~B Chowla $\kappa$-dial, Track~C Selberg/parity ($M\le 2048$); Fig.~\ref{fig:fig17}(a,b). \\
+\texttt{src/bin/nt\_conj3\_decider.rs} & \texttt{nt\_conj3\_parity} & V: \S\ref{sec:nt_sieve_parity} & \texttt{NT-Round-3B} strip-tiled decider ($M=512..6144$, $3$ covers $\times 7$ weightings); Table~\ref{tab:nt3b_summary}, Fig.~\ref{fig:fig17}(c). \\
+\texttt{src/bin/nt\_conj6\_cooperon.rs} & \texttt{nt\_conj6\_cooperon} ($7$) & V: \S\ref{sec:nt_dirichlet_cooperon} & \texttt{NT-Round-4} Track~6A $27/27$ $t=0$ $\mathbb{Z}[i]$ switch + $q=5$ height sweep; Track~6B hard cuts \& $90$ cross-residue runs; Fig.~\ref{fig:fig18}. \\
+\texttt{src/bin/nt\_round5\_corollaries.rs} & \texttt{nt\_round5\_corollaries} ($5$) & VI: \S\ref{sec:nt_round5_verification} & \texttt{NT-Round-5} Track~5A $O(\varepsilon^2)$ pole collapse \& Weyl, 5B Green--Kubo/Hann SFF, 5C-1 UHP rank, 5C-2 $K_{\mathrm{Ihara,eff}}(2/5)$; Table~\ref{tab:nt5_summary}, Figs.~\ref{fig:fig19}--\ref{fig:fig20}. \\
+\texttt{lean/IncommensurateCut/} & \texttt{verify\_theorems} & I--VI & \textbf{215 zero-\texttt{sorry} Lean~4 theorems across 24 modules} ($117$ I--IV + $64$ V + $34$ VI; $10{,}645$ module lines + root/Main) audited in \texttt{lean/Main.lean}. \\
+\texttt{scripts/build\_*figures.py} & \texttt{verify\_all.sh} & I--VI & $6$ portable, repo-relative matplotlib generators producing \texttt{figures/fig1\_*.pdf}--\texttt{fig20\_*.pdf} strictly from \texttt{results/*}. \\
 \bottomrule
 \end{tabularx}
-\caption{Unified reproducibility manifest covering the Cargo library (\texttt{src/lib.rs}), $12$ thin Rust binaries, $4$ portable integration suites ($16$ tests), $117$ Lean~4 theorems ($17$ modules), and $14$ vector PDF figures across Parts~I--IV.}
+\caption{Unified \texttt{v5.0.0} reproducibility manifest covering the Cargo library (\texttt{src/lib.rs}), $18$ zero-PRNG Rust binaries, $9$ integration suites ($45$ tests), $215$ Lean~4 theorems ($24$ modules), $20$ vector PDF figures, and $72$ deterministic datasets ($18$ JSON + $54$ CSV).}
 \label{tab:artifacts_master}
 \end{table}
 
-\vspace{-0.15cm}
+\vspace{-0.32cm}
 \paragraph{End-to-End Verification and Reproduction Commands.}
-\vspace{-0.15cm}
+\vspace{-0.24cm}
 \begingroup
 \scriptsize
+\linespread{0.92}\selectfont
 \begin{verbatim}
-# 1. One-command cross-platform gate: SHA256SUMS + 16 Rust tests + 117 Lean 4 theorems + results/ audit
-./scripts/verify_all.sh                 # fresh clone (fetches Mathlib olean cache via lake exe cache get)
-./scripts/verify_all.sh --offline       # fully offline (zero network access)
-./scripts/verify_all.sh --full-recompute # re-runs all 12 Rust binaries (~75 min) + 4 figure scripts
+# 1. One-command cross-platform gate: SHA256SUMS + 45 Rust tests + 215 Lean 4 theorems + 72 results/ audit
+./scripts/verify_all.sh                  # fresh clone (fetches Mathlib olean cache via lake exe cache get)
+./scripts/verify_all.sh --offline        # fully offline (zero network access)
+./scripts/verify_all.sh --full-recompute # re-runs all 18 Rust binaries + 6 figure scripts
 
 # 2. Individual manual gates (warning-free Rust, unified Lean 4, portable Python figures, 3-pass PDF)
 RUSTFLAGS="-D warnings" cargo test --release --locked -- --test-threads=1
 cd lean && lake build && lake exe verify_theorems && cd ..
-for s in build_figures.py build_conj2_figures.py build_conj3_figures.py build_conj4_figures.py; do
-  python3 "scripts/$s"
-done
+for s in build_figures.py build_conj2_figures.py build_conj3_figures.py build_conj4_figures.py \
+         build_part5_nt_figures.py build_part6_equipment_figures.py; do python3 "scripts/$s"; done
 for p in 1 2 3; do pdflatex -interaction=nonstopmode monograph_master.tex; done
 \end{verbatim}
 \endgroup
@@ -1989,19 +2401,23 @@ for p in 1 2 3; do pdflatex -interaction=nonstopmode monograph_master.tex; done
 \begingroup
 \scriptsize
 \linespread{0.92}\selectfont
-\begin{thebibliography}{46}
+\begin{thebibliography}{57}
 \setlength{\itemsep}{-0.18em}
 \setlength{\parsep}{0pt}
+\bibitem{kron1939} G.~Kron, \emph{Tensor Analysis of Networks}, John Wiley \& Sons, New York (1939).
 \bibitem{eckmann1944} B.~Eckmann, ``Harmonische Funktionen und Randwertaufgaben in einem Komplex,'' \emph{Comment.\ Math.\ Helv.} \textbf{17} (1944/45), 240--255.
-\bibitem{selberg1949} A.~Selberg, ``On an elementary method in the theory of primes,'' \emph{Norske Vid.\ Selsk.\ Forh.\ Trondhjem} \textbf{19} (1947), 64--67; ``An elementary proof of the prime-number theorem,'' \emph{Ann.\ of Math.} \textbf{50} (1949), 305--313.
+\bibitem{tellegen1948} B.~D.~H.~Tellegen, ``The gyrator, a new electric network element,'' \emph{Philips Res.\ Rep.} \textbf{3} (1948), 81--101.
+\bibitem{selberg1947} A.~Selberg, ``On an elementary method in the theory of primes,'' \emph{Norske Vid.\ Selsk.\ Forh.\ Trondhjem} \textbf{19} (1947), 64--67.
 \bibitem{wigner1955} E.~P.~Wigner, ``Characteristic vectors of bordered matrices with infinite dimensions,'' \emph{Ann.\ of Math.} \textbf{62} (1955), 548--564.
 \bibitem{pancharatnam1956} S.~Pancharatnam, ``Generalized theory of interference, and its applications. Part~I. Coherent pencils,'' \emph{Proc.\ Indian Acad.\ Sci.\ A} \textbf{44} (1956), 247--262.
 \bibitem{nakajima1958} S.~Nakajima, ``On quantum theory of transport phenomena: Steady diffusion,'' \emph{Prog.\ Theor.\ Phys.} \textbf{20} (1958), 948--959.
 \bibitem{zwanzig1960} R.~Zwanzig, ``Ensemble method in the theory of irreversibility,'' \emph{J.\ Chem.\ Phys.} \textbf{33} (1960), 1338--1341.
+\bibitem{kasteleyn1961} P.~W.~Kasteleyn, ``The statistics of dimers on a lattice: I.~The number of dimer arrangements on a quadratic lattice,'' \emph{Physica} \textbf{27} (1961), 1209--1225.
 \bibitem{dysonmehta1963} F.~J.~Dyson and M.~L.~Mehta, ``Statistical theory of the energy levels of complex systems. IV,'' \emph{J.\ Math.\ Phys.} \textbf{4} (1963), 701--712.
+\bibitem{ihara1966} Y.~Ihara, ``On discrete subgroups of the two by two projective linear group over $\mathfrak{p}$-adic fields,'' \emph{J.\ Math.\ Soc.\ Japan} \textbf{18} (1966), 219--235.
 \bibitem{mazur1969} P.~Mazur, ``Non-ergodicity of phase functions in certain systems,'' \emph{Physica} \textbf{43} (1969), 533--545.
 \bibitem{montgomery1973} H.~L.~Montgomery, ``The pair correlation of zeros of the zeta function,'' \emph{Proc.\ Symp.\ Pure Math.} \textbf{24} (1973), 181--193.
-\bibitem{bombieri1977} E.~Bombieri, ``The asymptotic sieve,'' \emph{Rend.\ Accad.\ Naz.\ dei XL, Mem.\ Mat.} (5) \textbf{1/2} (1975/76), 243--269 (1976).
+\bibitem{bombieri1976} E.~Bombieri, ``The asymptotic sieve,'' \emph{Rend.\ Accad.\ Naz.\ dei XL, Mem.\ Mat.} (5) \textbf{1/2} (1975/76), 243--269 (1976).
 \bibitem{hln1980} S.~Hikami, A.~I.~Larkin, and Y.~Nagaoka, ``Spin-orbit interaction and magnetoresistance in the two dimensional random system,'' \emph{Prog.\ Theor.\ Phys.} \textbf{63} (1980), 707--710.
 \bibitem{bott1982} R.~Bott and L.~W.~Tu, \emph{Differential Forms in Algebraic Topology}, Grad.\ Texts in Math.\ \textbf{82}, Springer (1982).
 \bibitem{berry1984} M.~V.~Berry, ``Quantal phase factors accompanying adiabatic changes,'' \emph{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{392} (1984), 45--57.
@@ -2009,14 +2425,19 @@ for p in 1 2 3; do pdflatex -interaction=nonstopmode monograph_master.tex; done
 \bibitem{maier1985} H.~Maier, ``Primes in short intervals,'' \emph{Michigan Math.\ J.} \textbf{32} (1985), 221--225.
 \bibitem{fhp1986} U.~Frisch, B.~Hasslacher, and Y.~Pomeau, ``Lattice-gas automata for the Navier--Stokes equation,'' \emph{Phys.\ Rev.\ Lett.} \textbf{56} (1986), 1505--1508.
 \bibitem{chalker1988} J.~T.~Chalker and P.~D.~Coddington, ``Percolation, quantum tunnelling and the integer Hall effect,'' \emph{J.\ Phys.\ C: Solid State Phys.} \textbf{21} (1988), 2665--2679.
+\bibitem{hashimoto1989} K.~Hashimoto, ``Zeta functions of finite graphs and representations of $p$-adic groups,'' \emph{Adv.\ Stud.\ Pure Math.} \textbf{15} (1989), 211--280.
+\bibitem{meyer1989} C.~D.~Meyer, ``Stochastic complementation, uncoupling Markov chains, and the theory of nearly reducible systems,'' \emph{SIAM Rev.} \textbf{31} (1989), 240--272.
 \bibitem{deutsch1991} J.~M.~Deutsch, ``Quantum statistical mechanics in a closed system,'' \emph{Phys.\ Rev.\ A} \textbf{43} (1991), 2046--2049.
 \bibitem{csordas1991} A.~Csord\'as, R.~Graham, and P.~Sz\'epfalusy, ``Level statistics of a noncompact cosmological billiard,'' \emph{Phys.\ Rev.\ A} \textbf{44} (1991), 1491--1500.
+\bibitem{bass1992} H.~Bass, ``The Ihara--Selberg zeta function of a tree lattice,'' \emph{Internat.\ J.\ Math.} \textbf{3} (1992), 717--797.
 \bibitem{hejhal1992} D.~A.~Hejhal and B.~N.~Rackner, ``On the topography of Maass waveforms for $\mathrm{PSL}(2,\mathbf{Z})$,'' \emph{Exp.\ Math.} \textbf{1} (1992), 275--305.
 \bibitem{bggs1992} E.~B.~Bogomolny, B.~Georgeot, M.-J.~Giannoni, and C.~Schmit, ``Chaotic billiards generated by arithmetic groups,'' \emph{Phys.\ Rev.\ Lett.} \textbf{69} (1992), 1477--1480.
 \bibitem{srednicki1994} M.~Srednicki, ``Chaos and quantum thermalization,'' \emph{Phys.\ Rev.\ E} \textbf{50} (1994), 888--901.
 \bibitem{rubinsteinsarnak1994} M.~Rubinstein and P.~Sarnak, ``Chebyshev's bias,'' \emph{Exp.\ Math.} \textbf{3} (1994), 173--197.
 \bibitem{brouwer1995} P.~W.~Brouwer, ``Generalized circular ensemble of scattering matrices for a chaotic cavity with nonideal leads,'' \emph{Phys.\ Rev.\ B} \textbf{51} (1995), 16878--16884.
+\bibitem{voiculescu1995} D.~Voiculescu, ``Operations on certain non-commutative operator-valued random variables,'' \emph{Ast\'erisque} \textbf{232} (1995), 243--275.
 \bibitem{gromov1996} M.~Gromov, ``Carnot--Carath\'eodory spaces seen from within,'' in \emph{Sub-Riemannian Geometry}, Prog.\ Math.\ \textbf{144}, Birkh\"auser (1996), 79--323.
+\bibitem{jsv1996} A.~Joyal, R.~Street, and D.~Verity, ``Traced monoidal categories,'' \emph{Math.\ Proc.\ Camb.\ Phil.\ Soc.} \textbf{119} (1996), 447--468.
 \bibitem{bggs1997} E.~B.~Bogomolny, B.~Georgeot, M.-J.~Giannoni, and C.~Schmit, ``Arithmetical chaos,'' \emph{Phys.\ Rep.} \textbf{291} (1997), 219--324.
 \bibitem{kottos1997} T.~Kottos and U.~Smilansky, ``Quantum chaos on graphs,'' \emph{Phys.\ Rev.\ Lett.} \textbf{79} (1997), 4794--4797.
 \bibitem{katzsarnak1999} N.~M.~Katz and P.~Sarnak, ``Zeroes of zeta functions and symmetry,'' \emph{Bull.\ Amer.\ Math.\ Soc.} \textbf{36} (1999), 1--26.
@@ -2026,8 +2447,10 @@ for p in 1 2 3; do pdflatex -interaction=nonstopmode monograph_master.tex; done
 \bibitem{montgomerysoundararajan2004} H.~L.~Montgomery and K.~Soundararajan, ``Primes in short intervals,'' \emph{Commun.\ Math.\ Phys.} \textbf{252} (2004), 589--617.
 \bibitem{bg2008} J.~Bourgain and A.~Gamburd, ``Uniform expansion bounds for Cayley graphs of $\mathrm{SL}_2(\mathbb{F}_p)$,'' \emph{Ann.\ of Math.} \textbf{167} (2008), 625--642.
 \bibitem{bg2008jems} J.~Bourgain and A.~Gamburd, ``Expansion and random walks in $\mathrm{SL}_d(\mathbb{Z}/p^n\mathbb{Z})$: I,'' \emph{J.\ Eur.\ Math.\ Soc.} \textbf{10} (2008), 987--1041.
+\bibitem{watanabefukumizu2009} Y.~Watanabe and K.~Fukumizu, ``Graph zeta function in the Bethe free energy and loopy belief propagation,'' \emph{Adv.\ Neural Inf.\ Process.\ Syst.} \textbf{22} (2009), 2017--2025.
 \bibitem{bv2012} J.~Bourgain and P.~P.~Varj\'u, ``Expansion in $\mathrm{SL}_d(\mathbf{Z}/q\mathbf{Z})$, $q$ arbitrary,'' \emph{J.\ Anal.\ Math.} \textbf{118} (2012), 355--391.
 \bibitem{atas2013} Y.~Y.~Atas, E.~Bogomolny, O.~Giraud, and G.~Roux, ``Distribution of the ratio of consecutive level spacings in random matrix ensembles,'' \emph{Phys.\ Rev.\ Lett.} \textbf{110} (2013), 084101.
+\bibitem{goncharovkenyon2013} A.~B.~Goncharov and R.~Kenyon, ``Dimers and cluster integrable systems,'' \emph{Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.} (4) \textbf{46} (2013), 747--813.
 \bibitem{liuli2015} J.~Liu and X.~Li, ``Hermitian-adjacency matrices and Hermitian energies of mixed graphs,'' \emph{Linear Algebra Appl.} \textbf{466} (2015), 182--207.
 \bibitem{dalessio2016} L.~D'Alessio, Y.~Kafri, A.~Polkovnikov, and M.~Rigol, ``From quantum chaos and eigenstate thermalization to statistical mechanics and thermodynamics,'' \emph{Adv.\ Phys.} \textbf{65} (2016), 239--362.
 \bibitem{luitz2016} D.~J.~Luitz and Y.~Bar~Lev, ``Anomalous thermalization in ergodic systems,'' \emph{Phys.\ Rev.\ Lett.} \textbf{117} (2016), 170404.

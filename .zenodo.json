@@ -1,16 +1,16 @@
 {
-  "title": "Incommensurate Cuts of Deterministic Chiral Cayley Graphs: GUE Universality, Q(i) Hydrodynamics, ETH, and 2-Hodge Curvature",
-  "version": "4.0.0",
+  "title": "Incommensurate Cuts of Deterministic Chiral Cayley Graphs: GUE Universality, Q(i) Hydrodynamics, ETH, 2-Hodge Curvature, Prime-Carry Complexes, and the Traced Cut-Connection Equipment",
+  "version": "5.0.0",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-06",
+  "publication_date": "2026-12-10",
   "creators": [
     {
       "name": "Walters, Jim",
       "affiliation": "Independent Researcher, Port Townsend, WA"
     }
   ],
-  "description": "Unified four-part archival monograph (monograph_master.pdf, 45 pp.), accessible companion overview essay (docs/theory_building_overview.pdf, 3 pp.), zero-PRNG Rust computational suite (12 binaries, 16 integration tests, 0 compiler warnings), deterministic dataset archive (12 JSONs and 31 RFC-4180 CSVs in results/), 14 vector PDF figures, and 117 kernel-checked, zero-sorry Lean 4 theorems across 17 modules. Establishes finite-N formal foundations and finite-size empirical evidence across deterministic 6-regular Z[i] Cayley graphs sliced by incommensurate integer cuts: (Part I) GUE spectral hyperuniformity and d_growth >= 3 metallic threshold; (Part II) rational Q(i) Cayley hydrodynamics, Nakajima-Zwanzig memory collapse, second-order Fickian isotropy, Pauli min-cut ceilings, and sub-Riemannian Heis_3 scaling up to m <= 64; (Part III) deterministic ETH, Cooperon ratio 1 vs 2, M^(-1/3) diffusive diagonal scaling (m <= 12), and discrete Poisson-Lorentzian Kubo bridge; and (Part IV) zero-scaffolding U(M_a)-invariant Cech-Wilson 2-cochains, real-axis micro-pole exactness, rational Cauchy principal-value regularization G_eta(0.5), 3D vs 2D Eckmann combinatorial 2-Hodge cohomology, and matched-S^3 4-Subgroup Conjugate-Borel cover transversality. Code and Lean proofs are MIT-licensed; manuscripts, figures, and datasets are CC-BY-4.0.",
+  "description": "Unified three-movement, six-part Bookend Hourglass archival monograph (monograph_master.pdf, 55 pp.), accessible companion overview essay (docs/theory_building_overview.pdf, 3 pp.), zero-PRNG Rust computational suite (18 binaries, 45 integration tests across 9 suites, 0 compiler warnings), deterministic dataset archive (18 JSONs and 54 RFC-4180 CSVs in results/), 20 vector PDF figures, and 215 kernel-checked, zero-sorry Lean 4 theorems across 24 modules. Organizes the entire program under the compactified 4-tuple (G, omega, P, z), master rational Cayley unitary U_z, traced proarrow equipment E_Cut, and Doctrinal Residuum Axioms A1-A4: Movement I (Parts I-IV, 117 Lean theorems, Figs. 1-14) establishes spectral GUE, Q(i) hydrodynamics, ETH, and 2-Hodge curvature on Z[i] Cayley graphs; Movement II (Part V, NT-Rounds 1-4, 64 Lean theorems across 4 modules, Figs. 15-18) executes pre-registered falsifications on S-integer, Beurling, Eratosthenes sieve-parity, and Z[i] Dirichlet-character complexes up to N = 266,808; Movement III (Part VI, 34 Lean theorems across 3 modules, Figs. 19-20) certifies the finite-matrix algebraic spine of E_Cut (CutEquipment.lean, EquipmentCorollaries.lean) and the 1-cell mu_4-twisted Bass-Ihara determinant pencil K_Ihara,eff(2/5) (BassIhara.lean), validates five out-of-sample predictions in NT-Round-5 (including 61.6x q=5 Bragg suppression alongside a mild degree-potential bulk IPR shift), catalogs 15 countermodels and 6 functorial cross-domain models, and enforces explicit epistemic boundaries (making zero claim to prove RH, GRH, or Montgomery's pair-correlation conjecture). Code and Lean proofs are MIT-licensed; manuscripts, figures, and datasets are CC-BY-4.0.",
   "license": "CC-BY-4.0",
   "access_right": "open",
   "language": "eng",
@@ -22,6 +22,8 @@
     "Eigenstate Thermalization Hypothesis",
     "Combinatorial Hodge Decomposition",
     "Cech-Wilson Curvature",
+    "Arithmetic Prime-Carry Complexes",
+    "Twisted Bass-Ihara Determinant",
     "Lean 4 Formal Verification",
     "Reproducible Research"
   ],

@@ -201,7 +201,7 @@ def build_fig1(r2, r5):
     ax2.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#CBD5E1", fontsize=7.3)
 
     out = FIGS / "fig1_hyperuniform_rigidity.pdf"
-    fig.savefig(out)
+    fig.savefig(out, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Saved {out} ({out.stat().st_size:,} bytes)")
 
@@ -313,7 +313,7 @@ def build_fig2(r2, r7):
     ax2.legend(loc="upper left", frameon=True, framealpha=0.93, edgecolor="#CBD5E1", fontsize=6.9)
 
     out = FIGS / "fig2_bulk_boundary_scar.pdf"
-    fig.savefig(out)
+    fig.savefig(out, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Saved {out} ({out.stat().st_size:,} bytes)")
 
@@ -437,7 +437,7 @@ def build_fig3(r3, r4):
                  ha="center", va="bottom", fontsize=6.3, color="#1E293B")
 
     out = FIGS / "fig3_porter_thomas_and_whitening.pdf"
-    fig.savefig(out)
+    fig.savefig(out, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Saved {out} ({out.stat().st_size:,} bytes)")
 
@@ -633,7 +633,7 @@ def build_fig4(r2, r5, r6, r7):
     ax4.legend(loc="upper right", frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=6.5)
 
     out = FIGS / "fig4_scaling_and_dimensional_transition.pdf"
-    fig.savefig(out)
+    fig.savefig(out, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Saved {out} ({out.stat().st_size:,} bytes)")
 

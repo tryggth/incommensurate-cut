@@ -1,43 +1,46 @@
-# Incommensurate Cuts of Deterministic Chiral Cayley Graphs (`v4.0.0`)
+# Incommensurate Cuts of Deterministic Chiral Cayley Graphs (`v5.0.0`)
 
-**GUE Universality, $`\mathbb{Q}(i)`$ Hydrodynamics, Deterministic ETH, and Zero-Scaffolding 2-Hodge Curvature**
+**GUE Universality, $`\mathbb{Q}(i)`$ Hydrodynamics, Deterministic ETH, 2-Hodge Curvature, Arithmetic Prime-Carry Complexes, and the Traced Cut-Connection Equipment $`\mathcal{E}_{\mathrm{Cut}}`$**
 
 **Author:** Jim Walters *(Independent Researcher, Port Townsend, Washington)*  
-**Artifacts:** 45-page Archival Monograph · 3-page Overview Essay · 12 Zero-PRNG Rust Binaries · 16 Integration Tests · 117 Zero-`sorry` Lean 4 Theorems (17 Modules) · 14 Vector PDF Figures · 43 Bit-Deterministic Datasets (`12` JSON + `31` RFC-4180 CSV)
+**Artifacts:** 55-page Archival Monograph · 3-page Overview Essay · 18 Zero-PRNG Rust Binaries · 45 Integration Tests (9 Suites) · 215 Zero-`sorry` Lean 4 Theorems (24 Modules) · 20 Vector PDF Figures · 72 Bit-Deterministic Datasets (`18` JSON + `54` RFC-4180 CSV)
 
 ---
 
 ### Quick Links — Read First
 
-- **[Read the Full Technical Monograph (`monograph_master.pdf`, 45 pp.)](monograph_master.pdf)** — Complete four-part mathematical, formal, and empirical monograph (21 tables, 14 vector figures, 46 references).
-- **[Read the Accessible Overview & Broader Project Map (`docs/theory_building_overview.pdf`, 3 pp.)](docs/theory_building_overview.pdf)** *(also available in [Markdown](docs/theory_building_overview.md))* — Narrative overview of the program, AI-assisted theory building & clean-room red-teaming workflow, and honest status map of the five-project research constellation.
+- **[Read the Full Technical Monograph (`monograph_master.pdf`, 55 pp.)](monograph_master.pdf)** — Complete three-movement, six-part Bookend Hourglass archival monograph (29 tables, 20 vector figures, 57 references).
+- **[Read the Accessible Overview & Broader Project Map (`docs/theory_building_overview.pdf`, 3 pp.)](docs/theory_building_overview.pdf)** *(also available in [Markdown](docs/theory_building_overview.md))* — Narrative overview of the Bookend Hourglass release, `NT-Rounds 1–5` falsifications and closures, AI-assisted *theory building* methodology, and candid status map of the five-project research constellation.
 
 ---
 
-## Executive Summary: A Completed Four-Part Discrete Hodge Triad
+## Executive Summary: Three-Movement Bookend Hourglass Architecture
 
-Can static Random Matrix Theory (GUE) universality, irreversible isotropic continuum hydrodynamics, microscopic Eigenstate Thermalization (ETH), and non-Abelian gauge curvature with topological harmonic cohomology all emerge from a strictly discrete, deterministic combinatorial network with **zero random numbers, zero irrational edge phases, zero auxiliary SVD/polar scaffolding, and purely rational $`\mathbb{Q}(i)`$ unitary step operators**?
+Can static Random Matrix Theory ($\mathrm{GUE}$) universality, irreversible isotropic continuum hydrodynamics, microscopic Eigenstate Thermalization ($\mathrm{ETH}$), non-Abelian gauge curvature with topological harmonic cohomology, and universal arithmetic carry-scrambling and $`t = 0`$ Cooperon transitions all emerge from strictly deterministic finite combinatorial networks with **zero random numbers, zero irrational edge phases, zero auxiliary SVD/polar scaffolding, and purely rational $`\mathbb{Q}(i)`$ operators**?
 
-Starting from finite 6-regular Cayley graphs with Gaussian-integer weights $`\{0, 1, \pm i\} \subset \mathbb{Z}[i]`$ partitioned by incommensurate integer cuts, this repository establishes the finite-$`N`$ formal foundations and finite-size empirical evidence closing all three sectors of a discrete Hodge triad:
+Organized in a three-movement **Bookend Hourglass Architecture**, `v5.0.0` states the compressed generative core upfront as the **Front Bookend**, retains 100% of `v4.0.0`'s verified continuous-physics corpus as **Movement I (Parts I–IV)**, subjects naive arithmetic projections to pre-registered pruning across $`S`$-integer, Beurling, Eratosthenes, sieve-parity, and Dirichlet-character complexes in **Movement II (Part V, `NT-Rounds 1–4`)**, and elevates the surviving invariants into formal category theory validated out-of-sample in **Movement III (Part VI, `NT-Round-5`)**:
 
-| Part | Conjecture & Scope | Headline Empirical Evidence (`results/*.json`) | Kernel-Checked Lean 4 (`lean/Main.lean`) |
+| Movement / Part | Conjecture & Scope | Headline Empirical & Algebraic Results (`results/*.{json,csv}`) | Kernel-Checked Lean 4 (`lean/Main.lean`) |
 | :--- | :--- | :--- | :--- |
-| **Part I** | **Harmonic & Spectral Cut Geometry** *(Conjecture 1, §§1–6)* | `409` recorded bit-reproducible Hermitian spectra (`265` full EVDs) across $`\mathrm{PSL}(2,\mathbb{F}_q)`$, 100% prime-free $`\mathrm{SL}(2,\mathbb{Z}/m\mathbb{Z})/\{\pm I\}`$ ($`m=16..28`$), nilpotent $`\mathrm{Heis}_3`$, and $`2\times 2`$ 2D vs. 3D crystal factorial. Unfolding-free stiffness $`\mathrm{slope}_W = 0.1071 \pm 0.0279`$ ($`2.32\times`$ below GOE; GUE $`1/\pi^2 = 0.1013`$); $`d_{\mathrm{growth}} \ge 3`$ metallic threshold; halo-free $`H_{\mathrm{eff}}`$ recovery $`\mathrm{slope}_W = 0.1326 \pm 0.0259`$; $`51/51`$ cut-rank match; post-null-filter `deg. frac. = 0.0000`. | **31 theorems** across 4 modules (`1,061` lines): `ArithmeticResolvent`, `SchurScarBound`, `CutRankHolography`, `CommensurateSymmetry` |
-| **Part II** | **Emergent $`\mathbb{Q}(i)`$ Hydrodynamics & Pauli Min-Cut Ceiling** *(Conjecture 2, §§7–10)* | Purely rational Cayley unitaries $`U_\tau = (I-i\tau H)(I+i\tau H)^{-1}`$ up to $`N = 98{,}304`$ ($`c3_{32}`$) and $`110{,}592`$ ($`\mathrm{Heis}_3(48)`$). Exact Nakajima–Zwanzig memory collapse ($`29.3\times`$: $`0.0794 \to 0.0027`$); Fickian diffusion ($`\alpha_{10\text{--}40} = 0.993`$, $`R^2 = 0.9995`$, `0` entropy drops, $`1.794\times`$ $`D_{\mathrm{GUE}}/D_{\mathrm{GOE}}`$); second-order isotropic diffusion ($`D_\parallel/D_\perp = 1.053`$ Chiral vs. $`1.209`$ Real); $`\Delta\rho = 1.0`$ Riemann shocks strictly downhill ($`R^2_{\mathrm{ols}} = 0.9983`$, $`R^2_{\mathrm{prop}} = 0.9607`$, `0` uphill reversals, peak Pauli utilization $`0.312 \le 1.0`$); 3D implosion arrest ($`159.1\times`$ matched Chiral, $`8.0\times`$ matched Real, $`297.1\times`$ cross-$`H`$ Real); $`\mathrm{Heis}_3`$ Carnot–Carathéodory horizontal diffusion ($`\alpha_{\mathrm{horiz}} = 0.976\text{--}0.993`$). | **31 theorems** across 4 modules (`1,340` lines): `CayleyUnitary`, `LaxMoriZwanzig`, `CutFluxBound`, `ChiralIsotropy` |
-| **Part III** | **Deterministic ETH & Kubo–Poisson–Lorentzian Bridge** *(Conjecture 3, §§11–13)* | `18`-system dense EVD ladder ($`m \le 12`$, $`M_{\mathrm{gc}} \le 5184`$): exact eigenbasis-to-Track A equivalence ($`\max\lvert S_{\mathrm{eig}} - S_{\mathrm{TrackA}}\rvert \le 3.62\times 10^{-15}`$); complex-Gaussian off-diagonal ETH ($`R_4 = 2.0032`$, $`R_1 = 1.2739`$, $`\mathrm{KS}_{\exp} = 0.0009`$ on $`c3_{12}`$ $`O_{\mathbf{q}_{111}}`$) vs. GOE ($`R_4 = 3.0109`$) and Uncut/Borel/2D breakdown; universal Cooperon ratio $`\Sigma_{\mathrm{ETH}} = 0.981/0.965`$ (unbiased $`1.014/0.997`$, Class A $`\to 1`$) vs. $`2.354/2.141`$ (Class AI $`\to 2`$); 3D $`M^{-1/3}`$ diagonal scaling ($`\gamma_{\mathrm{diag}} = 0.371`$, $`R^2 = 0.998`$) vs. flat 2D; Poisson–Lorentzian Kubo spectra ($`R^2_{\mathrm{fit}} = 0.953\text{--}0.988`$, zero-width-parameter Track A $`R^2_{\mathrm{TA}} = 0.946`$) exporting $`g_{\mathrm{Th}} \in [34.4, 92.1]`$. | **17 theorems** across 4 modules (`862` lines): `SpectralBridge`, `MazurBound` (unconditional degenerate-spectrum), `CoarseCellBridge`, `PoissonKuboKernel` |
-| **Part IV** | **Zero-Scaffolding Čech–Wilson Curvature & 2-Hodge Cohomology** *(Conjecture 4, §§14–16)* | `30` Round 1 + `147` Round 2 combinatorial 2-Hodge decompositions from bare links $`S_{ba} = V_b^\dagger G V_a`$ and $`\Phi_{abc} = \mathrm{Im}\,\mathrm{Tr}(P_a G P_c G P_b G)`$: $`< 10^{-12}`$ local $`U(546)`$ gauge invariance; exact $`\mathcal{T}`$-symmetric real flatness ($`\lVert\Phi\rVert_2 = 0`$); bare real-axis micro-pole exact-sector flooding ($`f_{\mathrm{exact}}`$ = 94%–99.99%) cured by rational Cauchy PV $`G_\eta(0.5)`$ ($`f_{\mathrm{coexact}}`$ = 48.93%, $`B_{\mathrm{rel}} = 1.140`$, $`84.2\times`$ Uncut on $`c3_{12}`$ at $`\eta = \frac{1}{8}`$); $`10.3\times\text{--}61.1\times`$ 3D vs. 2D split as 2D $`p3_{24}`$ confines 80.5%–90.1% into $`H^2(T^2)`$; isotropic $`(1,1,1)`$ periods on $`c3_m`$ ($`\cos_{111} = 0.9977\text{--}0.9999`$) vs. horizontal contact polarization on $`\mathrm{Heis}_3`$ ($`\mathrm{vh} = 37.6\text{--}121.0`$); matched-$`S^3`$ 4-Subgroup Conjugate-Borel control separating transverse $`S^3`$ covers from single-subgroup $`S^1`$ covers. | **38 theorems** across 5 modules (`1,343` lines): `CechCurvature`, `UniformCoverDivergence`, `CombinatorialHodge` (with Eckmann existence), `ChiralTriangleFlux` ($`\Phi_{012} = -64/121`$), `PoleMechanism` |
-| **Unified Total** | **Parts I–IV (`v4.0.0`)** | **12 Rust binaries, 16 integration tests, 43 deterministic data files, 14 vector PDFs, zero PRNGs** | **117 theorems across 17 modules (`4,606` module lines + `26` L root + `163` L `Main.lean`), `0` `sorry`, `0` warnings** |
+| **Front Bookend** | **Equipment $`\mathcal{E}_{\mathrm{Cut}}`$ & Axioms `A1–A4`** *(§1)* | Compactified $`4`$-tuple $`(G,\omega,\mathcal{P},z)`$, master rational Cayley unitary $`U_z = (\eta I - i\Delta)(\eta I + i\Delta)^{-1} \in \mathbb{Q}(i)^{V\times V}`$ recovering $`G_\eta(E_0)`$ and $`\pi\rho_\eta(E_0)`$, arity promotion $`k \in \{1,2,3\}`$, and Doctrinal Residuum Table (`A1–A4`). | Unified cross-reference into Movement I–III theorems (verified across `24` modules). |
+| **Mvmnt I / Part I** | **Harmonic & Spectral Cut Geometry** *(Conj. 1, §§2–6)* | `409` recorded spectra across $`\mathrm{PSL}(2,\mathbb{F}_q)`$, prime-free $`\mathrm{SL}(2,\mathbb{Z}/m\mathbb{Z})/\{\pm I\}`$, $`\mathrm{Heis}_3`$, and 2D/3D crystal factorials: unfolding-free $`\mathrm{slope}_W = 0.1071 \pm 0.0279`$ (`GUE` $`1/\pi^2 = 0.1013`$), $`d_{\mathrm{growth}} \ge 3`$ threshold, halo-free $`H_{\mathrm{eff}}`$ recovery, $`51/51`$ cut-rank match, Figs. 1–4. | **31 theorems** (`4` modules, `1,061` L): `ArithmeticResolvent`, `SchurScarBound`, `CutRankHolography`, `CommensurateSymmetry` |
+| **Mvmnt I / Part II** | **Emergent $`\mathbb{Q}(i)`$ Hydrodynamics** *(Conj. 2, §§7–10)* | Purely rational $`U_\tau`$ up to $`N = 110{,}592`$: $`29.3\times`$ Nakajima–Zwanzig memory collapse, isotropic Fickian diffusion ($`D_\parallel/D_\perp = 1.053`$, `0` entropy drops), $`\Delta\rho=1.0`$ shocks obeying a sharp $`1`$-per-edge Pauli ceiling, $`159.1\times\text{--}297.1\times`$ implosion arrest, $`\mathrm{Heis}_3`$ CC diffusion, Figs. 5–8. | **31 theorems** (`4` modules, `1,340` L): `CayleyUnitary`, `LaxMoriZwanzig`, `CutFluxBound`, `ChiralIsotropy` |
+| **Mvmnt I / Part III** | **Deterministic ETH & Kubo Bridge** *(Conj. 3, §§11–13)* | `18`-system dense EVD ladder ($`M_{\mathrm{gc}} \le 5184`$): eigenbasis/Track-A equivalence $`\le 3.62\times 10^{-15}`$, $`R_4 = 2.0032`$, Cooperon ratio $`\Sigma_{\mathrm{ETH}} \approx 1`$ (Chiral) vs. $`\approx 2`$ (Real), 3D $`M^{-1/3}`$ scaling ($`R^2=0.998`$), Poisson–Lorentzian Kubo fits ($`g_{\mathrm{Th}}\in[34.4,92.1]`$), Figs. 9–11. | **17 theorems** (`4` modules, `862` L): `SpectralBridge`, `MazurBound`, `CoarseCellBridge`, `PoissonKuboKernel` |
+| **Mvmnt I / Part IV** | **Zero-Scaffolding 2-Hodge Curvature** *(Conj. 4, §§14–16)* | `177` 2-Hodge decompositions: $`<10^{-12}`$ $`U(M_a)`$ gauge invariance, $`\eta=0`$ pole-flooding ($`f_{\mathrm{ex}} \ge 94\%`$) cured by Cauchy PV $`G_{\eta}(0.5)`$ ($`f_{\mathrm{coex}} = 48.93\%`$ at $`\eta=\tfrac{1}{8}`$), $`10.3\times\text{--}61.1\times`$ 3D/2D split, isotropic $`c3_m`$ periods vs. contact polarization, matched-$`S^3`$ transversality, Figs. 12–14. | **38 theorems** (`5` modules, `1,343` L): `CechCurvature`, `UniformCoverDivergence`, `CombinatorialHodge`, `ChiralTriangleFlux`, `PoleMechanism` |
+| **Mvmnt II / Part V** | **Prime-Carry Complexes & Pruning** *(`NT-Rounds 1–4`, §§17–19)* | Falsifies 2-prime $\{2,3\}$ localization via synthetic 3D octahedral chord lift ($`R \le 5`$, `GUE`); converges $`W_{\theta,\mathrm{core}}(10)`$ to $+0.68\sigma$ vs. `GUE` at $|\partial R|=650$ ($`N=266{,}808`$) under $`O(r\ln p/\ln X_M)`$ carry thinning; reaches `GUE` on 3D equal-norm Beurling ($B_3$); cures $4\times 4$ $R_{\mathrm{div}}$ leaks and confirms `NT-Round-3B` $`\mathcal{H}_0`$ ($t=-0.53, p=0.60$, $M\le 6144$); proves $27/27$ $t=0$ Katz–Sarnak `GOE/GUE` switch, $\mathcal{H}_0$ hard-progression Schur resilience (`Matched_K128`), and uncovers a $q=5$ Bragg spike ($R_{\mathrm{FG}}=18.63$); Figs. 15–18. | **64 theorems** (`4` modules, `3,791` L under `NTCarry/`): `CarryScrambling` (21), `SyntheticDimension` (11), `ParityObstruction` (17), `DirichletCooperon` (15) |
+| **Mvmnt III / Part VI** | **Formal $`\mathcal{E}_{\mathrm{Cut}}`$, Bass–Ihara Lift & Synthesis** *(`NT-Round-5`, §§20–23)* | Certifies finite-matrix spine of $\mathcal{E}_{\mathrm{Cut}}$ (Herglotz cleavage, Haynsworth vertical associativity, Redheffer unitary feedback vs. UHP block compression, Meyer schema & row-sum-zero Beck–Chevalley defect, `cayleyUnitaryZ`), unconditional $\eta\neq 0$ UHP cut-rank holography (`B_Odometer_Torus3` invariant `691/727` across $\eta\ge 0$ with `36` geometric $\ker W^\dagger$ modes; `Referee_1x4` healing $0\to 1$ at $\eta>0$), $O(\varepsilon^2)$ eigenstate-balanced pole collapse (`3.68e-10`), discrete Green–Kubo backscattering ($D_3$ `2.83×–3.57×` vs. $D_2/D_2^{\mathrm{Re}}$ `0.97×–0.98×`) alongside Hann SFF ramps (`0.99–1.03`; cubic-unfolding plateau `1.39–1.62`), and **61.6×** $K_{\mathrm{Ihara,eff}}(2/5)$ suppression of the $q=5$ Bragg spike (`0.2059`, $\max_q R_{\mathrm{FG}} \le 0.9830 < 1.0$, mild bulk IPR shift $\langle\widetilde{I}_2\rangle = 2.45\text{--}2.52$); catalogs 15 countermodels, 5 combinators, 6 functorial models, epistemic boundaries, Figs. 19–20. | **34 theorems** (`3` modules, `2,248` L under `NTCarry/`): `CutEquipment` (15), `EquipmentCorollaries` (10), `BassIhara` (9) |
+| **Unified Total** | **Parts I–VI (`v5.0.0`)** | **18 Rust binaries, 45 integration tests (9 suites), 72 deterministic datasets (18 JSON + 54 CSV), 20 vector PDFs, zero PRNGs** | **215 theorems across 24 modules (`10,645` module lines + `35` L root + `275` L `Main.lean`), `0` `sorry`, `0` warnings** |
 
 ---
 
 ## Explicit Scope & Epistemic Guardrails
 
-To keep the exact mathematical boundaries of this release unambiguous (see Monograph §17.2):
+To keep the mathematical scope unambiguous (Monograph §22.3):
 
-1. **Finite-Size Ceilings (`m <= 12` Dense EVD/Hodge vs. `m <= 64` Matrix-Free Transport):** Full dense eigendecompositions in Parts III–IV are capped at $`m \le 12`$ on $`c3_m`$ ($`M_{\mathrm{gc}} = 3888`$) and $`m \le 24`$ on $`p3_m`$. Part III's 3D diagonal ETH exponent $`\gamma_{\mathrm{diag}} = 0.371`$ spans three lattice sizes ($`m \in \{6, 8, 12\}`$); Part II's unwrapped vertical $`\mathrm{Heis}_3`$ Lévy surge saturates the $`m^2/12`$ torus ceiling after $`n \approx 5`$; and 2D Class A $`f_R = \frac{5}{8}`$ drag ($`\alpha_{80\text{--}240} = 0.84\text{--}0.87`$) witnesses pre-asymptotic logarithmic suppression rather than full exponential localization.
-2. **Rational Cauchy PV Broadening Scale & Cover Transversality:** Bare $`G(E_0)`$ at $`\eta = 0`$ is parameter-free, but dense bulk real-axis poles flood $`\mathrm{im}(d_1)`$ ($`f_{\mathrm{exact}} \ge 0.94`$, i.e., ≥ 94%). Curing pole flooding across all families introduces the rational broadening parameter $`\eta \in \mathbb{Q}_{>0}`$ in $`G_\eta(0.5) = H_{E_0}(H_{E_0}^2 + \eta^2 I)^{-1}`$ calibrated to Part III's Thouless scale $`\Gamma_{\mathrm{ETH}}`$. Definite off-spectrum $`E_0 = -6.5`$ remains $`\eta = 0`$ yet suppresses $`f_{\mathrm{exact}}`$ strongly only on triangle-bearing crystals ($`c3_m, p3_m`$), not on girth-5 $`\mathrm{Heis}_3`$ or girth-6–7 $`\mathrm{PSL}(2,\mathbb{F}_q)`$. Moreover, the matched-$`S^3`$ 4-Subgroup Conjugate-Borel control proves that closed-bulk multi-patch coexact curvature tracks global cover transversality ($`\bigcap_j \mathrm{Stab}(R_j) = \{1\}`$) rather than single-patch incommensurability alone.
-3. **Second-Order Dispersion Isotropy vs. Full $`\mathrm{SO}(3)`$ Symmetry:** Uncut Chiral $`c3_m`$ carries a uniaxial $`O(t)`$ screw drift along $`(1,1,1)`$, and the composite Weyl cut breaks microscopic $`C_3`$ symmetry; empirical claims establish *second-order acoustic/diffusive dispersion isotropy* ($`D_\parallel/D_\perp \to 1`$), not exact higher-rank rotational symmetry.
-4. **Formal Proof Scope & Number Theory Boundary:** All `117` Lean 4 theorems verify finite-$`N`$ algebraic, resolvent, unitary, superoperator, Bloch secular-jet, ergodic/Mazur, Wiener–Khinchin, gauge-invariance, Eckmann 2-Hodge, and Cauchy PV identities strictly within standard axioms `[propext, Classical.choice, Quot.sound]`. Numerical eigenvalues, KS statistics, and Hodge norms use IEEE-754 `f64`. Section 17.3 articulates a concrete falsifiable finite-graph prediction ($`S = \{2,3\}`$ vs. $`S = \{2,3,5\}`$) and makes zero claim to prove any open conjecture in analytic number theory.
+1. **No Claim on Open Number-Theoretic Conjectures:** This monograph proves `215` finite-$N$ algebraic theorems in Lean 4 and reports pre-registered finite-size deterministic experiments ($N \le 266{,}808$). **We make zero claim to prove the Riemann Hypothesis, the Generalized Riemann Hypothesis, Montgomery's Pair-Correlation Conjecture, or any asymptotic prime-distribution theorem for $\zeta(s)$ or $L(s, \chi)$.** Finite $S$-integer and Eratosthenes complexes mix unit-weight additive carry steps ($+1$) with $\pm i$ multiplicative spokes rather than isolating $\zeta(s)$'s pure $p^{-s}$ Dirichlet polynomial asymptotics as $\pi(X) \to \infty$.
+2. **Finite-Size Ceilings:** Full dense EVD / 2-Hodge decompositions cap at $m \le 12$ on $c3_m$ ($M_{\mathrm{gc}} = 3888$), $M \le 6144$ on $F_{\sqrt{2M}}$, and $|\partial R| \le 650$ on boundary Schur matrices (`NT-Round-2`); 4D Dirichlet-exponent MSD saturates by $n=6$ at $M=2048$, leaving discrete Green--Kubo $C_J(m)$ as the sharp dynamical diagnostic on $S$-integer complexes.
+3. **Unfolding-Free Rigidity & Rational Regularization Scales:** Unconstrained cubic polynomial unfolding retains non-monotonic curvature on boundary and SFF windows; unfolding-free $W_\theta(k)$ and $[25\%, 75\%]$ halo-free $W_{\theta,\mathrm{core}}(k)$ serve as the primary spectral stiffness measures. Fixed rational parameters are $\tau = E_0 = \tfrac{1}{2}$, Cauchy PV broadening $\eta = \tfrac{1}{8}$, and twisted Bass–Ihara parameter $u_0 = \tfrac{2}{5}$.
+4. **Formal Proof Scope:** All `215` Lean 4 theorems verify finite-$N$ algebraic, resolvent, unitary, superoperator, Bloch, ergodic/Mazur, Wiener–Khinchin, gauge, Eckmann 2-Hodge, prime-carry, parity, Dirichlet, equipment-spine, and Bass–Ihara identities strictly within standard axioms `[propext, Classical.choice, Quot.sound]`.
 
 ---
 
@@ -53,29 +56,30 @@ To keep the exact mathematical boundaries of this release unambiguous (see Monog
 
 ```bash
 # 1. Fresh clone (downloads precompiled Mathlib .olean cache if lean/.lake is absent,
-#    then verifies SHA256SUMS.txt, 16 Rust integration tests with -D warnings,
-#    117 Lean 4 theorems via lake exe verify_theorems, and all 43 results/ files):
+#    then verifies 123 SHA256SUMS.txt digests, 45 Rust integration tests with -D warnings,
+#    215 Lean 4 theorems via lake exe verify_theorems, and all 72 results/ files):
 ./scripts/verify_all.sh
 
-# 2. Strictly offline mode (zero network access; uses local Cargo + lean/.lake caches):
+# 2. Strictly offline mode (zero network access; uses local Cargo and lean/.lake caches):
 ./scripts/verify_all.sh --offline
 
-# 3. Full end-to-end recomputation (~75 min on 8 cores: re-runs all 12 Rust binaries
-#    and all 4 Python figure scripts, then executes all 4 verification gates):
+# 3. Full end-to-end recomputation (re-runs all 18 Rust binaries and 6 Python figure scripts,
+#    then executes all 4 verification gates):
 ./scripts/verify_all.sh --full-recompute
 ```
 
 ### Individual Manual Commands
 
 ```bash
-# Rust integration tests (16 tests across 4 suites, warning-free):
+# Rust integration tests (45 tests across 9 suites, warning-free):
 RUSTFLAGS="-D warnings" cargo test --release --locked -- --test-threads=1
 
-# Lean 4 unified build & axiom verification (117 theorems across 17 modules, 0 warnings):
+# Lean 4 unified build & axiom verification (215 theorems across 24 modules, 0 warnings):
 cd lean && lake build && lake exe verify_theorems && cd ..
 
 # Portable vector figure regeneration (works from any working directory):
-for s in build_figures.py build_conj2_figures.py build_conj3_figures.py build_conj4_figures.py; do
+for s in build_figures.py build_conj2_figures.py build_conj3_figures.py \
+         build_conj4_figures.py build_part5_nt_figures.py build_part6_equipment_figures.py; do
   python3 "scripts/$s"
 done
 
@@ -90,39 +94,40 @@ for p in 1 2 3; do pdflatex -interaction=nonstopmode monograph_master.tex; done
 
 ```text
 .
-├── monograph_master.pdf              # 45-page archival technical monograph (v4.0.0)
-├── monograph_master.tex              # Complete LaTeX source (21 tables, 46 references)
+├── monograph_master.pdf              # 55-page Bookend Hourglass archival monograph (v5.0.0)
+├── monograph_master.tex              # Complete LaTeX source (29 tables, 20 figures, 57 references)
 ├── docs/
-│   ├── theory_building_overview.pdf  # 3-page accessible narrative & 5-project map
+│   ├── theory_building_overview.pdf  # 3-page accessible narrative & 5-project map (v5.0.0)
 │   ├── theory_building_overview.tex  # Palatino LaTeX source for overview essay
-│   ├── theory_building_overview.md   # LinkedIn-ready Markdown version of overview essay
-│   └── audit_trail/                  # Open review packets, RED_TEAM_AUDIT_V4.md, Stage A/B ledgers, v1 archive
+│   ├── theory_building_overview.md   # Markdown version of overview essay
+│   └── audit_trail/                  # NT-Round 1–5 reports, V5_BUILD_MANIFEST.md, v4_monograph/ archive
 ├── src/
-│   ├── lib.rs                        # Unified Cargo library (core + part1..part4 modules)
+│   ├── lib.rs                        # Unified Cargo library (core + part1..part4 + nt_carry)
 │   ├── core/                         # Partition, RFC-4180 IO, stats, groups, crystals, dense linalg
 │   ├── part1_spectral/               # Part I spectral, eigenvector, impedance, Dirichlet, scar engines
 │   ├── part2_hydro/                  # Part II Weyl, Q(i) Cayley propagator, superop, hydro, shock, Heis_3
 │   ├── part3_eth/                    # Part III deterministic ETH and Poisson-Lorentzian Kubo bridge
 │   ├── part4_cech_hodge/             # Part IV covers, Eckmann 2-Hodge, Wilson loops, Cauchy PV spectral
+│   ├── nt_carry/                     # Parts V–VI U1024 S-integer, parity, Cooperon, equipment & Bass-Ihara
 │   ├── main.rs                       # Part I initial PSL ablation binary
-│   └── bin/                          # 11 thin sweep binaries (round2..7, conj2..4)
-├── tests/                            # 4 portable integration test suites (16 tests total)
+│   └── bin/                          # 17 thin sweep binaries (round2..7, conj2..4, nt_conj1_2..nt_round5)
+├── tests/                            # 9 portable integration test suites (45 tests total)
 ├── lean/
 │   ├── lean-toolchain                # leanprover/lean4:v4.33.1
-│   ├── lakefile.toml                 # Single-target library + verify_theorems executable
-│   ├── Main.lean                     # #print axioms audit harness across all 117 theorems
-│   ├── IncommensurateCut.lean        # Root library aggregator (17 modules)
-│   └── IncommensurateCut/            # Part I (4), Conjecture2/ (4), Conjecture3/ (4), Conjecture4/ (5)
-├── results/                          # 12 JSONs + 31 RFC-4180 CSVs (bit-deterministic, zero timings)
+│   ├── lakefile.toml                 # Single-target library + verify_theorems executable (v5.0.0)
+│   ├── Main.lean                     # #print axioms audit harness across all 215 theorems
+│   ├── IncommensurateCut.lean        # Root library aggregator (24 modules)
+│   └── IncommensurateCut/            # Part I (4), Conj2 (4), Conj3 (4), Conj4 (5), NTCarry (7)
+├── results/                          # 18 JSONs + 54 RFC-4180 CSVs (72 files, bit-deterministic, zero timings)
 ├── logs/timings/                     # Isolated wall-clock telemetry JSONs (separated from results/)
-├── figures/                          # 14 vector PDF figures (fig1..fig14)
+├── figures/                          # 20 vector PDF figures (fig1..fig20)
 ├── scripts/
 │   ├── verify_all.sh                 # Cross-platform verification gate (Linux & macOS)
 │   ├── requirements.txt              # numpy>=1.24, matplotlib>=3.7
-│   └── build_*figures.py             # 4 portable, repo-relative matplotlib figure builders
-├── SHA256SUMS.txt                    # Cryptographic manifest of monograph, overview, figures, results, Lean
-├── CITATION.cff                      # CFF 1.2.0 citation metadata
-├── .zenodo.json                      # Zenodo archival release metadata (v4.0.0)
+│   └── build_*figures.py             # 6 portable, repo-relative matplotlib figure builders
+├── SHA256SUMS.txt                    # Cryptographic manifest of 123 release files (LC_ALL=C sorted)
+├── CITATION.cff                      # CFF 1.2.0 citation metadata (v5.0.0)
+├── .zenodo.json                      # Zenodo archival release metadata (v5.0.0)
 ├── LICENSE                           # Dual-license summary
 ├── LICENSE-MIT                       # MIT license (code, scripts, Lean 4 proofs)
 └── LICENSE-CC-BY-4.0                 # CC BY 4.0 license (manuscripts, figures, datasets)
@@ -145,12 +150,13 @@ This repository is dual-licensed (see [`LICENSE`](LICENSE)):
   author       = {Walters, Jim},
   title        = {Incommensurate Cuts of Deterministic Chiral Cayley Graphs:
                   {GUE} Universality, $\mathbb{Q}(i)$ Hydrodynamics, {ETH},
-                  and $2$-Hodge Curvature},
+                  $2$-Hodge Curvature, Prime-Carry Complexes, and the Traced
+                  Cut-Connection Equipment},
   year         = {2026},
   month        = dec,
-  version      = {4.0.0},
-  note         = {Archival monograph (45 pp.), zero-PRNG Rust suite (12 binaries, 16 tests),
-                  and 117 kernel-checked Lean~4 theorems across 17 modules},
+  version      = {5.0.0},
+  note         = {Archival monograph (55 pp.), zero-PRNG Rust suite (18 binaries, 45 tests),
+                  72 deterministic datasets, and 215 kernel-checked Lean~4 theorems across 24 modules},
   url          = {https://github.com/tryggth/incommensurate-cut}
 }
 ```

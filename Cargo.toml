@@ -1,11 +1,11 @@
 [package]
 name = "incommensurate-cut-experiment"
-version = "4.0.0"
+version = "5.0.0"
 edition = "2021"
 authors = ["Jim Walters"]
 license = "MIT"
 repository = "https://github.com/tryggth/incommensurate-cut"
-description = "Deterministic spectral, hydrodynamic, ETH, and Cech-Wilson Hodge verification suite for incommensurate cuts on finite Cayley graphs"
+description = "Deterministic spectral, hydrodynamic, ETH, 2-Hodge, prime-carry, and Bass-Ihara verification suite for incommensurate cuts on finite graphs"
 
 [dependencies]
 faer = { version = "0.24", default-features = false, features = ["std", "rayon"] }

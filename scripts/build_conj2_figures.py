@@ -188,7 +188,7 @@ def build_fig5(r1_json):
     ax2.legend(loc="upper right", frameon=True, framealpha=0.93, edgecolor="#CBD5E1", fontsize=6.6, ncol=1)
 
     out = FIGS / "fig5_lax_memory_and_modes.pdf"
-    fig.savefig(out)
+    fig.savefig(out, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Saved {out} ({out.stat().st_size:,} bytes)")
 
@@ -313,7 +313,7 @@ def build_fig6():
     ins2.legend(loc="upper left", fontsize=5.8, frameon=False, handlelength=1.4, labelspacing=0.2)
 
     out = FIGS / "fig6_hydro_isotropy_and_2d.pdf"
-    fig.savefig(out)
+    fig.savefig(out, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Saved {out} ({out.stat().st_size:,} bytes)")
 
@@ -427,7 +427,7 @@ def build_fig7(r2_json):
     ins.grid(True, linestyle=":", alpha=0.4)
 
     out = FIGS / "fig7_shocks_and_focusing.pdf"
-    fig.savefig(out)
+    fig.savefig(out, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Saved {out} ({out.stat().st_size:,} bytes)")
 
@@ -516,7 +516,7 @@ def build_fig8(r2_json):
     ax2.legend(loc="lower right", frameon=True, framealpha=0.93, edgecolor="#CBD5E1", fontsize=6.4)
 
     out = FIGS / "fig8_subriemannian_heis.pdf"
-    fig.savefig(out)
+    fig.savefig(out, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Saved {out} ({out.stat().st_size:,} bytes)")
 

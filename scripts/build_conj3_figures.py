@@ -193,7 +193,7 @@ def build_fig9(metrics):
              bbox=dict(boxstyle="round,pad=0.30", facecolor="#FEF2F2", edgecolor=C_CRIMSON, alpha=0.92, lw=0.75))
 
     out = FIGS / "fig9_eth_diagonal_and_mazur.pdf"
-    fig.savefig(out)
+    fig.savefig(out, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Wrote {out} ({out.stat().st_size:,} bytes)")
 
@@ -320,7 +320,7 @@ def build_fig10(metrics):
              fontsize=6.65, color=C_CRIMSON, fontweight="bold")
 
     out = FIGS / "fig10_offdiag_gaussianity_and_cooperon.pdf"
-    fig.savefig(out)
+    fig.savefig(out, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Wrote {out} ({out.stat().st_size:,} bytes)")
 
@@ -455,7 +455,7 @@ def build_fig11(metrics, conj2_metrics):
     ax_in.set_facecolor("#FFFFFF")
 
     out = FIGS / "fig11_kubo_poisson_bridge_and_isotropy.pdf"
-    fig.savefig(out)
+    fig.savefig(out, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Wrote {out} ({out.stat().st_size:,} bytes)")
 

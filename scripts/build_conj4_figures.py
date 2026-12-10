@@ -260,7 +260,7 @@ def build_fig12(r1_t1, r2_exc, r2_pv):
                columnspacing=0.65, handlelength=1.6)
 
     out_path = FIGS / "fig12_pole_mechanism_and_3d_hodge.pdf"
-    fig.savefig(out_path)
+    fig.savefig(out_path, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Saved {out_path}")
 
@@ -409,7 +409,7 @@ def build_fig13(r2_exc, r2_pv):
     style_ax(ax_b2)
 
     out_path = FIGS / "fig13_dimensional_and_subriemannian_cohomology.pdf"
-    fig.savefig(out_path)
+    fig.savefig(out_path, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Saved {out_path}")
 
@@ -576,7 +576,7 @@ def build_fig14(r1_t1, r1_t2, gauge_rows):
                columnspacing=0.60, handlelength=1.6)
 
     out_path = FIGS / "fig14_gauge_invariance_and_nerve_topology.pdf"
-    fig.savefig(out_path)
+    fig.savefig(out_path, metadata={"CreationDate": None})
     plt.close(fig)
     print(f"Saved {out_path}")
 

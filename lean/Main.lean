@@ -243,7 +243,7 @@ permitting ONLY standard Lean foundations `{propext, Classical.choice, Quot.soun
 #print axioms IncommensurateCut.NTCarry.singlePole_balanced_cechBianchi_linear
 #print axioms IncommensurateCut.NTCarry.discrete_green_kubo_trace_eq
 
--- NT Round 5: NTCarry/BassIhara.lean (9 theorems)
+-- NT Round 5 / Part VI: NTCarry/BassIhara.lean (9 theorems)
 #print axioms IncommensurateCut.NTCarry.dartInv_sq_eq_one
 #print axioms IncommensurateCut.NTCarry.target_mul_dartInv_eq_source
 #print axioms IncommensurateCut.NTCarry.source_mul_conj_eq_deg
@@ -254,5 +254,22 @@ permitting ONLY standard Lean foundations `{propext, Classical.choice, Quot.soun
 #print axioms IncommensurateCut.NTCarry.ihara_twoFifths_isUnit
 #print axioms IncommensurateCut.NTCarry.ihara_twoFifths_pencil_isUnit
 
+-- Part VI: NTCarry/CutEquipment.lean (15 theorems)
+#print axioms IncommensurateCut.NTCarry.schur_mulVec_lift
+#print axioms IncommensurateCut.NTCarry.schur_quadForm_eq_lift
+#print axioms IncommensurateCut.NTCarry.schur_im_le_neg_eta
+#print axioms IncommensurateCut.NTCarry.isUnit_combined_ext_of_steps
+#print axioms IncommensurateCut.NTCarry.schur_vertical_assoc
+#print axioms IncommensurateCut.NTCarry.cayley_redheffer_feedback_eq
+#print axioms IncommensurateCut.NTCarry.cayley_uhp_compression_eq
+#print axioms IncommensurateCut.NTCarry.modSqMat_one
+#print axioms IncommensurateCut.NTCarry.modSqMat_rowSum_one
+#print axioms IncommensurateCut.NTCarry.modSqMat_colSum_one
+#print axioms IncommensurateCut.NTCarry.modSqMat_mul_defect
+#print axioms IncommensurateCut.NTCarry.stochComplement_rowSum_one
+#print axioms IncommensurateCut.NTCarry.beckChevalley_defect_rowSum_zero
+#print axioms IncommensurateCut.NTCarry.resLink_comp_laxator
+#print axioms IncommensurateCut.NTCarry.simplicialStabilizer_antitone
+
 def main : IO Unit :=
-  IO.println "Verified all 200 theorems across 23 Lean 4 modules (0 sorry, 0 custom axioms)."
+  IO.println "Verified all 215 theorems across 24 Lean 4 modules (0 sorry, 0 custom axioms)."
