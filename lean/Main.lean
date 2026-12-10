@@ -214,5 +214,22 @@ permitting ONLY standard Lean foundations `{propext, Classical.choice, Quot.soun
 #print axioms IncommensurateCut.NTCarry.arithTriangle_234_witness
 #print axioms IncommensurateCut.NTCarry.divisibilityNerve_reducedEuler_eq_mertens
 
+-- NT Conjecture 6: NTCarry/DirichletCooperon.lean (15 theorems)
+#print axioms IncommensurateCut.NTCarry.dirichletHam_isHermitian
+#print axioms IncommensurateCut.NTCarry.realChar_hamiltonian_isReal
+#print axioms IncommensurateCut.NTCarry.realChar_schurSelfEnergy_isReal
+#print axioms IncommensurateCut.NTCarry.realChar_schurHeff_isReal
+#print axioms IncommensurateCut.NTCarry.realChar_cechFlux_eq_zero
+#print axioms IncommensurateCut.NTCarry.realChar_pvResolvent_cechFlux_eq_zero
+#print axioms IncommensurateCut.NTCarry.conjChar_negHeight_eq_transpose
+#print axioms IncommensurateCut.NTCarry.conjChar_zeroHeight_eq_transpose
+#print axioms IncommensurateCut.NTCarry.conjChar_schurHeff_zeroHeight_eq_transpose
+#print axioms IncommensurateCut.NTCarry.realChar_sq_nonneg
+#print axioms IncommensurateCut.NTCarry.qrStar_sub_nqr_fourier_eq_mod5
+#print axioms IncommensurateCut.NTCarry.qrStar_sub_nqr_fourier_eq
+#print axioms IncommensurateCut.NTCarry.qrStar_sub_nqr_fourier_exp
+#print axioms IncommensurateCut.NTCarry.progression_no_unit_add_step
+#print axioms IncommensurateCut.NTCarry.progression_mult_iff_one_mod
+
 def main : IO Unit :=
-  IO.println "Verified all 166 theorems across 20 Lean 4 modules (0 sorry, 0 custom axioms)."
+  IO.println "Verified all 181 theorems across 21 Lean 4 modules (0 sorry, 0 custom axioms)."

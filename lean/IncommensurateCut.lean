@@ -1,4 +1,4 @@
--- Root library aggregating all 17 zero-sorry Lean 4 formalization modules across Parts I-IV.
+-- Root library aggregating all 21 zero-sorry Lean 4 formalization modules across Parts I-IV and NT Conjectures 1-6.
 
 -- Part I: Spectral Rigidity, Schur Scar Bound, Cut-Rank Holography & Commensurate Symmetry
 import IncommensurateCut.ArithmeticResolvent
@@ -25,7 +25,8 @@ import IncommensurateCut.Conjecture4.CombinatorialHodge
 import IncommensurateCut.Conjecture4.ChiralTriangleFlux
 import IncommensurateCut.Conjecture4.PoleMechanism
 
--- NT Conjectures 1, 2 & 3: Carry-Scrambling, Synthetic Dimension, Parity & Cech-Bianchi Obstruction
+-- NT Conjectures 1, 2, 3 & 6: Carry-Scrambling, Synthetic Dimension, Parity & Dirichlet Cooperon
 import IncommensurateCut.NTCarry.CarryScrambling
 import IncommensurateCut.NTCarry.SyntheticDimension
 import IncommensurateCut.NTCarry.ParityObstruction
+import IncommensurateCut.NTCarry.DirichletCooperon
