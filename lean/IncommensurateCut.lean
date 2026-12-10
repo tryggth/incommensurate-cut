@@ -25,8 +25,10 @@ import IncommensurateCut.Conjecture4.CombinatorialHodge
 import IncommensurateCut.Conjecture4.ChiralTriangleFlux
 import IncommensurateCut.Conjecture4.PoleMechanism
 
--- NT Conjectures 1, 2, 3 & 6: Carry-Scrambling, Synthetic Dimension, Parity & Dirichlet Cooperon
+-- NT Conjectures 1, 2, 3, 6 & Round 5 Corollaries: Carry-Scrambling, Synthetic Dimension, Parity, Dirichlet Cooperon & Bass-Ihara
 import IncommensurateCut.NTCarry.CarryScrambling
 import IncommensurateCut.NTCarry.SyntheticDimension
 import IncommensurateCut.NTCarry.ParityObstruction
 import IncommensurateCut.NTCarry.DirichletCooperon
+import IncommensurateCut.NTCarry.EquipmentCorollaries
+import IncommensurateCut.NTCarry.BassIhara

@@ -1,4 +1,5 @@
 pub mod cooperon;
+pub mod corollaries;
 pub mod graphs;
 pub mod parity;
 pub mod round2;

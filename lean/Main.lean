@@ -231,5 +231,28 @@ permitting ONLY standard Lean foundations `{propext, Classical.choice, Quot.soun
 #print axioms IncommensurateCut.NTCarry.progression_no_unit_add_step
 #print axioms IncommensurateCut.NTCarry.progression_mult_iff_one_mod
 
+-- NT Round 5: NTCarry/EquipmentCorollaries.lean (10 theorems)
+#print axioms IncommensurateCut.NTCarry.cayleyUnitaryZ_eq_mul_inv
+#print axioms IncommensurateCut.NTCarry.cayleyUnitaryZ_unitary
+#print axioms IncommensurateCut.NTCarry.cayleyUnitaryZ_skew_eq_pvResolvent
+#print axioms IncommensurateCut.NTCarry.cayleyUnitaryZ_sym_eq_cauchyKernel
+#print axioms IncommensurateCut.NTCarry.sub_uhp_mul_uhpResolvent
+#print axioms IncommensurateCut.NTCarry.ker_uhpCutSigma_eq_ker_cutGram
+#print axioms IncommensurateCut.NTCarry.finrank_range_uhpCutSigma_eq_cutGram
+#print axioms IncommensurateCut.NTCarry.mu4_gauge_conj_iff_sq_coboundary
+#print axioms IncommensurateCut.NTCarry.singlePole_balanced_cechBianchi_linear
+#print axioms IncommensurateCut.NTCarry.discrete_green_kubo_trace_eq
+
+-- NT Round 5: NTCarry/BassIhara.lean (9 theorems)
+#print axioms IncommensurateCut.NTCarry.dartInv_sq_eq_one
+#print axioms IncommensurateCut.NTCarry.target_mul_dartInv_eq_source
+#print axioms IncommensurateCut.NTCarry.source_mul_conj_eq_deg
+#print axioms IncommensurateCut.NTCarry.target_mul_source_conj_eq_adj
+#print axioms IncommensurateCut.NTCarry.bass_factorization
+#print axioms IncommensurateCut.NTCarry.twisted_bass_ihara_det
+#print axioms IncommensurateCut.NTCarry.sixRegular_joukowski_ramanujan_half
+#print axioms IncommensurateCut.NTCarry.ihara_twoFifths_isUnit
+#print axioms IncommensurateCut.NTCarry.ihara_twoFifths_pencil_isUnit
+
 def main : IO Unit :=
-  IO.println "Verified all 181 theorems across 21 Lean 4 modules (0 sorry, 0 custom axioms)."
+  IO.println "Verified all 200 theorems across 23 Lean 4 modules (0 sorry, 0 custom axioms)."
