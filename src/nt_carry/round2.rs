@@ -773,11 +773,13 @@ pub fn build_k4_4patch_cover(dim: usize) -> Vec<Vec<usize>> {
     patches
 }
 
-/// Single-EVD analyzer computing standard `[15%, 85%]` diagnostics, `[25%, 75%]` core
-/// long-range diagnostics, and optional degree-3 rank-unfolded `Sigma^2(L)` on the core.
-pub fn analyze_operator_with_core(
+fn build_operator_report_from_evd(
     op_name: &str,
-    mat: MatRef<'_, c64>,
+    dim: usize,
+    evals_raw: &[f64],
+    vecs_ref: MatRef<'_, c64>,
+    evd_rel_residual: f64,
+    evd_ortho_err: f64,
     rk_bench: &[RkBenchmarkPoint],
     with_unfolded_sigma2: bool,
 ) -> (
@@ -785,21 +787,7 @@ pub fn analyze_operator_with_core(
     CoreLongRangeReport,
     Option<UnfoldedSigma2Report>,
 ) {
-    let dim = mat.nrows();
-    assert_eq!(dim, mat.ncols(), "Operator {op_name} must be square");
-    let evd = mat
-        .self_adjoint_eigen(Side::Lower)
-        .expect("Hermitian EVD failed");
-    let s_col = evd.S().column_vector();
-    let evals_raw: Vec<f64> = (0..dim).map(|i| s_col[i].re).collect();
-
-    let (evd_rel_residual, evd_ortho_err) = verify_evd_c64(mat, evd.U(), &evals_raw);
-    assert!(
-        evd_rel_residual < 1e-9 && evd_ortho_err < 1e-9,
-        "EVD verification failed for {op_name}: res={evd_rel_residual:.3e}, ortho={evd_ortho_err:.3e}"
-    );
-
-    let mut evals_sorted = evals_raw.clone();
+    let mut evals_sorted = evals_raw.to_vec();
     evals_sorted.sort_by(|a, b| a.total_cmp(b));
 
     let (gap_filt, _) = compute_gap_ratio_stats(&evals_sorted, true);
@@ -825,7 +813,7 @@ pub fn analyze_operator_with_core(
 
     let (i2_tilde_mean, i2_tilde_se, ipr_raw_mean, ds_tilde_mean, ks_goe, ks_gue, q_t_mean) =
         if gap_filt.d_active >= 4 {
-            let es = compute_eigenvector_stats_c64(&evals_raw, evd.U(), true, false, false);
+            let es = compute_eigenvector_stats_c64(evals_raw, vecs_ref, true, false, false);
             (
                 Some(es.i2_tilde_mean),
                 Some(es.i2_tilde_se_jack),
@@ -838,7 +826,6 @@ pub fn analyze_operator_with_core(
         } else {
             (None, None, None, None, None, None, None)
         };
-    drop(evd);
 
     let spec = OperatorSpectralReport {
         operator: op_name.to_string(),
@@ -878,7 +865,66 @@ pub fn analyze_operator_with_core(
     (spec, core, unfolded)
 }
 
-fn verified_evd_from_dense_c64(mat: MatRef<'_, c64>) -> VerifiedHermitianEvd {
+/// Analyze an already-verified Hermitian EVD without performing a second dense diagonalization.
+pub fn analyze_verified_evd_with_core(
+    op_name: &str,
+    evd: &VerifiedHermitianEvd,
+    rk_bench: &[RkBenchmarkPoint],
+) -> (OperatorSpectralReport, CoreLongRangeReport) {
+    let (spec, core, _) = build_operator_report_from_evd(
+        op_name,
+        evd.dim,
+        &evd.evals,
+        evd.vecs.as_ref(),
+        evd.recon_res,
+        evd.ortho_err,
+        rk_bench,
+        false,
+    );
+    (spec, core)
+}
+
+/// Single-EVD analyzer computing standard `[15%, 85%]` diagnostics, `[25%, 75%]` core
+/// long-range diagnostics, and optional degree-3 rank-unfolded `Sigma^2(L)` on the core.
+pub fn analyze_operator_with_core(
+    op_name: &str,
+    mat: MatRef<'_, c64>,
+    rk_bench: &[RkBenchmarkPoint],
+    with_unfolded_sigma2: bool,
+) -> (
+    OperatorSpectralReport,
+    CoreLongRangeReport,
+    Option<UnfoldedSigma2Report>,
+) {
+    let dim = mat.nrows();
+    assert_eq!(dim, mat.ncols(), "Operator {op_name} must be square");
+    let evd = mat
+        .self_adjoint_eigen(Side::Lower)
+        .expect("Hermitian EVD failed");
+    let s_col = evd.S().column_vector();
+    let evals_raw: Vec<f64> = (0..dim).map(|i| s_col[i].re).collect();
+
+    let (evd_rel_residual, evd_ortho_err) = verify_evd_c64(mat, evd.U(), &evals_raw);
+    assert!(
+        evd_rel_residual < 1e-9 && evd_ortho_err < 1e-9,
+        "EVD verification failed for {op_name}: res={evd_rel_residual:.3e}, ortho={evd_ortho_err:.3e}"
+    );
+
+    let out = build_operator_report_from_evd(
+        op_name,
+        dim,
+        &evals_raw,
+        evd.U(),
+        evd_rel_residual,
+        evd_ortho_err,
+        rk_bench,
+        with_unfolded_sigma2,
+    );
+    drop(evd);
+    out
+}
+
+pub fn verified_evd_from_dense_c64(mat: MatRef<'_, c64>) -> VerifiedHermitianEvd {
     let dim = mat.nrows();
     assert_eq!(dim, mat.ncols());
     let evd = mat

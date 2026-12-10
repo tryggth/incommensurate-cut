@@ -1,4 +1,5 @@
 pub mod graphs;
+pub mod parity;
 pub mod round2;
 pub mod sparse_schur;
 pub mod u1024;

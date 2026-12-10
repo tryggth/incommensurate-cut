@@ -195,5 +195,24 @@ permitting ONLY standard Lean foundations `{propext, Classical.choice, Quot.soun
 #print axioms IncommensurateCut.NTCarry.card_twoPrime_extBoundary_eq_add_one
 #print axioms IncommensurateCut.NTCarry.carryDefect_inj_dropPrime
 
+-- NT Conjecture 3: NTCarry/ParityObstruction.lean (17 theorems)
+#print axioms IncommensurateCut.NTCarry.allRank_oneBody_cechFlux_eq_zero
+#print axioms IncommensurateCut.NTCarry.allRank_pairCluster_trace_eq
+#print axioms IncommensurateCut.NTCarry.cechFlux_eq_pairCluster_add_threeBody
+#print axioms IncommensurateCut.NTCarry.allRank_uniform_pairCluster_is_exact
+#print axioms IncommensurateCut.NTCarry.allRank_uniform_pairCluster_bianchi_eq_zero
+#print axioms IncommensurateCut.NTCarry.rankTwo_cechFlux_eq_det3
+#print axioms IncommensurateCut.NTCarry.rankTwo_cechBianchi_eq_det4
+#print axioms IncommensurateCut.NTCarry.rankTwo_balancedNorm_cechBianchi_eq_zero
+#print axioms IncommensurateCut.NTCarry.liouvilleDiag_sq_eq_one
+#print axioms IncommensurateCut.NTCarry.liouvilleDiag_isHermitian
+#print axioms IncommensurateCut.NTCarry.multStep_anticommutes_liouville
+#print axioms IncommensurateCut.NTCarry.equalParity_commutes_liouville
+#print axioms IncommensurateCut.NTCarry.pvResolvent_zero_anticommutes
+#print axioms IncommensurateCut.NTCarry.parityTwin_pvZero_bilinear_eq_and_flux_neg
+#print axioms IncommensurateCut.NTCarry.bipartite_pvZero_cechFlux_eq_zero
+#print axioms IncommensurateCut.NTCarry.arithTriangle_234_witness
+#print axioms IncommensurateCut.NTCarry.divisibilityNerve_reducedEuler_eq_mertens
+
 def main : IO Unit :=
-  IO.println "Verified all 149 theorems across 19 Lean 4 modules (0 sorry, 0 custom axioms)."
+  IO.println "Verified all 166 theorems across 20 Lean 4 modules (0 sorry, 0 custom axioms)."

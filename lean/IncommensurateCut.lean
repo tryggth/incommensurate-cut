@@ -25,6 +25,7 @@ import IncommensurateCut.Conjecture4.CombinatorialHodge
 import IncommensurateCut.Conjecture4.ChiralTriangleFlux
 import IncommensurateCut.Conjecture4.PoleMechanism
 
--- NT Conjectures 1 & 2: Carry-Scrambling, Multiplicative Gauge Triviality, Synthetic Dimension & {2,3} Witnesses
+-- NT Conjectures 1, 2 & 3: Carry-Scrambling, Synthetic Dimension, Parity & Cech-Bianchi Obstruction
 import IncommensurateCut.NTCarry.CarryScrambling
 import IncommensurateCut.NTCarry.SyntheticDimension
+import IncommensurateCut.NTCarry.ParityObstruction
