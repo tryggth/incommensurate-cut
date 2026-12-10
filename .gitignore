@@ -1,5 +1,6 @@
 /target/
 /lean/.lake/
+/history/
 *.aux
 *.log
 *.out

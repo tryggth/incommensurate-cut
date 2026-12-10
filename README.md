@@ -3,7 +3,7 @@
 **GUE Universality, $`\mathbb{Q}(i)`$ Hydrodynamics, Deterministic ETH, 2-Hodge Curvature, Arithmetic Prime-Carry Complexes, and the Traced Cut-Connection Equipment $`\mathcal{E}_{\mathrm{Cut}}`$**
 
 **Author:** Jim Walters *(Independent Researcher, Port Townsend, Washington)*  
-**Artifacts:** 55-page Archival Monograph · 3-page Overview Essay · 18 Zero-PRNG Rust Binaries · 45 Integration Tests (9 Suites) · 215 Zero-`sorry` Lean 4 Theorems (24 Modules) · 20 Vector PDF Figures · 72 Bit-Deterministic Datasets (`18` JSON + `54` RFC-4180 CSV)
+**Artifacts:** 55-page Archival Monograph · 3-page Overview Essay · 31-page Backstory Chronicle · 18 Zero-PRNG Rust Binaries · 45 Integration Tests (9 Suites) · 215 Zero-`sorry` Lean 4 Theorems (24 Modules) · 20 Vector PDF Figures · 72 Bit-Deterministic Datasets (`18` JSON + `54` RFC-4180 CSV)
 
 ---
 
@@ -11,6 +11,7 @@
 
 - **[Read the Full Technical Monograph (`monograph_master.pdf`, 55 pp.)](monograph_master.pdf)** — Complete three-movement, six-part Bookend Hourglass archival monograph (29 tables, 20 vector figures, 57 references).
 - **[Read the Accessible Overview & Broader Project Map (`docs/theory_building_overview.pdf`, 3 pp.)](docs/theory_building_overview.pdf)** *(also available in [Markdown](docs/theory_building_overview.md))* — Narrative overview of the Bookend Hourglass release, `NT-Rounds 1–5` falsifications and closures, AI-assisted *theory building* methodology, and candid status map of the five-project research constellation.
+- **[Read the Unabridged Backstory of the Paper (`docs/the_story_of_the_paper.pdf`, 31 pp.)](docs/the_story_of_the_paper.pdf)** *(also available in [Markdown](docs/the_story_of_the_paper.md))* — Complete true eight-day chronicle (December 3–10, 2026) of every conjecture, falsified dead end, red-team catch, prime-carry surprise, and refactoring behind `v5.0.0`, written without heavy technical machinery.
 
 ---
 
@@ -56,7 +57,7 @@ To keep the mathematical scope unambiguous (Monograph §22.3):
 
 ```bash
 # 1. Fresh clone (downloads precompiled Mathlib .olean cache if lean/.lake is absent,
-#    then verifies 123 SHA256SUMS.txt digests, 45 Rust integration tests with -D warnings,
+#    then verifies 126 SHA256SUMS.txt digests, 45 Rust integration tests with -D warnings,
 #    215 Lean 4 theorems via lake exe verify_theorems, and all 72 results/ files):
 ./scripts/verify_all.sh
 
@@ -100,6 +101,10 @@ for p in 1 2 3; do pdflatex -interaction=nonstopmode monograph_master.tex; done
 │   ├── theory_building_overview.pdf  # 3-page accessible narrative & 5-project map (v5.0.0)
 │   ├── theory_building_overview.tex  # Palatino LaTeX source for overview essay
 │   ├── theory_building_overview.md   # Markdown version of overview essay
+│   ├── the_story_of_the_paper.pdf    # 31-page unabridged 8-day backstory chronicle (Draft 1)
+│   ├── the_story_of_the_paper.tex    # Palatino LaTeX source for backstory chronicle
+│   ├── the_story_of_the_paper.md     # Markdown version of backstory chronicle
+│   ├── BACKSTORY_RATIONALE_HOLES.md  # 24-question author rationale-hole ledger for Draft 2
 │   └── audit_trail/                  # NT-Round 1–5 reports, V5_BUILD_MANIFEST.md, v4_monograph/ archive
 ├── src/
 │   ├── lib.rs                        # Unified Cargo library (core + part1..part4 + nt_carry)
@@ -125,7 +130,7 @@ for p in 1 2 3; do pdflatex -interaction=nonstopmode monograph_master.tex; done
 │   ├── verify_all.sh                 # Cross-platform verification gate (Linux & macOS)
 │   ├── requirements.txt              # numpy>=1.24, matplotlib>=3.7
 │   └── build_*figures.py             # 6 portable, repo-relative matplotlib figure builders
-├── SHA256SUMS.txt                    # Cryptographic manifest of 123 release files (LC_ALL=C sorted)
+├── SHA256SUMS.txt                    # Cryptographic manifest of 126 release files (LC_ALL=C sorted)
 ├── CITATION.cff                      # CFF 1.2.0 citation metadata (v5.0.0)
 ├── .zenodo.json                      # Zenodo archival release metadata (v5.0.0)
 ├── LICENSE                           # Dual-license summary
