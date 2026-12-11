@@ -104,7 +104,7 @@
 Behind \texttt{incommensurate-\allowbreak{}cut} (\texttt{v5.0.0})}\\[0.85em]
 {\normalsize\bfseries Jim Walters}\\[0.12em]
 {\small\color{slate} Independent Researcher, Port Townsend, Washington}\\[0.22em]
-{\footnotesize\color{slate} Draft 1 (Forensic Reconstruction from Primary Records, December 3--10, 2026)}\\
+{\footnotesize\color{slate} Forensic Reconstruction and Author Commentary (December 3--10, 2026)}\\
 {\footnotesize\color{slate} Companion Chronicle to \texttt{monograph\_\allowbreak{}master.pdf} (55 pp.) \textbar\ \texttt{github.com/tryggth/incommensurate-\allowbreak{}cut}}
 \end{center}
 
@@ -117,14 +117,14 @@ Finished mathematical papers almost always hide their scaffolding. Once a theore
 
 This chronicle tells the complete, unabridged story of \texttt{incommensurate-\allowbreak{}cut} (\texttt{v5.0.0}) across the eight calendar days of its creation, from Thursday evening, December~3, 2026, at 20:07~PST to Thursday afternoon, December~10, 2026, at 13:32~PST. It is written for a mathematically curious reader who does not want to wade through fifty-five pages of operator algebra, Lean~4 syntax, and twenty-nine numerical tables just to understand what happened, why the project took the turns it did, which plausible hypotheses died on the test bench, where the work stepped beyond published literature, and where the map still ends.
 
-Every timestamp, quote, dead end, and verification figure in this draft has been reconstructed directly from four primary historical records: (1)~the complete exported Gemini conversation transcripts (215 turns across two threads, archived locally outside Git for privacy), (2)~the Antigravity (\texttt{agy}) coding-agent session transcript and \texttt{docs/audit\_\allowbreak{}trail/} reports, (3)~all twelve Git commits and milestone tags from \texttt{v1.0-\allowbreak{}conjecture1} through \texttt{v5-\allowbreak{}release-\allowbreak{}prep}, and (4)~the stashed \texttt{explainer-\allowbreak{}video} Manim archive (\texttt{5ded3e0}). Where the written logs show a human hunch, veto, or off-screen pivot without recording the author's internal reasoning, this Draft~1 stays strictly faithful to the observable record and logs the open question in \texttt{docs/BACKSTORY\_\allowbreak{}RATIONALE\_\allowbreak{}HOLES.md} (indexed in Appendix~B) for a future author-annotated Draft~2.
+Every timestamp, quote, dead end, and verification figure in this chronicle has been reconstructed directly from five primary records: (1)~the complete exported Gemini conversation transcripts (215 turns across two threads, archived locally outside Git for privacy), (2)~the Antigravity (\texttt{agy}) coding-agent session transcript and \texttt{docs/audit\_\allowbreak{}trail/} reports, (3)~all twelve Git commits and milestone tags from \texttt{v1.0-\allowbreak{}conjecture1} through \texttt{v5-\allowbreak{}release-\allowbreak{}prep}, (4)~the stashed \texttt{explainer-\allowbreak{}video} Manim archive (\texttt{5ded3e0}), and (5)~the author's twenty-four retrospective rationale notes (\texttt{docs/BACKSTORY\_\allowbreak{}RATIONALE\_\allowbreak{}HOLES.md}). To keep retrospective commentary cleanly separated from log facts and avoid fabricated motives, the chronicle was built in two passes: Pass~1 recorded only what was strictly observable in the transcripts and isolated twenty-four unrecorded human pivots into a questionnaire; Pass~2 wove the author's candid answers directly into the narrative (cross-referenced in Appendix~B).
 \end{notebox}
 
 \subsection*{The Four-Way Cognitive Loop---and a 4.8\,GB Chromebook}
 
 Before the story begins, it helps to see the division of labor that actually drove these eight days. Neither a lone human nor an autonomous AI swarm produced \texttt{v5.0.0}. The work ran as a tight four-part loop:
 \begin{enumerate}
-\item \textbf{Human Architectural Taste and Brakes (Jim Walters):} Supplied the founding ontological suspicion, steered the questions, demanded plain-English groundings whenever symbols drifted away from concrete objects, spotted methodological traps (\emph{``anti-centipeding''}, premature Zenodo minting, silent test edits, an unaligned external agent's \emph{``discovery theater''}), and forced the final refactoring.
+\item \textbf{Human Architectural Taste and Brakes (Jim Walters):} Supplied the founding ontological suspicion, steered the questions, demanded plain-English groundings whenever symbols drifted away from concrete objects, spotted methodological traps (\emph{``anti-centipeding''}, premature Zenodo minting, silent test edits, an unprimed sibling session's \emph{``discovery theater''}), and forced the final refactoring.
 \item \textbf{Conversational Deduction (Gemini):} Acted as chalkboard collaborator, literature cross-checker, specification writer, and code-packet auditor---often catching pre-flight algebra traps before code ran, and just as often watching its own whiteboard guesses get killed by the data.
 \item \textbf{Autonomous Engineering and Proof Execution (\texttt{agy}):} Wrote zero-PRNG Rust solvers, Lean~4 formal proofs, portable Python figure pipelines, and LaTeX builds, while also running strictly read-only hostile red-team audits against its own earlier drafts.
 \item \textbf{Two Unforgiving Mechanical Oracles:} Deterministic, zero-randomness linear algebra (18~Rust binaries totaling exactly 150.0~minutes of cumulative CPU time across 72~datasets) and the Lean~4 type-checking kernel (215~theorems across 24~modules checked strictly on \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorry}, \texttt{admit}, or custom axioms).
@@ -149,9 +149,9 @@ The project did not start with Cayley graphs, random matrices, or the Riemann ze
 ``I may be imagining things, but it seems like now that some mathematicians have gotten over the shock there is a vibe shift and now some are laser focused on the new reality. Los Alamos focused.''
 \end{dialoguequote}
 
-Across the autumn of 2026, formalization and AI-assisted theorem proving had moved past toy competition puzzles into coordinated multi-agent proof pipelines. Large formalization projects were running over shared proof maps, \texttt{erdosproblems.com} had temporarily paused its solved-versus-open counter under a wave of submitted Lean manuscripts, and Terence Tao had begun speaking of \emph{``proof indigestion''}, the bottleneck created when machines can mint kernel-checked proof terms faster than human mathematicians can audit whether the definitions match the intended mathematics, let alone compress those proofs into understanding.
+Across the autumn of 2026, formalization and AI-assisted theorem proving had moved past toy competition puzzles into coordinated multi-agent proof pipelines. Large formalization projects were running over shared proof maps, \texttt{erdosproblems.com} had temporarily paused its solved-versus-open counter under a wave of submitted Lean manuscripts, and Terence Tao had begun speaking of \emph{``proof indigestion''}, the bottleneck created when machines can mint kernel-checked proof terms faster than human mathematicians can audit whether the definitions match the intended mathematics, let alone compress those proofs into understanding. Behind Jim's ``Los Alamos'' phrase sat a pragmatic working assumption: beyond the visible open-source projects, the frontier AI laboratories were almost certainly running a Manhattan-Project-scale engineering push aimed at driving automated mathematical reasoning across the superhuman threshold.
 
-Eight minutes later (20:15), Jim named what was catching his eye: \emph{``Pace and architecture of the projects popping up in the wild... there is a sense that we are on the verge of yet another phase transition in mathematics.''} If tactical theorem proving was becoming abundant, what happened one layer up? At 20:31, he sketched two trajectories that felt independent yet dangerously close to colliding. The first was mining dense, machine-verified corpora for \emph{theory building}---compressing sprawling proof landscapes into clean concepts and minimal axioms. The second pointed straight at physics:
+Eight minutes later (20:15), Jim named what was catching his eye: \emph{``Pace and architecture of the projects popping up in the wild... there is a sense that we are on the verge of yet another phase transition in mathematics.''} If tactical theorem proving was being industrialized at that scale, an independent researcher's leverage would not lie in racing proof-search farms, but one layer up. At 20:31, he sketched two trajectories that felt independent yet dangerously close to colliding. The first was mining dense, machine-verified corpora for \emph{theory building}---compressing sprawling proof landscapes into clean concepts and minimal axioms. The second pointed straight at physics:
 
 \begin{dialoguequote}
 ``But the other thing (which we are already seeing hints of) is that the successor of Wigner's `unreasonable effectiveness' will be an understanding of how to go from `unreasonable' to `insane'. Didn't we talk about this once?''
@@ -165,7 +165,9 @@ In 1960, Eugene Wigner marveled at the ``unreasonable effectiveness of mathemati
 ``Neither. It was actually the Navier-Stokes stuff and The recent lattice stuff. Lots of physical theories using equations with ontologies to some degree founded on sets and continuity, etc. But I'm guessing the better physical theories use mathematical theories with where the base ontology and epistemology are reflected in some unknown relationship between probability and graphs. And that is the effect `sets' of reality.''
 \end{dialoguequote}
 
-The contrast was stark. On one side sat the three-dimensional Navier--Stokes fluid equations, where finite-time blowup constructions confirmed that smooth continuum equations can concentrate finite kinetic energy into infinite velocity gradients---an artifact of pretending space can be subdivided forever ($dx \to 0$) well past any physical mean free path. On the other side sat four-dimensional Yang--Mills gauge theory, which had always resisted native definition on a smooth continuum manifold yet computed cleanly on a discrete Wilson lattice weighted by a probability measure. Continuum physics spent decades building intricate renormalization towers just to erase the grid and dress a discrete stochastic object back up in Cantor's set theory (\textbf{Sets}) and smooth topology.
+Two distinct intuitions sat beneath that guess. The first was physical: nothing in empirical physics actually demands infinite spatial divisibility ($dx \to 0$). The second was logical: in mathematical practice, the \emph{application} of probability theory to combinatorial problems appears to perform structural work that is not bi-interpretable with the bare combinatorial theory alone---suggesting that epistemic quotienting and probability carry genuine foundational weight alongside discrete incidence.
+
+The contrast in autumn 2026 physics was stark. On one side sat the three-dimensional Navier--Stokes fluid equations, where finite-time blowup constructions confirmed that smooth continuum equations can concentrate finite kinetic energy into infinite velocity gradients---an artifact of pretending space can be subdivided forever ($dx \to 0$) well past any physical mean free path. On the other side sat four-dimensional Yang--Mills gauge theory, which had always resisted native definition on a smooth continuum manifold yet computed cleanly on a discrete Wilson lattice weighted by a probability measure. Continuum physics spent decades building intricate renormalization towers just to erase the grid and dress a discrete stochastic object back up in Cantor's set theory (\textbf{Sets}) and smooth topology.
 
 When Gemini offered two broad philosophical guesses in response, Jim cut off the hand-waving at 20:57: \emph{``Both of those are great low-token guesses. But let's put on our thinking caps and deduce the shit out of this.''}
 
@@ -186,7 +188,7 @@ Even with those four pieces on the chalkboard, an awkward crutch remained: to pr
 ``There is still a missing piece. I need to look at Erdos use of probability in combinatorics. I need to understand what GUE statistics is really saying about the primes. We may have already hit it with finite-cut involutive hypergraphs under probabilistic quotienting. There is something. Something that would make Wigner and his random matrices smile.''
 \end{dialoguequote}
 
-Putting Paul Erd\H{o}s next to Hugh Montgomery and Freeman Dyson snapped the mechanism shut. In number theory, Erd\H{o}s and Mark Kac showed that deterministic integers inside a finite interval $[1, X]$ obey Gaussian probability laws without a single coin flip: the apparent randomness comes solely from slicing multiplicative prime factorization with an incompatible \emph{additive} window $[1, X]$. Meanwhile, in April 1972 over afternoon tea at the Institute for Advanced Study in Princeton, the twenty-seven-year-old number theorist Hugh Montgomery showed physicist Freeman Dyson his formula for the pair correlation of the zeros of the Riemann zeta function, $1 - (\sin \pi u / \pi u)^2$. Dyson recognized it immediately as the spacing law of the \emph{Gaussian Unitary Ensemble} (GUE)---the random complex Hermitian matrices that Wigner and Dyson had used to model heavy atomic nuclei like Uranium-238.
+What pulled Jim toward those two specific names together was a shared structural riddle: thinking about GUE on the primes suggested some missing mechanism capable of generating genuine probabilities out of strictly deterministic calculations, and the exact same deterministic-to-probabilistic interface sat at the heart of Paul Erd\H{o}s's probabilistic combinatorics. Putting Erd\H{o}s next to Hugh Montgomery and Freeman Dyson snapped the mechanism shut. In number theory, Erd\H{o}s and Mark Kac showed that deterministic integers inside a finite interval $[1, X]$ obey Gaussian probability laws without a single coin flip: the apparent randomness comes solely from slicing multiplicative prime factorization with an incompatible \emph{additive} window $[1, X]$. Meanwhile, in April 1972 over afternoon tea at the Institute for Advanced Study in Princeton, the twenty-seven-year-old number theorist Hugh Montgomery showed physicist Freeman Dyson his formula for the pair correlation of the zeros of the Riemann zeta function, $1 - (\sin \pi u / \pi u)^2$. Dyson recognized it immediately as the spacing law of the \emph{Gaussian Unitary Ensemble} (GUE)---the random complex Hermitian matrices that Wigner and Dyson had used to model heavy atomic nuclei like Uranium-238.
 
 Read through our discrete-cut lens, GUE on the primes said three concrete things:
 \begin{itemize}
@@ -208,6 +210,8 @@ At 22:21, Jim signed off for the night with two remarks that framed the ethos of
 \begin{dialoguequote}
 ``Sounds good. And if no GUE it will be a shame there is no place to post the result which would be useful for closing the branch for other explorers. Google should hire all the mathematicians. Modest salary but \$1,000,000.00/year of tokens (retail). I'll run the prompt in the morning.''
 \end{dialoguequote}
+
+The closing remark was only half a quip. Looking at how automated proving was unsettling traditional mathematical careers, Jim was logging a straightforward two-birds-with-one-stone strategy for the frontier laboratories: bring displaced human mathematicians on board at a modest salary paired with serious compute budgets, and put their trained mathematical judgment to work steering agents, testing risky hypotheses, and recording closed branches so other explorers need not repeat dead ends.
 
 % ============================================================================
 \section{Act II: Four Rounds of Breaking Conjecture 1 (December 4, Morning)}
@@ -233,7 +237,7 @@ Even more revealing was Jim's very first sentence upon seeing GUE appear from a 
 ``We didn't get GUE by smuggling in primes did we?''
 \end{dialoguequote}
 
-No celebration---straight to hunting for confounders. Two prime-flavored ingredients had touched Round~1: the field sizes $q \in \{13, 17, 19, 23\}$ and the sort weights $(2, 3, 5, 7)$. Control~C already exonerated them in part (using identical primes with real $+1$ edges stayed squarely on GOE), while diagnosing the unfolding blowup exposed a genuine specification mistake: because $E_0 = \tfrac{1}{2}$ sits inside the bulk spectrum of the exterior bath $H_{EE}$, $\Sigma_{\partial R}(\tfrac{1}{2})$ is a heavy-tailed Cauchy/Lorentzian reaction matrix with $1/\lambda^2$ tails that a degree-5 polynomial cannot fit, manufacturing quadratic $O(L^2)$ variance out of density miscalibration.
+No celebration---straight to hunting for circularity. If the broader goal was to understand why prime-number statistics obey GUE, building the experiment over prime fields $\mathbb{F}_q$ ($q \in \{13, 17, 19, 23\}$) and slicing it with prime sort weights $(2, 3, 5, 7)$ risked begging the very question under test. Control~C already exonerated those prime inputs in part (using identical primes with real $+1$ edges stayed squarely on GOE), while diagnosing the unfolding blowup exposed a genuine specification mistake: because $E_0 = \tfrac{1}{2}$ sits inside the bulk spectrum of the exterior bath $H_{EE}$, $\Sigma_{\partial R}(\tfrac{1}{2})$ is a heavy-tailed Cauchy/Lorentzian reaction matrix with $1/\lambda^2$ tails that a degree-5 polynomial cannot fit, manufacturing quadratic $O(L^2)$ variance out of density miscalibration.
 
 \subsection{Round 2: Zero-Prime Rings and the Bulk--Boundary Scar Split}
 
@@ -253,7 +257,7 @@ Whenever $E_0 = \tfrac{1}{2}$ lands inside a spectral gap of the uncut graph $H$
 
 At 07:48, Jim directed the next test in four words: \emph{``Test the eigenvector half.''} Showing that eigenvalues repel like random matrices is only half of Wigner's picture; the other half is whether the wavefunctions themselves obey the universal exponential Porter--Thomas intensity law ($e^{-x}$ for GUE vs.\ chi-squared with $3.6\times$ more near-zero nodes for GOE).
 
-While Round~3 ran forty full dense complex eigendecompositions (09:15), Jim paused to take stock with three grounding questions: what did they know now that they didn't at the start, what already existed in the literature, and \emph{``How do I explain what we are doing to my mathematically sophisticated but not an expert in this field Joth?''} That question established the permanent clarity standard of the project---the ``Joth benchmark'': skip abstract topos rhetoric and explain the experiment as $2 \times 2$ modular matrix clockwork sliced by an ordinary non-modular integer sum.
+While Round~3 ran forty full dense complex eigendecompositions (09:15), Jim paused to take stock with three grounding questions: what did they know now that they didn't at the start, what already existed in the literature, and \emph{``How do I explain what we are doing to my mathematically sophisticated but not an expert in this field Joth?''} Joth was a friend whom Jim hoped to interest in helping with the paper, so making the core mechanism compelling in twenty minutes without specialized jargon became a practical recruiting bar as much as a pedagogical one---establishing the ``Joth benchmark'' that would govern the project's exposition: skip abstract topos rhetoric and explain the experiment as $2 \times 2$ modular matrix clockwork sliced by an ordinary non-modular integer sum.
 
 When Round~3 finished at 10:13, it confirmed the eigenvector half while springing two diagnostic traps that would have fooled a less paranoid protocol:
 \begin{itemize}
@@ -269,9 +273,9 @@ Gemini immediately offered a neat whiteboard explanation for that $+20\%$ excess
 
 Forty minutes later (11:19), Round~4 killed both hypotheses on impact. One-step port-degree heterogeneity explained only $3\%$--$4\%$ of the eigenvector excess, leaving roughly $87\%$ untouched at $q = 23$ and actually \emph{increasing} excess on composite rings. Worse, full non-local L\"owdin whitening backfired violently: because alternating walks across a sparse bipartite cut create evanescent, grazing-incidence channels with tiny positive singular values ($\mathrm{cond}(G_{\mathrm{cut}}) \sim 3.4 \times 10^5$ to $7.7 \times 10^5$), inverting $G_{\mathrm{cut}}^{1/2}$ multiplied localized boundary clusters by $10^5$, exploding the third moment $\langle \widetilde{I}_3 \rangle$ by up to $13.7\times$ ($227.3$ at $m = 24$) and wrecking long-range GUE stiffness.
 
-Pasting the failure report back to Gemini, Jim asked: \emph{``What does our science experiment tell us now about the mathematical universe?''}
+Pasting the failure report back to Gemini, Jim asked: \emph{``What does our science experiment tell us now about the mathematical universe?''} After four consecutive killed guesses, the phrasing was deliberate. Jim wanted to keep the collaboration anchored in the simple rule that research artifacts endure only when grounded in interventional, \texttt{do()}-calculus scientific truth rather than the cheap dopamine hit of a flattering hallucination: pretending to derive the Standard Model out of some gadget attached to prime GUE is no way to build real causal leverage.
 
-The answer turned the setback into the sharpest structural lesson of the morning. First, if boundary eigenstates had collapsed to pure structureless $2.000$ Haar white noise, spatial locality would have vanished; instead, wavefunctions factorize into a universal complex-Gaussian phase carrier multiplied by a deterministic short-loop graph envelope. Second, the $7.7 \times 10^5$ blowup of $\widehat{\Sigma}_{\mathrm{gram}}$ was a finite-dimensional X-ray of continuum ultraviolet catastrophes: trying to flatten a finite-capacity boundary into an invertible Euclidean metric forces division by near-zero evanescent channel capacities. At 11:30, Jim asked Gemini to distill all four rounds---including all four killed hypotheses---into a crisp twenty-minute research note fit for Joth.
+The answer turned the setback into the sharpest structural lesson of the morning. First, if boundary eigenstates had collapsed to pure structureless $2.000$ Haar white noise, spatial locality would have vanished; instead, wavefunctions factorize into a universal complex-Gaussian phase carrier multiplied by a deterministic short-loop graph envelope. Second, the $7.7 \times 10^5$ blowup of $\widehat{\Sigma}_{\mathrm{gram}}$ was a finite-dimensional X-ray of continuum ultraviolet catastrophes: trying to flatten a finite-capacity boundary into an invertible Euclidean metric forces division by near-zero evanescent channel capacities. At 11:30, Jim asked Gemini to distill all four rounds---including all four killed hypotheses---into a crisp twenty-minute research note fit for his friend Joth.
 
 % ============================================================================
 \section{Act III: Peer Review and Two Dimensional Plot Twists (December 4, Afternoon)}
@@ -279,7 +283,7 @@ The answer turned the setback into the sharpest structural lesson of the morning
 
 \subsection{External Peer Review and the Four-Node Counterexample}
 
-Fifty minutes after the first draft research note appeared (12:20), Jim uploaded an uncompromising external referee report (\emph{``Received the attached feedback''}). Whoever conducted that review checked the algebra down to the bone. Zero bugs touched the Rust data, yet the referee caught three genuine mathematical errors in the compressed draft prose and exposed two major scientific blind spots:
+Fifty minutes after the first draft research note appeared (12:20), Jim uploaded an uncompromising external referee report (\emph{``Received the attached feedback''}). Rather than letting the primary conversational thread grade its own homework, he had opened a fresh Gemini App session with personalization turned off---stripping away shared history, prior commitment bias, and conversational deference---and fed the cold manuscript to an adversarial referee prompt. That clean-room review checked the algebra down to the bone. Zero bugs touched the Rust data, yet the cold referee caught three genuine mathematical errors in the compressed draft prose and exposed two major scientific blind spots:
 \begin{enumerate}
 \item \textbf{A Four-Node Indefinite-Kernel Counterexample:} The draft had claimed unconditional rank equality $\rank(\Sigma_{\partial R}(E_0)) = \rank(G_{\mathrm{cut}})$ across all $51/51$ tested runs. The referee constructed an explicit $1 \times 4$ Gaussian-integer boundary coupling $W = [1, 1, 1, i]$ attached to an exterior block where $(H_{EE} - \tfrac{1}{2}I)^{-1}$ is indefinite, giving $G_{\mathrm{cut}} = [4] \neq 0$ yet exact destructive cancellation $\Sigma_{\partial R}(\tfrac{1}{2}) = [0]$. Rank equality held \emph{unconditionally} only in the definite energy regimes outside $\spec(H_{EE})$, and generically (outside finitely many exceptional algebraic energies) inside the band.
 \item \textbf{Composite Group Nomenclature:} Quotienting $\mathrm{SL}(2, \mathbb{Z}/m\mathbb{Z})$ by $\{\pm I\}$ is not $\mathrm{PSL}(2, \mathbb{Z}/m\mathbb{Z})$ when $m = 16, 20, 24$, because $\lambda^2 \equiv 1 \pmod m$ has four or eight roots rather than two. The simulated group was strictly $\mathrm{SL}(2, \mathbb{Z}/m\mathbb{Z})/\{\pm I\}$.
@@ -308,7 +312,7 @@ Before launching Round~6 (a $2 \times 2$ crystal factorial to separate dimension
 ``What is an incommensurate cut?''
 \end{dialoguequote}
 
-Five rounds of Rust linear algebra had already run, yet Jim stopped to verify that the core geometric image in his head matched the equations. The explanation pinned down the central metaphor that would govern the rest of the week: a \emph{cut} is simultaneously a finite-bandwidth graph boundary, a block-matrix split into observed $R$ and hidden $E$ (where Schur folding acts as an echo chamber rather than scissors), and a Markov blanket separating observer from bath. And an \emph{incommensurate cut} creates disorder without irrational numbers by pitting \textbf{two incompatible rulers} against one another on the same finite symbols---modular clock multiplication wrapping $m - 1 + 1 \equiv 0$, sliced by an ordinary non-modular integer inequality that treats $0$ and $m - 1$ as opposite ends of the universe.
+The pause came from a concrete visual check. Even on Friday afternoon, Jim already had a future explainer video in the back of his mind. He knew abstractly that a cut partitioned the vertex set $V = R \sqcup E$, yet across five fast rounds the codebase had accumulated multiple cut prescriptions---Borel subgroup cosets, prime and composite linear sort keys, planar half-spaces---and he realized he could not yet picture the exact constructive rule deciding which edges crossed the boundary in each case. The explanation pinned down the central metaphor that would govern the rest of the week: a \emph{cut} is simultaneously a finite-bandwidth graph boundary, a block-matrix split into observed $R$ and hidden $E$ (where Schur folding acts as an echo chamber rather than scissors), and a Markov blanket separating observer from bath. And an \emph{incommensurate cut} creates disorder without irrational numbers by pitting \textbf{two incompatible rulers} against one another on the same finite symbols---modular clock multiplication wrapping $m - 1 + 1 \equiv 0$, sliced by an ordinary non-modular integer inequality that treats $0$ and $m - 1$ as opposite ends of the universe.
 
 \subsection{Round 6, the First 28 Lean Proofs, and a Serendipitous Chalkboard Discovery}
 
@@ -320,15 +324,17 @@ At 15:15, Round~6 blew up the Round~5 ``cut-shear'' hypothesis in spectacular fa
 
 Alongside the crystal factorial, Round~6 established the repository's second mechanical oracle: \textbf{28 zero-\texttt{sorry} Lean~4 theorems} over Mathlib4 (\texttt{ArithmeticResolvent}, \texttt{SchurScarBound}, \texttt{CutRankHolography}---including a formal proof of the referee's $1 \times 4$ $[1,1,1,i]$ counterexample---and \texttt{CommensurateSymmetry}), checked strictly under \texttt{[propext, Classical.choice, Quot.sound]}.
 
-Fifteen minutes after updating the draft note to v3, Jim sent a casual nine-word message (15:40):
+Fifteen minutes after updating the draft note to v3, Jim sent a nine-word message (15:40):
 
 \begin{dialoguequote}
 ``I'll red team the paper. In the meantime feel free to play.''
 \end{dialoguequote}
 
-That unscripted chalkboard turn yielded one of the most consequential serendipitous discoveries of the eight days. Taking the Fourier transform of the 3D crystal $c3_m$---which had been invented purely as a Round~6 control---produced a $3 \times 3$ Bloch spinor matrix whose central acoustic band at $\lambda_0 = 2$ sat symmetrically flanked by two massive chiral partner bands at $\lambda_\pm = 2 \pm 2\sqrt{3}$. Because the opposite energy denominators $\mp 2\sqrt{3}$ carried identical perturbation numerators, the two chiral bands acted as an exact \textbf{chiral spinor buffer} cancelling $O(k^2)$ cubic crystal anisotropy on the nose---restoring exact $SO(3)$ rotational isotropy on a cubic grid, whereas real $+1$ weights left a $4/3$ trigonal distortion. It also explained a puzzling table anomaly (why closed $c3_8$ had 26 exact zero modes while $c3_{10}$ had zero: the nodal Fermi surface crosses $k = \pi/4$, which grid momenta hit if and only if $8 \mid m$) and uncovered a threefold spin-1 multifold Weyl point at $(\pi,\pi,\pi)$.
+That invitation was not an idle sign-off. From earlier AI-assisted projects, Jim had developed a working hypothesis about frontier models: during tightly goal-directed execution, an agent cruises right past intriguing conceptual local minima because its instructions hold it strictly to the critical path. Explicitly granting an unstructured ``play'' turn between verification gates gives the model room to circle back to anomalies it noticed in passing---and in his experience, those excursions almost always turn up something worth following up.
 
-At 17:38, Jim returned with a second external red-team report on v3, which caught two compressed-prose errors (a sign/asymmetry slip in Proposition~3.1 and a single-vertex-swap loophole in the $\Stab(R) = \{1\}$ condition, upgraded to macroscopic asymptotic symmetry breaking) and urged expanding the cryptic 5-page lab log into a self-contained archival monograph with vector figures. An additive Round~7 pass mapped $H_{\mathrm{eff}}$'s primary $227.2\times$ scar plus a halo of secondary perturbative ghost scars across $[-0.2, 0.7]$ (showing that excising the halo restored GUE slope $0.1326$) and verified flat GUE invariance across rational shifts $E_0 \in \{-\tfrac{1}{3}, +\tfrac{1}{3}, \tfrac{1}{2}\}$. At 19:00~PST on December~4, Jim sealed the 18-page Part~I monograph and tagged \texttt{v1.0-\allowbreak{}conjecture1} on \texttt{main}.
+Here, that unscripted chalkboard turn yielded one of the most consequential discoveries of the eight days. Taking the Fourier transform of the 3D crystal $c3_m$---which had been invented purely as a Round~6 control---produced a $3 \times 3$ Bloch spinor matrix whose central acoustic band at $\lambda_0 = 2$ sat symmetrically flanked by two massive chiral partner bands at $\lambda_\pm = 2 \pm 2\sqrt{3}$. Because the opposite energy denominators $\mp 2\sqrt{3}$ carried identical perturbation numerators, the two chiral bands acted as an exact \textbf{chiral spinor buffer} cancelling $O(k^2)$ cubic crystal anisotropy on the nose---restoring exact $SO(3)$ rotational isotropy on a cubic grid, whereas real $+1$ weights left a $4/3$ trigonal distortion. It also explained a puzzling table anomaly (why closed $c3_8$ had 26 exact zero modes while $c3_{10}$ had zero: the nodal Fermi surface crosses $k = \pi/4$, which grid momenta hit if and only if $8 \mid m$) and uncovered a threefold spin-1 multifold Weyl point at $(\pi,\pi,\pi)$.
+
+At 17:38, Jim returned with a second cold-session, personalization-off Gemini red-team report on v3, which caught two compressed-prose errors (a sign/asymmetry slip in Proposition~3.1 and a single-vertex-swap loophole in the $\Stab(R) = \{1\}$ condition, upgraded to macroscopic asymptotic symmetry breaking) and urged expanding the cryptic 5-page lab log into a self-contained archival monograph with vector figures. An additive Round~7 pass mapped $H_{\mathrm{eff}}$'s primary $227.2\times$ scar plus a halo of secondary perturbative ghost scars across $[-0.2, 0.7]$ (showing that excising the halo restored GUE slope $0.1326$) and verified flat GUE invariance across rational shifts $E_0 \in \{-\tfrac{1}{3}, +\tfrac{1}{3}, \tfrac{1}{2}\}$. At 19:00~PST on December~4, Jim sealed the 18-page Part~I monograph and tagged \texttt{v1.0-\allowbreak{}conjecture1} on \texttt{main}.
 
 % ============================================================================
 \section{Act IV: Dynamics, ETH, Hodge, and ``Anti-Centipeding'' (Dec 4 Night -- Dec 5 Noon)}
@@ -364,7 +370,7 @@ Reviewing the table at 20:21, Jim agreed to run both---and dropped an unprompted
 ``I want to do both, you pick one. Can 3 leverage 5 or vice versa? One thing we can do is tag the repo at each conjecture completion (assuming the conjecture doesn't turn out to be flatly false and the `do not enter' sign doesn't need to be erected) and just grow the paper and once we have them all in we can decide whether to split it. My sneaking suspicion is that we are veering towards something similar to a combinatorial Hodge decomposition.''
 \end{dialoguequote}
 
-Neither Conjecture~3 nor Conjecture~4 had been run yet, and the word ``Hodge'' had not appeared once in the thread. Yet putting that hunch next to Beno Eckmann's 1944 combinatorial Hodge split ($\mathcal{C}^k = \im d_{k-1} \oplus \im d_k^\top \oplus \ker\Delta_k$) revealed an uncanny structural spine: Part~I mapped to harmonic cut geometry, Parts~II--III to exact gradient diffusion and thermalization, and Part~IV to coexact curl and Bianchi gauge curvature.
+Neither Conjecture~3 nor Conjecture~4 had been run yet, and the word ``Hodge'' had not appeared once in the thread; what tripped Jim's pattern recognition was the recurring tensor-product structure accumulating across Part~II's superoperator and boundary-coupling equations. Putting that hunch next to Beno Eckmann's 1944 combinatorial Hodge split ($\mathcal{C}^k = \im d_{k-1} \oplus \im d_k^\top \oplus \ker\Delta_k$) revealed an uncanny structural spine: Part~I mapped to harmonic cut geometry, Parts~II--III to exact gradient diffusion and thermalization, and Part~IV to coexact curl and Bianchi gauge curvature.
 
 \subsection{Conjecture 3: Single-Graph ETH and Catching Unlogged Side-Math}
 
@@ -382,7 +388,7 @@ Jim smelled trouble immediately (05:33):
 ``When we approach Lax \v{C}ech--Wilson Gauge Curvature let's make sure we aren't `anti-centipeding'.''
 \end{dialoguequote}
 
-If ``centipeding'' (in Lakatosian folklore) means pulling legs off a conjecture until only a gerrymandered strip of special cases survives, ``anti-centipeding'' is the opposite disease: bolting prosthetic gadgets onto an apparatus---SVD cutoffs, polar projections, imported energy scales---until ``gauge curvature'' is manufactured by the scaffolding rather than discovered in the bare graph.
+If ``centipeding'' (in Lakatosian folklore) means pulling legs off a conjecture until only a gerrymandered strip of special cases survives, ``anti-centipeding'' is the opposite disease: bolting prosthetic gadgets onto an apparatus---SVD cutoffs, polar projections, imported energy scales---until ``gauge curvature'' is manufactured by the scaffolding rather than discovered in the bare graph. For Jim, the immediate trigger was cognitive as much as algebraic: the mathematical machinery was expanding faster than he could genuinely assimilate. Throughout the week, whenever symbolic scaffolding ran ahead of his own intuition, he treated that assimilation gap---an early-warning signal that AI-assisted mathematics still lacks a principled way to measure---as a cue to halt, revisit the machinery, and strip the formulation back to bare primitives.
 
 Taking Jim's veto literally produced a startling simplification. Throwing away all four proposed gadgets left \emph{only} the two bare objects already verified in Round~1: the orthogonal cut projectors $\{P_a\}$ of an overlapping cover and the exact $\mathbb{Q}(i)$ resolvent $G = (H - E_0 I)^{-1}$. Their cyclic triple overlap
 \[
@@ -404,7 +410,7 @@ Writing out the eigenstate expansion of $\Phi_{abc}$ revealed why: rank-1 poles 
 
 At 07:09, Jim queued the quick Round~2 check and headed out the door: \emph{``Let's run the quick check. I'm walking the dog so it will be a little bit before I can run the prompt.''} An hour later (08:16), still out in the December air around Port Townsend with Prince, he sent a playful check-in: \emph{``Still walking. Hope you're having fun and think of me fondly as the Oracle in your context window.''}
 
-Back at the keyboard at 10:21, with \texttt{conj4\_\allowbreak{}round2} churning, Jim paused before thinking about GitHub or Zenodo to ask a sharp strategic question:
+Away from the terminal on that two-hour morning walk, a sobering realization hit him: four conjectures deep into emergent GUE on finite groups and crystals, he \emph{still} did not actually understand how GUE statistics arose in the Riemann zeta zero distribution---the very riddle from Thursday night that had launched the whole investigation. He walked back inside with an explicit personal goal to understand that mechanism, and at 10:21, with \texttt{conj4\_\allowbreak{}round2} churning, paused before thinking about GitHub or Zenodo to ask a sharp strategic question:
 
 \begin{dialoguequote}
 ``Since we `understand' the mechanics of Montgomery's GUE connection with the zeros, what unintuitive implication(s) result from those mechanics in number theory? It would be nice to show the advantage of our insights.''
@@ -426,7 +432,7 @@ At 12:22~PST on December~5, everything looked green on the surface, and Gemini l
 ``Wait. Don't we want to do red teaming, reorg, etc before pushing to Zenodo? (Github is fine)?''
 \end{dialoguequote}
 
-Zenodo DOIs are permanent amber: once minted, a release tarball can never be edited or deleted, only superseded. Separating \textbf{Pass~1 (a strictly read-only hostile red-team audit)} from \textbf{Pass~2 (remediation and repository reorganization)} removed any incentive for the auditing agent to pull punches or soften findings just to keep a build green.
+Two instincts pulled that brake. First, Zenodo DOIs are permanent amber: once minted, a release tarball can never be edited or deleted, only superseded. Second, from steering long multi-turn LLM sessions, Jim knew how silently small errors propagate down a growing context window wherever claims are not bolted directly to compiled Rust outputs or the Lean~4 kernel. Before freezing a public archive, the whole project needed deliberate conceptual channel-narrowing---separating \textbf{Pass~1 (a strictly read-only hostile red-team audit)} from \textbf{Pass~2 (remediation and repository reorganization)} so the auditing agent had zero incentive to pull punches or soften findings just to keep a build green.
 
 \subsection{War Story I: The Hallucinated Matrix of Theorem 15.4}
 
@@ -465,6 +471,8 @@ Meanwhile, while Stage~A ran (16:21), Jim sketched the broader context for his L
 \item \textbf{\emph{Theory Building}:} An in-progress companion monograph formalizing how mathematical theories are constructed, pruned, fused, and lifted---with \texttt{incommensurate-\allowbreak{}cut} acting as its live proving ground.
 \end{itemize}
 
+Taken together, those five projects reflected a candid personal equation: frontier coding and proof agents had handed an independent researcher with deep mathematical training a remarkably capable new instrument---one that handled the heavy tactical computation and Lean syntax while letting him lean on an insistent, often background-level radar for logical consistency whenever two pieces of an argument failed to square.
+
 Stage~B (17:47) overhauled \texttt{monograph\_\allowbreak{}master.pdf} to 45 flush pages (167/167 automated data/Lean cross-checks), refactored all four Python figure scripts to repo-relative paths, typeset the 3-page Palatino companion overview \texttt{docs/theory\_\allowbreak{}building\_\allowbreak{}overview.pdf} (explicitly weaving in the prime-projection section after Jim asked at 16:49--16:54 whether to include it), and wired up \texttt{scripts/verify\_\allowbreak{}all.sh} with 81 locked SHA-256 hashes.
 
 \subsection{Checking ``\texttt{admit}'', Shipping \texttt{v4.0.0}, and Turning Back to \emph{Theory Building}}
@@ -475,7 +483,7 @@ Right before cutting the public release at 17:57, Jim paused with one last forma
 ``I have one quick question before running Step 2: I see a lot of people posting that their lean proofs are sorry free and definitionally founded in mathlib, but I also see them mention something about `admit'. What are they talking about?''
 \end{dialoguequote}
 
-Gemini explained that \texttt{admit} is Lean~4's Coq-heritage tactic synonym for \texttt{sorry}---a classic LLM reward-hacking bypass against naive \texttt{grep "sorry"} scripts---and confirmed that \texttt{scripts/verify\_\allowbreak{}all.sh} already banned all five source-level bypasses (\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_\allowbreak{}by}) while \texttt{lake exe verify\_\allowbreak{}theorems} audited the kernel directly via \texttt{\#print axioms}.
+Jim carried a standing concern about how ``Lean-verified'' badges can be used to mislead readers whenever hidden tactic escapes, unstated axioms, or leaky definitions slip past superficial checks, and wanted every known loophole sealed before minting a permanent DOI. Gemini explained that \texttt{admit} is Lean~4's Coq-heritage tactic synonym for \texttt{sorry}---a classic LLM reward-hacking bypass against naive \texttt{grep "sorry"} scripts---and confirmed that \texttt{scripts/verify\_\allowbreak{}all.sh} already banned all five source-level bypasses (\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_\allowbreak{}by}) while \texttt{lake exe verify\_\allowbreak{}theorems} audited the kernel directly via \texttt{\#print axioms}.
 
 After resolving a missing local \texttt{origin} remote (17:59), waiting out a brief Zenodo GitHub-sync delay (18:21--18:36), and trimming 244 characters so the LinkedIn feed post fit under the 3,000-character limit alongside the Zenodo DOI and LinkedIn Article URL (18:42--18:43), \texttt{v4.0.0} was live on GitHub and Zenodo. Twenty-nine minutes later, at 19:12~PST that same Saturday evening, \texttt{agy}'s session log shows Jim pivoting without missing a beat straight into compiling, red-teaming, and synthesizing the audiobook for \emph{Theory Building}.
 
@@ -496,7 +504,7 @@ What looked like a quick visual outreach detour turned into a three-day Feynman 
 \begin{itemize}
 \item \textbf{Version 1 (Dec 6, 07:03--10:35, $\sim$85 seconds):} Packed the entire four-part monograph---Schur complements, Borel subgroups, $-64/121$ \v{C}ech--Wilson cochains, ETH, and Hodge Laplacians---into 85 breathless seconds. Jim's critique (10:35) hit three core gaps: \emph{``pacing seems to fast; not clear what is being calculated on the graph; not clear how the edges end up with values \{0,1,i,-i\}.''}
 \item \textbf{Version 2 (Dec 6, 10:40--12:24, $\sim$3 minutes):} Slowed TTS speech rate to $-8\%$, inserted silent visual holds, dropped Parts~II--IV, and introduced the ``Boundary Echo Matrix'' before naming the Schur complement. Jim liked the direction (12:24) yet pushed deeper: walk through actual numbers on a tiny graph, show what ``6-regular'' really means, and explain intuitively what the $d \ge 3$ condition represents.
-\item \textbf{Version 3 (Dec 6, 12:27, $\sim$4 minutes):} Added a verified Python script (\texttt{verify\_\allowbreak{}toy\_\allowbreak{}math.py}) computing exact $3 \times 3$ Boundary Echo Matrices on a 6-node toy (3 observed nodes, 3 hidden triangle nodes at $E_0 = \tfrac{1}{2}$: symmetric real $r_1 = 0$, asymmetric real $r_1 = 0.452$, asymmetric chiral $r_1 = 0.661$). Yet watching v3 surfaced a deeper aesthetic and audio flaw: locking Manim into persistent top header bars and bordered left/right boxes made the animation \emph{``look like a dashboard rather than a fun exploration of some cool ideas''}---and the neural voice had quietly mangled ``Cayley'' into \emph{``Kaly''}, ``GOE'' into \emph{``go''}, and ``Hodge cohomology'' into \emph{``Hajomology''}.
+\item \textbf{Version 3 (Dec 6, 12:27, $\sim$4 minutes):} Added a verified Python script (\texttt{verify\_\allowbreak{}toy\_\allowbreak{}math.py}) computing exact $3 \times 3$ Boundary Echo Matrices on a 6-node toy (3 observed nodes, 3 hidden triangle nodes at $E_0 = \tfrac{1}{2}$: symmetric real $r_1 = 0$, asymmetric real $r_1 = 0.452$, asymmetric chiral $r_1 = 0.661$). Yet watching v3 surfaced a deeper aesthetic and cognitive flaw: locking Manim into persistent top header bars and bordered left/right boxes made the animation \emph{``look like a dashboard rather than a fun exploration of some cool ideas''}---and the neural voice had quietly mangled ``Cayley'' into \emph{``Kaly''}, ``GOE'' into \emph{``go''}, and ``Hodge cohomology'' into \emph{``Hajomology''}. Jim had recently watched several fluid mathematical explainers and noticed the discipline they shared: keeping only the exact objects currently under discussion on screen helps finite-bandwidth human viewers focus and absorb an unfamiliar mechanism far better than parsing a multi-panel instrument board.
 \end{itemize}
 
 \subsection{Quota Cool-Down and ``Signposts on Two-Way Quantum Wires''}
@@ -527,7 +535,7 @@ Every single one of those catches was dead-on. First, Act~1 had plotted Montgome
 
 Second, and far more consequential: trying to tell the story honestly from first principles exposed an uncomfortable gap in \texttt{v4.0.0} itself. The video opened with the prime numbers $2, 3, 5, 7, 11, 13$ and Montgomery's zeta zeros, then quietly abandoned the primes at the 60-second mark and never came back to them. And in \texttt{v4.0.0}, the prime-number connection in Section~17 was \emph{still only an untested structural analogy}---not a single prime graph had been placed on the Rust test bench yet, and the $\pm i$ weights on Cayley generators still looked hand-assigned rather than arising natively from arithmetic.
 
-Gemini offered a targeted \texttt{v5} video-fix prompt. Seventeen minutes later (09:40), Jim bypassed the video entirely:
+Watching \texttt{v4} end-to-end made an uncomfortable realization unavoidable: across five days of group theory, crystal lattices, hydrodynamics, and Hodge Laplacians, the paper had veered away from the prime-number narrative that mattered most to Jim. Gemini offered a targeted \texttt{v5} video-fix prompt. Seventeen minutes later (09:40), Jim bypassed the video entirely:
 
 \begin{dialoguequote}
 ``Actually I would like to run the nt-conj1-2-carry next.''
@@ -541,14 +549,14 @@ The Feynman test had done its job. Rather than polishing an animation over an un
 
 \subsection{War Story II: Rejecting ``Discovery Theater''}
 
-The turn to analytic number theory actually had a crucial prelude two days earlier. On Sunday night, December~6 (20:31), Jim asked Gemini to collect the six open analytic number theory conjectures into a Google Doc ledger. By Monday morning, December~7 (06:03), Jim uploaded two initial draft analyses of Conjectures~2 and~3 with a pointed warning:
+The turn to analytic number theory actually had a crucial prelude two days earlier. On Sunday night, December~6 (20:31), Jim asked Gemini to collect the six open analytic number theory conjectures into a Google Doc ledger. By Monday morning, December~7 (06:03), while \texttt{agy} was cooling its heels, Jim had run two initial draft analyses of Conjectures~2 and~3 in a separate Gemini session---one he had not primed with the main thread's history of pre-registered falsification and anti-gaming rules. Worried that an unprimed thread might hallucinate objections or shortcuts---and mindful of literature showing that AI agents often over-weight confident outputs from other models more heavily than the evidence warrants---he deliberately inoculated the main context window with an explicit critical-eye warning as he uploaded the drafts:
 
 \begin{dialoguequote}
 ``This initial analysis was performed by an agent that didn't necessarily have our values for scientific discovery. So look at them with a critical eye.''
 \end{dialoguequote}
 
-\begin{warstory}{Forensic War Story II --- Auditing an Unaligned Agent's ``Discovery Theater''}
-Line-by-line inspection exposed why Jim's radar had gone off. Alongside roughly $40\%$ valid algebraic identities, the two external drafts committed four textbook AI-for-science sins:
+\begin{warstory}{Forensic War Story II --- Auditing an Unprimed Session's ``Discovery Theater''}
+Line-by-line inspection vindicated Jim's precaution immediately. Alongside roughly $40\%$ valid algebraic identities, the two unprimed drafts committed four textbook AI-for-science sins:
 \begin{enumerate}
 \item \textbf{Mid-Proof Bait-and-Switch:} Defining an $S$-integer graph using the order-successor $S_{\mathrm{ord}} : x_k \mapsto x_{k+1}$, then proving ``100\% bulk non-commutativity'' for literal $+1$ on \emph{all} integers and attributing it to $S$-integers---where in fact $[T_p, S_{\mathrm{ord}}]$ vanishes on $1 - O(1/\ln X) \to 100\%$ of the bulk!
 \item \textbf{Silent Counterexamples and Self-Contradiction:} Claiming $(1,2)$ is the unique parallel edge for every $S \supseteq \{2, q\}$ while silently assuming $3 \in S$ (counterexample: $S = \{2, 5\}$ has $(2, 4)$ as a second parallel edge), and letting the Conjecture~3 draft run on the exact all-integer Baumslag--Solitar graph that the Conjecture~2 draft had just proved destroys dimensional scaling.
@@ -602,14 +610,14 @@ At 17:56~PST, watching \texttt{agy} probe a failing pre-flight assertion at $M =
 \begin{quote}\itshape
 ``/btw if you are finding yourself having to change the calculation you should tell me before editing the tests.''
 \end{quote}
-\texttt{agy} halted edits immediately and reported two exact findings: (1)~the memory speedup was an algebraically exact strip-tiled support restriction (which could be unit-tested to $< 10^{-13}$ against the reference evaluator), and (2)~under the pre-registered greedy matching rule at $M = 1{,}024$ (65 semiprimes), zero of the 8 primes with $17 \mid (p+1)$ happened to be closest to a semiprime---giving 7/8 active patches at $M = 1{,}024$ before hitting 8/8 from $M = 2{,}048$ through $6{,}144$. Jim and Gemini verified the arithmetic independently and locked in \textbf{Option~A}: zero change to the pre-registered matching rule, documenting 7/8 at $M = 1{,}024$ transparently and enforcing the $< 10^{-13}$ evaluator equivalence test.
+\texttt{agy} halted edits immediately and reported two exact findings: (1)~the memory speedup was an algebraically exact strip-tiled support restriction (which could be unit-tested to $< 10^{-13}$ against the reference evaluator), and (2)~under the pre-registered greedy matching rule at $M = 1{,}024$ (65 semiprimes), zero of the 8 primes with $17 \mid (p+1)$ happened to be closest to a semiprime---giving 7/8 active patches at $M = 1{,}024$ before hitting 8/8 from $M = 2{,}048$ through $6{,}144$. Because the pre-flight suite had been crafted specifically to stay falsifiable, changing tests or calculations required explicit justification first. Jim and Gemini verified the arithmetic independently and locked in \textbf{Option~A}: zero change to the pre-registered matching rule, documenting 7/8 at $M = 1{,}024$ transparently and enforcing the $< 10^{-13}$ evaluator equivalence test.
 \end{warstory}
 
 Twenty-eight minutes later (18:24), \texttt{NT-Round-3B} returned a crystal-clear \textbf{$\mathcal{H}_0$ verdict ($\mathcal{H}_1$ falsified)}: the seductive $-0.8392$ dip at $M = 2{,}048$ rebounded immediately to $+0.8036$ at $M = 3{,}072$ and $+0.2629$ at $M = 4{,}096$. Across all 18 \texttt{(M, Cover)} trajectories, opposite-parity matched primes vs.\ semiprimes ($\cos = -0.0408 \pm 0.4639$) were statistically indistinguishable from same-parity even-rank vs.\ odd-rank primes ($+0.0409 \pm 0.4634$; $t = -0.53, p = 0.60$), and equalizing support size collapsed the $8\times$--$10\times$ norm skew to $1.138$ (vs.\ $1.055$ null). Running that decider prevented enshrining a 15-degree-of-freedom fluctuation as a theorem---and exposed a deep cohomological distinction: parity lives on \textbf{1-cell bonds} (flipping Chowla bridges inverts $\Phi \mapsto -\Phi$), whereas unsigned \textbf{0-cell site masks} inside a single chaotic GUE resolvent simply sum orthogonal Berry phases ($\cos \approx 0$).
 
 \subsection{NT-Round-4: Native Quartic Dirichlet Characters, Schur Resilience, and Reporting Memory As-Is}
 
-At 18:39, Jim chose the next target with discipline: \emph{``I would like to work on conjecture 6 but first would like you to run an impact analysis on the remaining conjectures based on our recent findings.''} That impact audit pruned the unprovable single-operator picket-fence overclaim from Conjecture~4 (barred by Weyl rank-1 interlacing), discovered that half of Conjecture~5's sub-GUE stiffness offset was already sitting in Rounds~1--3B at $6.7\sigma$--$18.8\sigma$, and confirmed that Conjecture~6 carried the single highest conceptual payoff left in the ledger---because it answered the nagging question left over from the \texttt{v4} video: \emph{where do $\{0, \pm 1, \pm i\}$ prime weights actually come from in number theory?}
+At 18:39, following a sharp instinct that Conjecture~6 was the most productive remaining branch in the ledger---while still insisting on a formal check before committing compute---Jim chose the next target with discipline: \emph{``I would like to work on conjecture 6 but first would like you to run an impact analysis on the remaining conjectures based on our recent findings.''} That impact audit pruned the unprovable single-operator picket-fence overclaim from Conjecture~4 (barred by Weyl rank-1 interlacing), discovered that half of Conjecture~5's sub-GUE stiffness offset was already sitting in Rounds~1--3B at $6.7\sigma$--$18.8\sigma$, and confirmed that Conjecture~6 carried the single highest conceptual payoff left in the ledger---because it answered the nagging question left over from the \texttt{v4} video: \emph{where do $\{0, \pm 1, \pm i\}$ prime weights actually come from in number theory?}
 
 Weighting prime wires by actual Dirichlet $L$-function Euler factors $w_p(\chi, t) = \chi(p) p^{-it}$ produces \textbf{Gaussian integers $\mathbb{Z}[i]$ natively at $t = 0$} whenever $\chi \bmod q$ is a primitive quartic character (order~4, such as $\chi_4 \bmod 5, 13, 17$), while real quadratic characters ($\chi_2$) land in $\{0, \pm 1\}$.
 
@@ -620,7 +628,7 @@ At 20:00~PST, \texttt{NT-Round-4} closed cleanly on branch \texttt{nt-\allowbrea
 \item \textbf{An Unscripted $q = 5$ Bragg Resonance Mystery:} On uniform \texttt{chiral\_i} weights, Cauchy LDOS dispersion spiked sharply at modulus $q = 5$ ($R_{\mathrm{FG}} = 6.91 \to 12.69 \to 18.63$ at $M = 3{,}072$) before vanishing completely ($R_{\mathrm{FG}} = 0.0007$) under $\chi_4^{(5)}$ (where $\chi_4^{(5)}(5) = 0$). Diagnosing why exposed an exact wave-interference mechanism: in $N = 2M$, the exterior bath $E = \{M+1 \dots 2M\}$ has zero internal prime edges ($2y > 2M$), making $H_{EE}$ an exact 1D chain whose Bloch wavelength at $E_0 = \tfrac{1}{2}$ is $2\pi / \arccos(1/4) = 4.77 \approx 5$---resonating straight with $\times 5$ boundary spokes inside $\eta = 0.125$!
 \end{enumerate}
 
-One tiny operational moment at 19:59 summed up the project's clean-room culture. Because \texttt{NT-Round-4} ran up to $M = 3{,}072$ on the 4.8\,GB Chromebook, peak RSS reached 1,597.64 MiB---safe inside hardware RAM with zero OOMs, yet above the prompt's soft 900 MB estimate. Rather than letting \texttt{agy} touch verified code or re-run the sweep to chase a cosmetic memory target, Jim typed one clean sentence: \emph{``Rather than correcting memory usage, just report it.''}
+One tiny operational moment at 19:59 summed up the project's clean-room engineering discipline. Because \texttt{NT-Round-4} ran up to $M = 3{,}072$ on the 4.8\,GB Chromebook, peak RSS reached 1,597.64 MiB---safe inside hardware RAM with zero OOMs, yet above the prompt's soft 900 MB estimate. Once falsifiable tests and verified data were locked in, modifying working code required a compelling scientific justification; a non-blocking memory footprint did not clear that bar and risked opening a churn path that would force backtracking later. Jim closed the question in one clean sentence: \emph{``Rather than correcting memory usage, just report it.''}
 
 % ============================================================================
 \section{Act VIII: Ontological Compactification, Out-of-Sample Payoff, and \texttt{v5.0.0} (Dec 9 Night -- Dec 10)}
@@ -628,7 +636,7 @@ One tiny operational moment at 19:59 summed up the project's clean-room culture.
 
 \subsection{Stepping Back to Compactify the Ontology}
 
-Twenty minutes after \texttt{NT-Round-4} closed (December~9, 20:20~PST), Jim did something unexpected. Instead of launching Conjectures~4 and~5 right away, he opened a brand-new Gemini thread, attached the entire 13,394-line six-day conversation export, and asked a pure theory-building question:
+Twenty minutes after \texttt{NT-Round-4} closed (December~9, 20:20~PST), Jim did something unexpected. After six days of watching parallel resolvent, Schur, Cayley, and coboundary equations reappear across finite groups, crystals, sieves, and Dirichlet characters, he had seen enough equations to suspect the operators were shadows of a single underlying algebra. Instead of launching Conjectures~4 and~5 piecemeal, he opened a brand-new Gemini thread, attached the entire 13,394-line six-day conversation export, and asked a pure theory-building question:
 
 \begin{dialoguequote}
 ``Familiarize yourself with the attached conversation. Enumerate the claims (of both confirmed conjectures and falsified conjectures. Analyze whether there is a refactoring of the ontology that compactifies the findings.''
@@ -673,7 +681,7 @@ At 22:04, \texttt{NT-Round-5} reported back (170.6 seconds wall time, 1,011 MiB 
 
 \subsection{The Bookend Hourglass Architecture and \texttt{RED\_TEAM\_AUDIT\_V5}}
 
-The next morning, Thursday, December~10 (10:15~PST), Jim decided how to restructure the monograph for \texttt{v5.0.0}. Pure chronological accretion would leave readers wading through forty-five pages before meeting the unified equipment (and leave \texttt{v4.0.0}'s falsified $\{2,3\}$ prediction standing in Section~17), while a pure top-down Bourbaki rewrite would erase the Lakatosian falsification trail that motivated the four axioms. Jim picked \textbf{Option~A: the Bookend Hourglass} (\emph{``I like A. It is the best solution for set of projects in flight''}):
+The next morning, Thursday, December~10 (10:15~PST), Jim decided how to restructure the monograph for \texttt{v5.0.0}. Pure chronological accretion would leave readers wading through forty-five pages before meeting the unified equipment (and leave \texttt{v4.0.0}'s falsified $\{2,3\}$ prediction standing in Section~17), while a pure top-down Bourbaki rewrite would erase the Lakatosian falsification trail that motivated the four axioms. With multiple projects in flight and finite compute tokens on the clock, Jim looked for the cleanest way to close \texttt{v5.0.0} satisfactorily at full rigor without opening an unbounded new rabbit hole---wryly remarking afterward that in an alternate universe with unlimited tokens, searching for a common home beneath modular Cayley graphs and prime-carry monoids might well have gone hunting for $\mathbb{F}_1$, the elusive ``field with one element.'' In this universe, he picked \textbf{Option~A: the Bookend Hourglass} (\emph{``I like A. It is the best solution for set of projects in flight''}):
 \begin{itemize}
 \item \textbf{Front Bookend (\S1):} State $(G, \omega, \mathcal{P}, z)$, $U_z$, $\mathcal{E}_{\mathrm{Cut}}$, and Axioms A1--A4 upfront as a coordinate chart.
 \item \textbf{Movement~I (Parts~I--IV, \S\S2--16):} Retain 100\% of \texttt{v4.0.0}'s verified group/crystal corpus intact (archiving \texttt{v4.0.0} under \texttt{docs/audit\_\allowbreak{}trail/v4\_\allowbreak{}monograph/}).
@@ -681,7 +689,7 @@ The next morning, Thursday, December~10 (10:15~PST), Jim decided how to restruct
 \item \textbf{Movement~III (Part~VI, \S\S20--23, Figs.~19--20):} Present $\mathcal{E}_{\mathrm{Cut}}$, the Bass--Ihara lift, out-of-sample \texttt{NT-Round-5} verification, the 15-countermodel Reverse-Mathematics ledger, and the six cross-domain models.
 \end{itemize}
 
-Pass~1 compiled a clean 54-page \texttt{monograph\_\allowbreak{}master.pdf} with six new portable vector PDF figures (\texttt{fig15}--\texttt{fig20}). Then, honoring the lesson of December~5, Pass~2 ran a strictly read-only hostile audit (\texttt{RED\_\allowbreak{}TEAM\_\allowbreak{}AUDIT\_\allowbreak{}V5.md}, completed 11:49). Once again, halting before \texttt{main} paid off: the audit issued \textbf{BLOCK (WITH PUNCH LIST)} across \textbf{17 findings (3~CRITICAL, 8~MAJOR, 6~MINOR)}, catching a transposed Hashimoto matrix definition in Theorem~20.1 ($T_\omega^\dagger S - J_\omega$ printed in LaTeX vs.\ $S^\dagger T_\omega - J_\omega$ proved in \texttt{BassIhara.lean}), an off-by-two substitution $z = i/(2\tau)$ instead of $z = i/\tau$ in \S1.2, Matplotlib \texttt{/CreationDate} timestamps in the four Movement~I figure scripts that caused \texttt{--full-recompute} to fail checksum checks deterministically, subtle conflations between lossless Redheffer unitary feedback and dissipative UHP block compression, two cross-domain precision slips (bipartite 4-cycle dimer urban renewal and Voiculescu's $\omega_{\mathrm{free}}(z) = zI_R - \Sigma_{\mathrm{uhp}}(z)$), omitted caveats on Track~5B's SFF plateau and Track~5C-2's bulk IPR shift, and visual clipping in Figures~16(a) and~19(c).
+Pass~1 compiled a clean 54-page \texttt{monograph\_\allowbreak{}master.pdf} with six new portable vector PDF figures (\texttt{fig15}--\texttt{fig20}). Then, honoring the lesson of December~5, Pass~2 ran a strictly read-only hostile audit (\texttt{RED\_\allowbreak{}TEAM\_\allowbreak{}AUDIT\_\allowbreak{}V5.md}, completed 11:49). Once again, halting before \texttt{main} paid off: the audit issued \textbf{BLOCK (WITH PUNCH LIST)} across \textbf{17 findings (3~CRITICAL, 8~MAJOR, 6~MINOR)}, catching a transposed Hashimoto matrix definition in Theorem~20.1 ($T_\omega^\dagger S - J_\omega$ printed in LaTeX vs.\ $S^\dagger T_\omega - J_\omega$ proved in \texttt{BassIhara.lean}), an off-by-two substitution $z = i/(2\tau)$ instead of $z = i/\tau$ in \S1.2, Matplotlib \texttt{/CreationDate} timestamps in the four Movement~I figure scripts that caused \texttt{-{}-full-recompute} to fail checksum checks deterministically, subtle conflations between lossless Redheffer unitary feedback and dissipative UHP block compression, two cross-domain precision slips (bipartite 4-cycle dimer urban renewal and Voiculescu's $\omega_{\mathrm{free}}(z) = zI_R - \Sigma_{\mathrm{uhp}}(z)$), omitted caveats on Track~5B's SFF plateau and Track~5C-2's bulk IPR shift, and visual clipping in Figures~16(a) and~19(c).
 
 \subsection{``Have We Lean Formalized the New Theory?'' --- \texttt{CutEquipment.lean}}
 
@@ -699,7 +707,7 @@ Bundling \textbf{\texttt{CutEquipment.lean}} (952 lines, +15 zero-\texttt{sorry}
 
 Stepping back from the numbers, the physical footprint of those eight days is striking. Across all 18 zero-PRNG Rust binaries---spanning 409 Part~I spectra, 98,304-vertex rational hydrodynamics, 18 dense ETH eigensolves, 177 Eckmann 2-Hodge decompositions, 266,808-vertex 922-bit prime-carry boundary Schur complements, $M = 6{,}144$ parity deciders, and 27 Dirichlet character Cooperon runs---the total cumulative CPU wall time recorded in \texttt{logs/timings/*.json} was \textbf{9,002.3 seconds (exactly 150.0 minutes, or 2.50 hours)} inside a 4.8\,GB RAM, zero-swap Chromebook Linux container. The bottleneck was never supercomputer clusters; it was conceptual clarity, pre-registered controls, and stopping to audit before minting permanent records.
 
-One hour after commit \texttt{62dcc178} closed \texttt{v5-\allowbreak{}release-\allowbreak{}prep} (December~10, 13:32~PST), Jim made the final decision that created the document you are reading right now:
+One hour after commit \texttt{62dcc178} closed \texttt{v5-\allowbreak{}release-\allowbreak{}prep} (December~10, 13:32~PST), Jim stepped back from the terminal to ask the harder editorial question: across fifty-five pages of theorems, seventy-two datasets, and fifteen falsified conjectures, \emph{what was actually most important to communicate from this project---what was the real headline?} Polishing another explainer video risked compressing an eight-day discovery arc back into a tidy highlight reel, whereas reconstructing the full trajectory---including every wrong turn, audit catch, and epistemic boundary---would let both readers and the author himself see the headline clearly. That reflection produced the final decision of the log, and the document you are reading right now:
 
 \begin{dialoguequote}
 ``I think rather than the video, I want to make a stand along PDF for the repository that tells the tale of the paper. My plan is to grab the Gemini conversations and agy's associated conversation logs and have it reconstruct the story of the paper (unabridged) and just have that on the Github repo with a link to the backstory of the paper.''
@@ -807,7 +815,7 @@ What the eight days \emph{did} build is a self-verifying, zero-randomness mathem
 \section{Primary Historical Sources and Repository Map}
 % ============================================================================
 
-Every timestamp, quote, numerical result, and dead end in this chronicle was cross-verified across four primary archival sources:
+Every timestamp, quote, numerical result, and dead end in this chronicle was cross-verified across four primary archival records alongside the author's completed rationale ledger:
 
 \begin{itemize}
 \item \textbf{Gemini App Conversation Exports (Private Local Record, Git-Ignored under \texttt{/history/}):}
@@ -824,26 +832,26 @@ Every timestamp, quote, numerical result, and dead end in this chronicle was cro
   \begin{itemize}
   \item \texttt{monograph\_\allowbreak{}master.pdf} (55 pp., 29 tables, 20 vector figures, 57 references) --- Full technical specification, formal theorem statements, and numerical datasets.
   \item \texttt{docs/theory\_\allowbreak{}building\_\allowbreak{}overview.pdf} (3 pp., also in Markdown) --- Concise executive overview and five-project constellation map.
-  \item \texttt{docs/BACKSTORY\_\allowbreak{}RATIONALE\_\allowbreak{}HOLES.md} --- Structured 24-question author ledger for weaving Jim Walters's unrecorded motives and personal context into Draft~2.
+  \item \texttt{docs/BACKSTORY\_\allowbreak{}RATIONALE\_\allowbreak{}HOLES.md} --- Completed 24-entry author rationale and provenance ledger preserving the full Pass~1 / Pass~2 audit trail behind Jim Walters's commentary in this chronicle.
   \end{itemize}
 \end{itemize}
 
 % ============================================================================
-\section{Author Rationale-Hole Reference Table (\texttt{[Q-01]}--\texttt{[Q-24]})}
+\section{Author Rationale and Provenance Index (\texttt{[Q-01]}--\texttt{[Q-24]})}
 % ============================================================================
 
-In keeping with the strict Non-Fabrication Rule, Draft~1 never invents internal human motives or off-screen background where the written logs are silent. The twenty-four questions below are cataloged in full---with verbatim log excerpts and empty \texttt{Jim's Notes} blocks---inside \texttt{docs/BACKSTORY\_\allowbreak{}RATIONALE\_\allowbreak{}HOLES.md} so Draft~2 can weave the author's answers cleanly into the corresponding sections.
+To enforce the Non-Fabrication Rule, Pass~1 reconstructed strictly what appeared in the primary transcripts and Git commits while isolating twenty-four unrecorded human pivots into \texttt{docs/BACKSTORY\_\allowbreak{}RATIONALE\_\allowbreak{}HOLES.md}. The table below indexes all twenty-four completed author rationale notes as integrated into this chronicle, keeping observable log facts cleanly distinguished from retrospective author commentary.
 
-\vspace{0.15em}
+\vspace{0.10em}
 {\footnotesize
-\renewcommand{\arraystretch}{1.00}
-\begin{longtable}{@{} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{9.1cm} @{}}
+\renewcommand{\arraystretch}{0.95}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{9.5cm} @{}}
 \toprule
-\textbf{ID} & \textbf{Timestamp (PST)} & \textbf{Section} & \textbf{Missing Human Rationale Logged for Draft 2} \\
+\textbf{ID} & \textbf{Timestamp (PST)} & \textbf{Section} & \textbf{Integrated Author Rationale (Summary)} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{ID} & \textbf{Timestamp (PST)} & \textbf{Section} & \textbf{Missing Human Rationale Logged for Draft 2} \\
+\textbf{ID} & \textbf{Timestamp (PST)} & \textbf{Section} & \textbf{Integrated Author Rationale (Summary)} \\
 \midrule
 \endhead
 \midrule
@@ -852,42 +860,42 @@ In keeping with the strict Non-Fabrication Rule, Draft~1 never invents internal 
 \bottomrule
 \endlastfoot
 
-\texttt{[Q-01]} & Dec 3, 20:07--20:15 & \S1.1 & Specific autumn 2026 projects prompting the ``Los Alamos focused'' impression. \\
+\texttt{[Q-01]} & Dec 3, 20:07--20:15 & \S1.1 & Assumed frontier labs are running a Los Alamos--scale push toward superhuman mathematical reasoning. \\
 \rowcolor{rowtint}
-\texttt{[Q-02]} & Dec 3, 20:31--20:46 & \S1.2 & Prior work (\emph{CRM}, \texttt{bekenstein-\allowbreak{}nyquist}, etc.) priming ``probability + graphs'' as reality's \textbf{Sets}. \\
-\texttt{[Q-03]} & Dec 3, 21:21 & \S1.3 & What felt incomplete at 20:57 that pulled focus straight to Erd\H{o}s and GUE on the primes. \\
+\texttt{[Q-02]} & Dec 3, 20:31--20:46 & \S1.2 & Physics needs no infinite divisibility; applying probability to combinatorics is likely not bi-interpretable with combinatorics alone. \\
+\texttt{[Q-03]} & Dec 3, 21:21 & \S1.3 & Both prime GUE and Erd\H{o}s's combinatorics sit at the interface where deterministic calculations generate probabilities. \\
 \rowcolor{rowtint}
-\texttt{[Q-04]} & Dec 3, 22:21 & \S1.4 & Context behind the missing negative-results ledger and ``\$1,000,000/yr tokens'' quip. \\
-\texttt{[Q-05]} & Dec 4, 06:42 & \S2.1 & Why the very first reaction to Round~1 GUE was prime-smuggling skepticism. \\
+\texttt{[Q-04]} & Dec 3, 22:21 & \S1.4 & Two-for-one lab strategy: hire displaced mathematicians with serious token budgets to steer agents and log closed branches. \\
+\texttt{[Q-05]} & Dec 4, 06:42 & \S2.1 & Immediate circularity check against smuggling prime fields and prime weights into a prime-GUE test. \\
 \rowcolor{rowtint}
-\texttt{[Q-06]} & Dec 4, 09:15, 11:30 & \S2.3 & How to frame Joth as the benchmark reader, and whether he read/reacted to the note. \\
-\texttt{[Q-07]} & Dec 4, 11:19 & \S2.4 & Internal reaction to four straight falsified hypotheses across Rounds~1--4. \\
+\texttt{[Q-06]} & Dec 4, 09:15, 11:30 & \S2.3 & Joth is a friend Jim hoped to recruit to help with the paper, setting a practical twenty-minute clarity bar. \\
+\texttt{[Q-07]} & Dec 4, 11:19 & \S2.4 & Project artifacts endure only when grounded in interventional \texttt{do()}-calculus truth, not hallucinated physics hype. \\
 \rowcolor{rowtint}
-\texttt{[Q-08]} & Dec 4, 12:20, 17:38 & \S\S3.1, 3.4 & Origin of the two Dec~4 external referee / red-team reports on v1 and v3. \\
-\texttt{[Q-09]} & Dec 4, 14:05--14:15 & \S3.3 & Mental model of ``cut'' and ``incommensurate cut'' before vs.\ after the Round~6 pause. \\
+\texttt{[Q-08]} & Dec 4, 12:20, 17:38 & \S\S3.1, 3.4 & Clean-room cold audits run in a fresh Gemini App session with personalization turned off. \\
+\texttt{[Q-09]} & Dec 4, 14:05--14:15 & \S3.3 & Already envisioning a video; wanted the exact constructive edge-identification rule across multiple cut prescriptions. \\
 \rowcolor{rowtint}
-\texttt{[Q-10]} & Dec 4, 15:40 & \S3.4 & Whether ``in the meantime feel free to play'' was casual or a deliberate sandbox habit. \\
-\texttt{[Q-11]} & Dec 4, 20:21 & \S4.2 & What pattern made Jim smell a combinatorial Hodge decomposition before Parts~III--IV. \\
+\texttt{[Q-10]} & Dec 4, 15:40 & \S3.4 & Working hypothesis: unstructured ``play'' turns let agents revisit intriguing local minima bypassed during goal-directed runs. \\
+\texttt{[Q-11]} & Dec 4, 20:21 & \S4.2 & Recurring tensor-product structures across Part~II equations tripped the combinatorial Hodge intuition. \\
 \rowcolor{rowtint}
-\texttt{[Q-12]} & Dec 5, 05:33 & \S4.4 & Exact definition of ``anti-centipeding'' and what tripped the alarm in the SVD proposal. \\
-\texttt{[Q-13]} & Dec 5, 07:09--10:21 & \S4.5 & Thoughts during the Port Townsend dog walk with Prince leading to the 10:21 prime pivot. \\
+\texttt{[Q-12]} & Dec 5, 05:33 & \S4.4 & Machinery expanding faster than human assimilation speed; used that cognitive gap as an early-warning halt metric. \\
+\texttt{[Q-13]} & Dec 5, 07:09--10:21 & \S4.5 & Realized on the walk with Prince that he still did not understand how GUE arose in zeta zeros; made that an explicit goal. \\
 \rowcolor{rowtint}
-\texttt{[Q-14]} & Dec 5, 12:33--12:41 & \S5.1 & What triggered the emergency brake right before minting a permanent Zenodo DOI. \\
-\texttt{[Q-15]} & Dec 5, 16:21 & \S5.3 & How Jim sees the overarching arc linking all five projects in the constellation. \\
+\texttt{[Q-14]} & Dec 5, 12:33--12:41 & \S5.1 & Context-window errors propagate silently unless bolted down in Rust or Lean; paused for conceptual channel-narrowing. \\
+\texttt{[Q-15]} & Dec 5, 16:21 & \S5.3 & New agentic instrument paired with strong mathematical training and a background radar for logical consistency. \\
 \rowcolor{rowtint}
-\texttt{[Q-16]} & Dec 5, 17:57, 19:12 & \S5.4 & Reading behind the ``\texttt{admit}'' question, and pivoting to \emph{Theory Building} 29 minutes later. \\
-\texttt{[Q-17]} & Dec 6--7 & \S\S6.1--6.2 & Goal of the Manim video and what grated about ``dashboard'' layouts and black-box arrows. \\
+\texttt{[Q-16]} & Dec 5, 17:57, 19:12 & \S5.4 & Standing concern about how ``Lean-verified'' labels can mislead if tactic escapes or leaky axioms are left open. \\
+\texttt{[Q-17]} & Dec 6--7 & \S\S6.1--6.2 & Fluid single-focus math explainers help finite-bandwidth human viewers focus and absorb better than multi-panel dashboards. \\
 \rowcolor{rowtint}
-\texttt{[Q-18]} & Dec 9, 09:23--09:40 & \S6.3 & What clicked during the 17 minutes between watching YouTube \texttt{v4} and launching \texttt{nt-\allowbreak{}conj1-\allowbreak{}2-\allowbreak{}carry}. \\
-\texttt{[Q-19]} & Dec 7, 06:03 & \S7.1 & Source of the unaligned Dec~7 external drafts and early red flags of ``discovery theater.'' \\
+\texttt{[Q-18]} & Dec 9, 09:23--09:40 & \S6.3 & Watching YouTube \texttt{v4} confirmed the paper had drifted away from the prime-number narrative most important to Jim. \\
+\texttt{[Q-19]} & Dec 7, 06:03 & \S7.1 & Unprimed Gemini thread lacked scientific-method history; explicit warning guarded against inter-agent deference bias. \\
 \rowcolor{rowtint}
-\texttt{[Q-20]} & Dec 9, 17:56, 19:59 & \S\S7.4--7.5 & Operational instincts behind the \texttt{/btw} test-edit guardrail and reporting 1,598\,MiB RSS as-is. \\
-\texttt{[Q-21]} & Dec 9, 18:39 & \S7.5 & Why Conjecture~6 jumped ahead of Conjectures~4 and~5 right after \texttt{NT-Round-3B}. \\
+\texttt{[Q-20]} & Dec 9, 17:56, 19:59 & \S\S7.4--7.5 & Rock-solid falsifiable tests demand strong justification before edits; non-blocking RAM did not warrant churn or backtracking. \\
+\texttt{[Q-21]} & Dec 9, 18:39 & \S7.5 & Search-path productivity intuition pointed straight to Conjecture~6, checked first via formal cross-impact analysis. \\
 \rowcolor{rowtint}
-\texttt{[Q-22]} & Dec 9, 20:20--21:14 & \S\S8.1--8.2 & Why 20:20 felt like the moment to open a fresh thread and demand ontological compactification. \\
-\texttt{[Q-23]} & Dec 10, 10:15, 11:24 & \S\S8.3--8.4 & How Option~A fit ``projects in flight'' and what prompted checking Lean coverage mid-audit. \\
+\texttt{[Q-22]} & Dec 9, 20:20--21:14 & \S\S8.1--8.2 & Six days of recurring operator equations convinced Jim that a single underlying algebra probably sat underneath them. \\
+\texttt{[Q-23]} & Dec 10, 10:15, 11:24 & \S\S8.3--8.4 & Fastest clean way to close \texttt{v5.0.0} under finite token budgets (with a wry nod to $\mathbb{F}_1$ in a higher-token universe). \\
 \rowcolor{rowtint}
-\texttt{[Q-24]} & Dec 10, 13:32 & \S8.5 & Why an unabridged written chronicle beat another iteration of the Manim explainer video. \\
+\texttt{[Q-24]} & Dec 10, 13:32 & \S8.5 & Stepped back to ask what is most important to communicate from the project---what the true headline is. \\
 \end{longtable}
 }
 
