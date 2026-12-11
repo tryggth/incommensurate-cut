@@ -57,7 +57,7 @@ To keep the mathematical scope unambiguous (Monograph §22.3):
 
 ```bash
 # 1. Fresh clone (downloads precompiled Mathlib .olean cache if lean/.lake is absent,
-#    then verifies 126 SHA256SUMS.txt digests, 45 Rust integration tests with -D warnings,
+#    then verifies 127 SHA256SUMS.txt digests, 45 Rust integration tests with -D warnings,
 #    215 Lean 4 theorems via lake exe verify_theorems, and all 72 results/ files):
 ./scripts/verify_all.sh
 
@@ -130,7 +130,7 @@ for p in 1 2 3; do pdflatex -interaction=nonstopmode monograph_master.tex; done
 │   ├── verify_all.sh                 # Cross-platform verification gate (Linux & macOS)
 │   ├── requirements.txt              # numpy>=1.24, matplotlib>=3.7
 │   └── build_*figures.py             # 6 portable, repo-relative matplotlib figure builders
-├── SHA256SUMS.txt                    # Cryptographic manifest of 126 release files (LC_ALL=C sorted)
+├── SHA256SUMS.txt                    # Cryptographic manifest of 127 release files (LC_ALL=C sorted)
 ├── CITATION.cff                      # CFF 1.2.0 citation metadata (v5.0.0)
 ├── .zenodo.json                      # Zenodo archival release metadata (v5.0.0)
 ├── LICENSE                           # Dual-license summary

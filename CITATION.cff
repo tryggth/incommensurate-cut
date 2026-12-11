@@ -25,11 +25,12 @@ keywords:
   - "twisted Bass-Ihara zeta"
   - "Lean 4 formal verification"
 abstract: >-
-  A unified three-movement, six-part Bookend Hourglass archival monograph (55 pp.),
-  accessible overview essay (3 pp.), zero-PRNG Rust computational suite (18 binaries,
-  45 integration tests), bit-deterministic dataset archive (18 JSONs, 54 RFC-4180 CSVs),
-  20 vector PDF figures, and kernel-checked Lean 4 formalization (215 zero-sorry theorems
-  across 24 modules) investigating how static GUE spectral rigidity, rational Q(i) Fickian
+  A unified three-movement, six-part Bookend Hourglass archival monograph (55 pp.,
+  57 references), accessible overview essay (3 pp.), unabridged backstory chronicle
+  (33 pp.), zero-PRNG Rust computational suite (18 binaries, 45 integration tests),
+  bit-deterministic dataset archive (18 JSONs, 54 RFC-4180 CSVs), 20 vector PDF
+  figures, and kernel-checked Lean 4 formalization (215 zero-sorry theorems across
+  24 modules) investigating how static GUE spectral rigidity, rational Q(i) Fickian
   and sub-Riemannian hydrodynamics, deterministic Eigenstate Thermalization (ETH),
   zero-scaffolding U(M_a)-invariant Cech-Wilson 2-Hodge cohomology, and arithmetic
   prime-carry / Dirichlet-character universality classes emerge from finite Gaussian-integer

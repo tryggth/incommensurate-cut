@@ -16,6 +16,10 @@
 | `docs/theory_building_overview.pdf` | US Letter PDF (`3` pp.) | `444,847` | `0` errors, `0` warnings, `0` overfull boxes (3-pass `pdflatex`) | `c604895ceccd987c73d1bb0fd61c5b5046c5bcc90d91394269b8e9f18abad6ae` |
 | `docs/theory_building_overview.tex` | LaTeX source (`124` L) | `17,396` | Clean Palatino 3-page layout verified via 150 DPI PNG render | `736e9c6043c062d6cac99fb4fa31fe2477cd89f76b7cf1e2e759d83dbf982cfb` |
 | `docs/theory_building_overview.md` | Markdown source (`57` L) | `15,234` | Synchronized with `.tex`/`.pdf` (zero ORCID keys) | `4ddc3249a23b9833cf370af2be4e1e223ea8601b1d4160813a4ffc2172da8408` |
+| `docs/the_story_of_the_paper.pdf` | A4 PDF (`33` pp.) | `508,006` | `0` errors, `0` warnings, `0` overfull boxes, `0` `/CreationDate` (3-pass `pdflatex`) | `bd0747e746f1b77c6c44ce02ee294463495ad66b6b6f0c2a89e49255981ebc2c` |
+| `docs/the_story_of_the_paper.tex` | LaTeX source (`902` L) | `145,337` | Pure ASCII Palatino chronicle with all `24` author rationale notes (`[Q-01]`–`[Q-24]`) | `1a1770f088b720d191e5ea4dddb0a2bf8f65d46133d330c4daf48442e46e62dc` |
+| `docs/the_story_of_the_paper.md` | Markdown source (`619` L) | `130,462` | GitHub GFM + MathJax hardened twin (`0` stray braces, `0` custom macros, `0` ORCID) | `eb17dfcd7da1cca7984d778dba05564e061c36b433552099f05d1c08ca3e4cd0` |
+| `docs/BACKSTORY_RATIONALE_HOLES.md` | Markdown ledger (`181` L) | `29,780` | Completed `24`-entry author rationale & provenance ledger (`[Q-01]`–`[Q-24]`) | `c09cfaaef6c4cfba99db4502fafde0fd86c35340c355791b513cfe0166fb89c0` |
 
 ---
 
@@ -48,7 +52,7 @@
 
 Executed from `/tmp` (`cd /tmp && /home/tryggth2009/prob-graph/scripts/verify_all.sh --offline`), logged to `logs/v5_remediation_verify_offline.log` (exit `0`, duration `34s`):
 
-1. **Gate `[1/4]` (`SHA256SUMS.txt`):** `123/123` digests (`LC_ALL=C` sorted) verified — **PASS**.
+1. **Gate `[1/4]` (`SHA256SUMS.txt`):** `127/127` digests (`LC_ALL=C` sorted: `123` `v5-release-prep` entries bit-unchanged + `4` backstory chronicle/ledger files) verified — **PASS**.
 2. **Gate `[2/4]` (`cargo test --release --locked --offline`):** All `45` tests across `9` integration suites passed with `RUSTFLAGS="-D warnings"` (`0` warnings, `0` failures, `0` ignored) — **PASS**.
 3. **Gate `[3/4]` (`lean/IncommensurateCut` hygiene + `lake build` + `lake exe verify_theorems`):** `24` modules clean; `Verified all 215 theorems across 24 Lean 4 modules (0 sorry, 0 custom axioms)` — **PASS**.
 4. **Gate `[4/4]` (`results/` schema & timing audit):** `18` JSONs + `54` RFC-4180 CSVs (`72` total) validated with zero timing fields — **PASS**.
